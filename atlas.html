@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Atlas — The Pirates of Ybor</title>
+<meta name="description" content="Every island of the Pirates of Ybor on one globe: Ybor Cay, the family and friends islands, Season Two, the camps and schools, with Google Maps and Street View links to the real places.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* World Atlas. © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy */
+.atlas{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,226,122,.5);box-shadow:var(--shadow),0 0 40px rgba(0,217,255,.18);background:#03061a;height:min(68vh,560px);min-height:380px;touch-action:none;user-select:none;-webkit-user-select:none}
+.atlas canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:none;cursor:grab}
+.atlas canvas:active{cursor:grabbing}
+.a-search{position:absolute;left:10px;right:62px;top:10px;z-index:3;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:0 6px 0 14px;height:46px;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+.a-search span{font-size:1.1rem}
+.a-search input{flex:1;min-width:0;border:0;background:transparent;color:#1b1b25;font:1rem system-ui,-apple-system,"Segoe UI",sans-serif;padding:8px 0;border-radius:0;width:auto;outline:0}
+.a-search input::placeholder{color:#6a6a78}
+.a-res{position:absolute;left:10px;right:62px;top:60px;z-index:4;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.5);max-height:230px;overflow:auto;display:none}
+.a-res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #ecebf3;background:#fff;color:#1b1b25;font:.98rem system-ui,sans-serif;padding:11px 14px;cursor:pointer;min-height:44px}
+.a-res button small{display:block;color:#6a6a78;font-size:.8rem}
+.a-res button:hover,.a-res button:focus{background:#f1eeff}
+.a-side{position:absolute;right:10px;top:10px;z-index:3;display:flex;flex-direction:column;gap:8px}
+.a-btn{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1b1b25;font:700 1.25rem/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);display:grid;place-items:center;padding:0}
+.a-btn:focus-visible,.a-seg button:focus-visible,.a-res button:focus-visible{outline:3px solid #00d9ff;outline-offset:2px}
+.a-btn.peg{background:#ffd23f}
+.a-seg{position:absolute;left:10px;bottom:10px;z-index:3;display:flex;background:#fff;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.45);overflow:hidden}
+.a-seg button{border:0;background:#fff;color:#1b1b25;font:600 .9rem system-ui,sans-serif;padding:0 14px;min-height:42px;cursor:pointer}
+.a-seg button[aria-pressed="true"]{background:linear-gradient(180deg,#8c52ff,#5a2bd0);color:#fff}
+.a-seg.r{left:auto;right:10px}
+.a-scale{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;color:#fff;font:600 .72rem system-ui,sans-serif;text-shadow:0 1px 3px #000;pointer-events:none;white-space:nowrap}
+.sheet{margin-top:14px}
+.sheet h2{margin:4px 0 2px}
+.sheet .where{color:var(--mute);font:.9rem system-ui,sans-serif;margin:0 0 8px}
+.sheet .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sheet .acts .btn{flex:1 1 150px;text-align:center}
+.btn.g{background:#fff;color:#1a56c4;border-color:#cfd8ff}
+.btn.peg{background:linear-gradient(180deg,#ffe98a,#ffc400);color:#3a2a00}
+.sheet iframe{width:100%;height:260px;border:0;border-radius:12px;margin-top:12px;display:block}
+.fine{color:var(--mute);font-size:.86rem}
+.grp{margin-top:18px}
+.grp h3{color:var(--gold2);margin:0 0 8px}
+.isles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.isles button{text-align:left;border:1px solid rgba(0,217,255,.45);background:linear-gradient(160deg,#2c1470,#0a2c62);color:#fff;border-radius:12px;padding:10px 12px;font:inherit;font-size:.95rem;cursor:pointer;min-height:48px}
+.isles button small{display:block;color:#bcd0ff;font-size:.78rem}
+.isles button:hover{border-color:#ffe27a}
+/* street-level view */
+#deck{position:fixed;inset:0;z-index:350;background:#000;display:none}
+#deck.on{display:block}
+#deck canvas{position:absolute;inset:0;width:100%;height:100%;filter:none;touch-action:none;cursor:grab}
+#deck .top{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:8px;align-items:center;z-index:2}
+#deck .pill{flex:1;min-width:0;background:rgba(20,22,34,.82);color:#fff;border-radius:14px;padding:8px 14px;font:600 1rem system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#deck .pill small{display:block;font-weight:400;color:#cfd6f5;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#deck .bot{position:absolute;left:10px;right:10px;bottom:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;z-index:2}
+#deck .bot .btn{min-height:46px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero" style="padding-bottom:10px">
+    <h1>🌍 World Atlas</h1>
+    <p class="lead">Every island on one globe. Spin it, search it, drop to street level, and open the real places in Google Maps and Street View.</p>
+  </section>
+
+  <div class="atlas" id="atlas">
+    <canvas id="map" role="img" aria-label="Globe and map of every Pirates of Ybor island. Use the search box or the island list below to pick an island."></canvas>
+    <label class="a-search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search islands and places" autocomplete="off" aria-label="Search islands and places"></label>
+    <div class="a-res" id="res"></div>
+    <div class="a-side">
+      <button class="a-btn" id="zin" type="button" aria-label="Zoom in">+</button>
+      <button class="a-btn" id="zout" type="button" aria-label="Zoom out">−</button>
+      <button class="a-btn" id="home" type="button" aria-label="Go to Ybor Cay" title="Ybor Cay">⚓</button>
+      <button class="a-btn peg" id="peg" type="button" aria-label="Street level view of the chosen island" title="Street level">🧍</button>
+    </div>
+    <div class="a-seg" role="group" aria-label="View">
+      <button type="button" id="mGlobe" aria-pressed="true">🌍 Globe</button>
+      <button type="button" id="mMap" aria-pressed="false">🗺 Map</button>
+    </div>
+    <div class="a-seg r" role="group" aria-label="Map style">
+      <button type="button" id="sSat" aria-pressed="true">Satellite</button>
+      <button type="button" id="sChart" aria-pressed="false">Chart</button>
+    </div>
+    <div class="a-scale" id="scale"></div>
+  </div>
+
+  <section class="panel sheet" id="sheet" aria-live="polite">
+    <span class="tag" id="sTag">Home port</span>
+    <h2 id="sName">Ybor Cay</h2>
+    <p class="where" id="sWhere"></p>
+    <p id="sBlurb"></p>
+    <div class="acts" id="sActs"></div>
+    <div id="sEmbed"></div>
+    <p class="fine" id="sNote" style="margin-bottom:0"></p>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="sec-head"><h2>All the islands</h2><span class="count" id="count"></span></div>
+    <div id="list"></div>
+    <p class="fine">The islands are part of the game and are not real places. Pins marked “real place” show where the people, schools, camps and cities behind the islands are. Google Maps and Street View open on Google’s own site or app.</p>
+  </section>
+</main>
+
+<div id="deck" role="dialog" aria-modal="true" aria-label="Street level view">
+  <canvas id="pano" role="img" aria-label="A look around the island from street level. Drag or use the turn buttons to look around."></canvas>
+  <div class="top">
+    <div class="pill"><span id="dName"></span><small id="dSub"></small></div>
+    <button class="a-btn" id="dClose" type="button" aria-label="Close street level view">✕</button>
+  </div>
+  <div class="bot">
+    <button class="btn ghost" id="dL" type="button" aria-label="Turn left">◀ Turn</button>
+    <button class="btn ghost" id="dR" type="button" aria-label="Turn right">Turn ▶</button>
+    <button class="btn" id="dNext" type="button">Next island ⛵</button>
+    <a class="btn peg" id="dReal" target="_blank" rel="noopener" style="display:none">Real Street View ↗</a>
+  </div>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+(function(){
+"use strict";
+var TAU=Math.PI*2,D2R=Math.PI/180,R2D=180/Math.PI;
+/* ---------- the islands ---------- */
+var GROUPS={port:"Home port and real places",ybor:"Ybor Cay waters",fam:"Family and friends islands",camp:"Schools and camps",s2:"Season Two",sky:"Planets and beyond"};
+var C0=[27.55,-83.75];                       /* where the game's waters sit on the globe: the Gulf, west of Tampa Bay */
+function w(x,z){return[+(C0[0]-z/1300*.9).toFixed(4),+(C0[1]+x/1300*1.0).toFixed(4)];}
+var S0=[24.95,-85.9];
+function s2(x,z){return[+(S0[0]-z/300*.55).toFixed(4),+(S0[1]+x/300*.6).toFixed(4)];}
+/* id, name, group, [lat,lng], page, kind, blurb, Google Maps search, Street View point */
+var RAW=[
+ ["grotto","Gaspar's Grotto, Ybor City","port",[27.9601,-82.4376],"plank-bar.html","city","The real home port on Seventh Avenue in Ybor City, Tampa. Everything in the game sails from here.","Gaspar's Grotto, Ybor City, Tampa, FL",[27.9601,-82.4376]],
+ ["main","Ybor Cay","ybor",w(0,0),"world.html","port","The main island of the open world: Seventh Avenue, the streetcar, both clubs, the Grotto and the docks.","Ybor City, Tampa, FL",[27.9601,-82.4376]],
+ ["downtown","Downtown Tampa Bay","port",[27.9477,-82.4584],"world.html","city","New on the chart. The curved Hall of Justice, glass towers and the big flag, the golden keys, the bulb marquee and the kava corner, rebuilt on Ybor Cay.","Downtown Tampa, Florida",[27.9477,-82.4584]],
+ ["skull","Danny Alonso Island","ybor",w(680,-340),"travel.html","arena","Alonso Arena, the resort villas and the travel dock for Rincón, Valparaíso and Santiago.","Rincón, Puerto Rico",[18.3402,-67.2510]],
+ ["gaspar","Gaspar's Rock","ybor",w(-660,-280),"world.html","rock","A steep rock on the western chart where the old pirate's treasure is said to be buried.","Gasparilla Island, Florida",[26.7490,-82.2620]],
+ ["mangrove","Mangrove Key","ybor",w(-130,690),"world.html","tropic","Low green key to the south with a stilt shack and quiet water."],
+ ["message","Message Island","ybor",w(560,470),"messages.html","tropic","The island just for talking: message, post and challenge each other to games."],
+ ["champions","Champion's Cay","ybor",w(1080,-300),"champions-cay.html","arena","The events and boxing island."],
+ ["s2gate","Season Two Gateway","ybor",w(830,720),"season2.html","port","The dock where the ferries leave for the twelve Season Two islands."],
+ ["atlaspt","Atlas Point","ybor",w(-1050,-300),"atlas.html","tropic","The chart house. You are looking at its map right now."],
+ ["stardock","Stargazer's Dock","ybor",w(300,730),"season2-stars.html","space","Where the Star Galleon lifts off for Stargazer Planet."],
+ ["ruben","Ruben Alvarez Island","fam",w(-1000,-1000),"island.html?i=ruben","tropic","Home of Ruben's Rhythm."],
+ ["adamashlee","Adam and Ashlee Island","fam",w(-600,-1000),"island.html?i=adamashlee","tropic","Home of Adam & Ashlee's Match Deck."],
+ ["ericshere","Eric and Shere Island","fam",w(-200,-1000),"island.html?i=ericshere","tropic","Home of Eric & Shere's Quick Draw."],
+ ["landonshere","Landon and Shere Island","fam",w(200,-1000),"island.html?i=landonshere","tropic","Home of Landon & Shere's Garnish Catch."],
+ ["seavey","Andy Seavey Golf Club","fam",w(600,-1000),"island.html?i=seavey","golf","Fairways over the water and Andy Seavey's Driving Range."],
+ ["evanelise","Evan and Elise Island","fam",w(1000,-1000),"island.html?i=evanelise","tropic","Home of Evan & Elise's Ledger Scramble."],
+ ["ambervick","Amber and Vick Island","fam",w(-1050,-620),"island.html?i=ambervick","tropic","Home of Amber & Vick's Star Match."],
+ ["gerald","Gerald I. Kornreich Island","fam",w(-200,-620),"island.html?i=gerald","tropic","Home of Gerald's Word Vault."],
+ ["kevincraig","Kevin and Craig Island","fam",w(200,-620),"island.html?i=kevincraig","tropic","Home of Kevin & Craig's Bullseye Reflex."],
+ ["lorilarry","Aunt Lori and Uncle Larry Island","fam",w(1080,-620),"island.html?i=lorilarry","tropic","Home of Aunt Lori & Uncle Larry's Cookie Catch."],
+ ["sadie","Sadie Island","fam",w(-1050,20),"island.html?i=sadie","tropic","Home of Sadie's Bubble Pop."],
+ ["megan","Megan Massok Island","fam",w(-700,30),"island.html?i=megan","tropic","Home of Megan's Lantern Lights."],
+ ["greg","Greg Biggerstaff Island","fam",w(700,20),"island.html?i=greg","tropic","Home of Greg's Target Run."],
+ ["brenner","Mark Brenner Island","fam",w(1050,20),"island.html?i=brenner","tropic","Home of Mark Brenner's Sailor Scramble."],
+ ["lafferty","Ed Lafferty Island","fam",w(-800,400),"island.html?i=lafferty","tropic","Home of Ed Lafferty's Serve Return."],
+ ["nakamura","Daisuke Nakamura and Family Island","fam",w(860,400),"island.html?i=nakamura","tropic","Home of The Nakamura Family Melody."],
+ ["tabby","Tabby Island","fam",w(-1000,1000),"island.html?i=tabby","tropic","New on the chart. Home of Tabby's Treasure Catch."],
+ ["hideout","Andy's Private Hideout","fam",w(150,1000),"island.html?i=hideout","rock","New on the chart. Knock the secret pattern to get in."],
+ ["chile","Chile Island","fam",[-33.0420,-71.6270],"island.html?i=chile","city","Chile Island Palabras, pinned on the painted port of Valparaíso.","Valparaíso, Chile",[-33.0420,-71.6270]],
+ ["akiba","Camp Akiba","camp",[41.0080,-75.2630],"camp.html","camp","Around the fire, friendship bracelets and letters home. Pinned on the real camp in the Poconos.","Camp Akiba, Reeders, Pennsylvania"],
+ ["wolfeboro","Wolfeboro Camp","camp",[43.5840,-71.2100],"island.html?i=wolfeboro","camp","New on the chart. The prep camp by the lake in New Hampshire.","Wolfeboro, New Hampshire",[43.5840,-71.2100]],
+ ["perkiomen","Perkiomen School","camp",[40.3930,-75.4940],"island.html?i=perkiomen","school","New on the chart. The prep school in Pennsburg, Pennsylvania.","Perkiomen School, Pennsburg, Pennsylvania",[40.3930,-75.4940]],
+ ["riviera","Riviera Schools","camp",[25.7210,-80.2790],"world-classic.html","school","History, science, math, English, Spanish and the Pledge, from the Riviera Open World.","Riviera Schools, Miami, Florida"],
+ ["adelphi","Adelphi University","camp",[40.7200,-73.6520],"world-classic.html","school","The college campus in the Riviera Open World.","Adelphi University, Garden City, New York",[40.7200,-73.6520]],
+ ["s2ybor","Ybor Cay (Season Two)","s2",s2(0,0),"season2.html","port","Grotto Garage pro boxing, the market, the AI academy and the flag."],
+ ["pyramid","Pyramid Isle","s2",[29.9765,31.1313],"season2.html","desert","Pyramids you can see from the sea. Pinned on Giza.","Pyramids of Giza, Egypt",[29.9765,31.1313]],
+ ["stadium","Stadium Isle","s2",s2(-185,-30),"season2.html","arena","Football, baseball and basketball under the lights."],
+ ["hero","Hero Harbor","s2",s2(35,175),"season2.html","city","Pirate heroes, their statues and their prep school."],
+ ["arcadeatoll","Arcade Atoll","s2",s2(-125,155),"season2.html","tropic","The retro street-fighting cabinet and the classic controller."],
+ ["dragon","Dragon Roost","s2",s2(60,-175),"season2.html","rock","Dragons of every kind, and you can fly them."],
+ ["dino","Ashlee's Dino Cove","s2",s2(-70,-185),"season2.html","tropic","The pirate dinosaur park."],
+ ["magic","Magic City Skyline","s2",[25.7750,-80.1860],"season2.html","city","Neon towers, the metro rail and Midnight Mast Tower. Pinned on Miami.","Downtown Miami, Florida",[25.7750,-80.1860]],
+ ["imperial","Imperial Isle","s2",[41.8899,12.4937],"season2.html","rome","Emperors, Caesar and the arena. Pinned on Rome.","Colosseum, Rome, Italy",[41.8899,12.4937]],
+ ["dubai","Dubai Resort Isle","s2",[25.1180,55.1330],"season2.html","city","The dark pirate resort. Pinned on Dubai.","Palm Jumeirah, Dubai",[25.1180,55.1330]],
+ ["drifter","Drifter's Key","s2",s2(130,265),"season2.html","tropic","A cinema island where the drifter keeps to himself."],
+ ["jackknife","Jackknife City","s2",s2(-240,-150),"season2.html","city","Neon streets and the film King of the Docks."],
+ ["starplanet","Stargazer Planet","sky",s2(360,-330),"season2-stars.html","space","The giant telescope, the Star Galleon and Club Flex Grotto."],
+ ["sculpture","Sculpture Planet","sky",s2(430,-180),"sculpture-planet.html","space","Fifteen sculptures from all over Earth on one small planet."],
+ ["brothers","Adam & Ruben's Isle","sky",s2(-120,-470),"brothers.html","sand","Adam and Ruben's own island: Gaspar's Grotto Jungle Hunt, Ybor Speedway stock cars, GWWF wrestling and the Tide Run. Solo or share play, touch sticks, gamepads and VR."],
+ ["neonshore","Neon Shore 3055","sky",s2(-260,-400),"beach.html","sand","A virtual beach in the year 3055. Build your look in any skin tone, walk the sand, and play Grav-Volley and Shell Rush for doubloons."],
+ ["kensei","Kensei Isle","sky",s2(250,-420),"kensei.html","rock","Island of the blade saints. Five manga heroes answer the call from wherever they are, and duel with one draw of the sword."],
+ ["deep","Ybor Deep Command","sky",s2(300,330),"deep-command.html","port","Boats, drones, the dam and the telescope under one command."]
+];
+var P=RAW.map(function(r){return{id:r[0],name:r[1],g:r[2],lat:r[3][0],lng:r[3][1],page:r[4],kind:r[5],blurb:r[6],q:r[7]||"",pano:r[8]||null,real:!!r[7]&&Math.abs(r[3][0]-C0[0])+Math.abs(r[3][1]-C0[1])>2.2};});
+var HUE={port:"#ffd23f",ybor:"#ff5fb0",fam:"#35e08a",camp:"#ff8a00",s2:"#00d9ff",sky:"#c9a8ff"};
+var byId={};P.forEach(function(p){byId[p.id]=p;});
+
+/* ---------- a small hand-drawn world ---------- */
+var LAND=[
+[-168,66,-156,71,-140,70,-125,70,-110,68,-95,72,-82,73,-78,68,-85,66,-93,61,-88,57,-80,52,-79,58,-70,62,-64,60,-60,55,-56,52,-60,47,-66,45,-70,43,-74,40,-76,35,-81,31,-80,27,-80.3,25.3,-81.8,26,-82.8,28,-84,30,-88,30.3,-90,29,-94,29.5,-97,26,-97.5,22,-95,18.5,-91,18.5,-90.5,21,-87,21.3,-88,16,-84,15.5,-83.5,11,-79.5,9.5,-77.5,8.5,-78,7.5,-83,8.5,-86,11.5,-88,13,-92,14.5,-96,15.8,-102,18,-105.5,20.5,-108,25,-112.5,29.5,-114.7,31.7,-117,32.5,-120.5,34.5,-122.5,37.5,-124,40.5,-124,46.5,-123,49,-128,51,-131,54.5,-135,58,-141,60,-147,61,-152,59,-158,57,-163,55,-158,58.5,-162,60,-165,62,-161,64.5,-166,65.5],
+[-77.5,8.5,-75,11,-72,12,-68,11.5,-62,10.5,-58,7.5,-52,5,-50,1,-44,-2.5,-38,-4,-35,-7,-37,-12,-39,-17,-41,-22,-45,-24,-48.5,-27,-52,-32,-56,-35,-58,-38.5,-62,-40,-65,-43,-66,-47,-69,-51,-68,-54.5,-72,-53.5,-75,-50,-74,-44,-73,-37,-71.5,-30,-70.3,-18.5,-75,-15,-78.5,-9,-81,-5,-80,-1,-78,2,-77.5,6],
+[-9,37,-9,43,-1.5,43.5,-4.5,48.3,1.5,50.5,4,52,8,54,8.5,57,10.5,57.5,12,55.5,14,54,19.5,54.5,21,57,24,59.3,29,60,23,60,21.5,63,25,65.5,22,65.7,17.5,62,18.5,59.5,16,56.5,13,55.5,11,59,7,58,5,61,9,64,14,68,20,70,26,71,31,70,41,67.5,44,68.5,55,68.5,60,69.5,68,68.5,72,72.5,80,73.5,90,75.5,104,77.5,113,74,128,73,140,72.5,152,71,160,69.5,170,70,180,69,180,65,177,62.5,170,60,163,58,162,55,156,51,156,57,152,59,143,59.5,137,54,141,52,140,48,135,43.5,130,42.5,128,39.5,126.5,37,126.5,34.5,129,35.5,129.5,37.5,127.5,40,124,40,121.5,39,118,39,119,37.3,122.5,37,120,35,121.8,31,121,28,118,24.5,114,22.3,110,21,108,21.5,106,19,108.5,16,109.3,12,106.5,9,104.8,8.7,103,10.5,100.5,13.3,99.5,10,103.5,2,104,1.3,101.5,2.8,98.5,8,98.5,12,97.5,16.5,94.5,16,94,19.5,91.5,22.5,88,21.5,86.5,20,82,16.5,80,13,79.8,10.3,77.5,8,76,10.5,73,17,72.7,21,70.5,20.8,68,23.7,66.5,25.3,61.5,25.1,57,25.7,56.5,27,51.5,27.8,50,30.2,48,29.8,50,26.5,51.5,25.5,52,24,54.5,24.2,56.3,26,56.5,24.5,59.8,22.5,58.5,20.4,55,17,52,16,45,12.8,43.3,12.7,42.7,16.5,39,21.5,35,28,34.9,29.5,34.3,31.3,35.8,35,36,36.6,32.5,36.2,30,36.3,27.3,37,26.3,39.5,29,41.1,32,42,36.5,41.2,41.5,41.5,39,44,37,45.5,35,45,33.5,46,30.7,46.3,28.5,44,28,41.5,26,40.8,23.5,40.5,24,38,22.8,36.5,21,38.5,19.5,41.5,16,43.5,13.7,45.5,12.3,45.3,13.5,43.6,16,41.8,18.5,40.2,16.5,39,16,38,15.6,40,12.5,41.8,10.5,43,8.8,44.4,6,43.1,3.2,43.2,3.2,41.9,.3,40,-.3,38.5,-2,36.8,-5.5,36.1],
+[-5.9,35.8,-2,35.2,3,36.9,10,37.2,11,33.5,15,32.3,20,32.8,25,31.7,32.3,31.2,32.5,30,34.9,29.5,33.7,27.8,35.5,24,37.2,21,38.6,18,41.2,14.8,43.2,12.3,43.3,11.3,47,11.2,51.2,11.9,50.8,10,48,5,44,1.2,41,-2,39.3,-6.5,40.6,-11,40.6,-15.5,36.5,-18.3,35,-22,35.5,-24,32.8,-26,32.5,-28.7,30,-31.5,27,-33.9,22,-34.2,18.4,-34.2,17.8,-31,15,-26.5,14.4,-22,11.8,-17,13.5,-12,12.2,-6,9.2,-1,9.6,3.8,6.5,4.3,4,6.3,1,5.8,-3,5,-7.6,4.4,-11.5,6.8,-13.5,9.5,-16.7,12.3,-17.4,14.7,-16.2,19,-17,21.3,-14.8,25.5,-13,27.8,-9.8,30,-9.5,32.7,-6.5,34.3],
+[114,-22,113.5,-26,115,-31.5,115.2,-34.3,119,-34.3,124,-33,129,-31.6,133.5,-32.2,136,-34.8,138,-33,139.7,-36.8,144,-38.3,147,-38.8,150,-37.2,151.3,-33.5,153.5,-28.2,153,-25,149.5,-22,146.3,-19,145.5,-15,143.5,-14,142.5,-10.8,141.5,-13,141,-17.3,139.5,-17.5,136,-15.5,136.8,-12.2,132.5,-11.3,130,-13,129.5,-15,127,-14,125,-15.5,122.3,-17.3,121.5,-19,117,-20.6],
+[-73,78,-60,82,-32,83.5,-20,81.5,-18,76,-22,70.5,-30,68,-40,65,-43.5,60,-48,61,-52,65,-54,70,-58,75.5,-68,76],
+[-180,-90,-180,-74,-150,-76,-120,-73.5,-100,-72,-75,-72,-62,-65,-58,-72,-40,-77,-20,-73,0,-70,30,-69,60,-67,90,-66.5,120,-66.5,150,-68,170,-71.5,180,-74,180,-90],
+[-5.5,50,1.3,51.2,1.7,52.7,-.2,54,-1.5,55.5,-2,57.6,-4,58.6,-6.2,57.5,-5,55,-3,54,-4.5,53.2,-5.2,51.8,-3,51.4],
+[-10,52,-6,52.2,-5.5,54.5,-7.5,55.3,-10,54],
+[130,31.5,131.8,33.5,135.5,34.7,139,35,140.8,36.8,141.8,39.5,141.3,41.4,143,42.3,145.3,43.3,142,45.4,140.3,43,140,40.5,138.5,37.5,136,36,132.5,35.3,130.5,33.8],
+[44,-25,47,-25,49.5,-18,50,-15.5,49,-12,47,-15.5,44,-17,43.5,-22],
+[-84.8,21.9,-82,23.1,-79,22.5,-75,20.7,-74.2,20.2,-77.5,19.9,-78,21.5,-81.5,22.2],
+[-74.4,18.4,-72.5,19.9,-69.8,19.6,-68.4,18.6,-71,17.7],
+[-67.25,18.45,-65.6,18.4,-65.8,17.95,-67.2,17.95],
+[95.5,5.5,98,4,103.5,-1,106,-3,105.5,-5.8,102,-4,98.5,0],
+[109,1.5,111,2,115,5,117,7,119,5,117.5,1,116.5,-3.5,114,-4,110.5,-3],
+[105.5,-6.5,108.5,-6.5,112.5,-6.8,114.5,-8,110,-8,106.5,-7.3],
+[131,-.8,135,-3.3,138,-1.8,141,-2.6,145.5,-4.5,147.5,-6,150,-10.5,147,-9.5,143,-9,141,-9,138.5,-8.2,138,-5.5,134,-4,132,-3],
+[120.5,18.5,122.2,18.3,122,14,124,13,126,9,126.2,6.5,124,6.5,122,7.5,123.5,10.5,121,13.5,120.3,16],
+[79.8,9.5,81.8,7.5,81,6,80,6.2],
+[173,-34.5,175.5,-36.5,178.5,-37.7,177,-39.5,175,-41.5,174.7,-39],
+[172.7,-40.5,174.3,-41.8,171.5,-44.5,169,-46.6,166.5,-45.8,170,-43],
+[-24,65.5,-22,66.4,-16,66.5,-13.5,65,-18,63.4,-22.5,63.8]
+];
+var TW=1440,TH=720,tex=document.createElement("canvas"),texData=null;tex.width=TW;tex.height=TH;
+var style="sat";
+function landPath(g,fx,fy){for(var i=0;i<LAND.length;i++){var a=LAND[i];g.moveTo(fx(a[0]),fy(a[1]));for(var j=2;j<a.length;j+=2)g.lineTo(fx(a[j]),fy(a[j+1]));g.closePath();}}
+function landFill(g,y0,y1){var l=g.createLinearGradient(0,y0,0,y1);
+  if(style==="sat"){l.addColorStop(0,"#f4f8ff");l.addColorStop(.1,"#dfe8ea");l.addColorStop(.17,"#7f9a6a");l.addColorStop(.3,"#3f8a4a");l.addColorStop(.36,"#c9b072");l.addColorStop(.42,"#d9bd7a");l.addColorStop(.47,"#3fae58");l.addColorStop(.53,"#2e9a4c");l.addColorStop(.62,"#c7a968");l.addColorStop(.72,"#4f9a50");l.addColorStop(.86,"#e8eef2");l.addColorStop(1,"#ffffff");}
+  else{l.addColorStop(0,"#f6e3b4");l.addColorStop(.5,"#ecd193");l.addColorStop(1,"#f6e3b4");}
+  return l;}
+function seaFill(g,y0,y1){var l=g.createLinearGradient(0,y0,0,y1);
+  if(style==="sat"){l.addColorStop(0,"#0b2c6e");l.addColorStop(.3,"#0c55b0");l.addColorStop(.5,"#0f7fd0");l.addColorStop(.7,"#0c55b0");l.addColorStop(1,"#0b2c6e");}
+  else{l.addColorStop(0,"#1a2f78");l.addColorStop(.5,"#2a4fb0");l.addColorStop(1,"#1a2f78");}
+  return l;}
+function paintTex(){var g=tex.getContext("2d");g.fillStyle=seaFill(g,0,TH);g.fillRect(0,0,TW,TH);
+  if(style==="chart"){g.strokeStyle="rgba(255,255,255,.16)";g.lineWidth=1;g.beginPath();for(var a=-180;a<=180;a+=30){g.moveTo((a+180)*4,0);g.lineTo((a+180)*4,TH);}for(a=-60;a<=60;a+=30){g.moveTo(0,(90-a)*4);g.lineTo(TW,(90-a)*4);}g.stroke();}
+  g.beginPath();landPath(g,function(x){return(x+180)*4;},function(y){return(90-y)*4;});g.fillStyle=landFill(g,0,TH);g.fill();g.strokeStyle=style==="sat"?"rgba(255,255,255,.35)":"#8a5a1c";g.lineWidth=style==="sat"?1.2:1.6;g.stroke();
+  /* the game's two archipelagos show as a soft glow from far away */
+  [[C0,"255,95,176"],[S0,"0,217,255"]].forEach(function(c){var x=(c[0][1]+180)*4,y=(90-c[0][0])*4,r=g.createRadialGradient(x,y,0,x,y,14);r.addColorStop(0,"rgba("+c[1]+",.9)");r.addColorStop(1,"rgba("+c[1]+",0)");g.fillStyle=r;g.beginPath();g.arc(x,y,14,0,TAU);g.fill();});
+  texData=g.getImageData(0,0,TW,TH).data;}
+
+/* ---------- view ---------- */
+var cv=document.getElementById("map"),g=cv.getContext("2d"),W=0,H=0,dpr=1;
+var mode="globe",lon0=-70,lat0=22,gz=1,mlng=-83.9,mlat=27.2,ms=4,sel=byId.grotto,spin=true,dirty=true,hits=[];
+var still=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);if(still)spin=false;
+var GS=320,gc=document.createElement("canvas");gc.width=gc.height=GS;var gg=gc.getContext("2d"),gimg=gg.createImageData(GS,GS);
+function fit(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);dirty=true;}
+function globeR(){return Math.min(W,H)*.43*gz;}
+function clampMap(){ms=Math.max(Math.max(W/360,H/180)*1.0,Math.min(2600,ms));var hw=W/2/ms,hh=H/2/ms;mlng=Math.max(-180+hw,Math.min(180-hw,mlng));mlat=Math.max(-90+hh,Math.min(90-hh,mlat));}
+function proj(lat,lng){
+  if(mode==="map")return[W/2+(lng-mlng)*ms,H/2-(lat-mlat)*ms,1];
+  var R=globeR(),la=lat*D2R,dl=(lng-lon0)*D2R,l0=lat0*D2R,cl=Math.cos(la);
+  var x=cl*Math.sin(dl),y=Math.cos(l0)*Math.sin(la)-Math.sin(l0)*cl*Math.cos(dl),z=Math.sin(l0)*Math.sin(la)+Math.cos(l0)*cl*Math.cos(dl);
+  return[W/2+R*x,H/2-R*y,z];}
+function drawGlobe(){
+  var R=globeR(),cx=W/2,cy=H/2,l0=lat0*D2R,sl=Math.sin(l0),cl=Math.cos(l0),d=gimg.data,i,px,py,nx,ny,zz,y1,z1,lat,lon,tx,ty,k,sh,o=0,h=GS/2;
+  /* space behind */
+  var bg=g.createRadialGradient(cx,cy,R*.6,cx,cy,Math.max(W,H));bg.addColorStop(0,"#0a1040");bg.addColorStop(1,"#02030f");g.fillStyle=bg;g.fillRect(0,0,W,H);
+  for(i=0;i<90;i++){var sx=(i*197.3)%W,sy=(i*113.7+i*i*7.1)%H;g.fillStyle="rgba(255,255,255,"+(.25+(i%5)*.12)+")";g.fillRect(sx,sy,1.3,1.3);}
+  var halo=g.createRadialGradient(cx,cy,R*.96,cx,cy,R*1.16);halo.addColorStop(0,"rgba(90,190,255,.55)");halo.addColorStop(1,"rgba(90,190,255,0)");g.fillStyle=halo;g.beginPath();g.arc(cx,cy,R*1.16,0,TAU);g.fill();
+  for(py=0;py<GS;py++){ny=(h-py-.5)/h;for(px=0;px<GS;px++,o+=4){nx=(px+.5-h)/h;k=nx*nx+ny*ny;if(k>1){d[o+3]=0;continue;}
+      zz=Math.sqrt(1-k);y1=ny*cl+zz*sl;z1=zz*cl-ny*sl;lat=Math.asin(y1);lon=lon0*D2R+Math.atan2(nx,z1);
+      tx=((lon*R2D+180)*4)%TW;if(tx<0)tx+=TW;ty=(90-lat*R2D)*4;if(ty>=TH)ty=TH-1;i=((ty|0)*TW+(tx|0))*4;sh=.5+.5*zz+.12*Math.max(0,nx*-.5+ny*.6);
+      d[o]=Math.min(255,texData[i]*sh);d[o+1]=Math.min(255,texData[i+1]*sh);d[o+2]=Math.min(255,texData[i+2]*sh);d[o+3]=k>.985?255*(1-k)/.015:255;}}
+  gg.putImageData(gimg,0,0);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";g.drawImage(gc,cx-R,cy-R,R*2,R*2);
+}
+function drawMap(){
+  clampMap();g.fillStyle=seaFill(g,H/2-(90-mlat)*ms,H/2+(90+mlat)*ms);g.fillRect(0,0,W,H);
+  var fx=function(x){return W/2+(x-mlng)*ms;},fy=function(y){return H/2-(y-mlat)*ms;};
+  var step=ms<6?30:ms<20?10:ms<80?2:ms<400?.5:.1,a,a0;g.strokeStyle="rgba(255,255,255,"+(style==="sat"?.1:.18)+")";g.lineWidth=1;g.beginPath();
+  a0=Math.floor((mlng-W/2/ms)/step)*step;for(a=a0;a<mlng+W/2/ms;a+=step){g.moveTo(fx(a),0);g.lineTo(fx(a),H);}
+  a0=Math.floor((mlat-H/2/ms)/step)*step;for(a=a0;a<mlat+H/2/ms;a+=step){g.moveTo(0,fy(a));g.lineTo(W,fy(a));}g.stroke();
+  g.beginPath();landPath(g,fx,fy);g.fillStyle=landFill(g,fy(90),fy(-90));g.fill();g.strokeStyle=style==="sat"?"rgba(255,255,255,.45)":"#8a5a1c";g.lineWidth=1.4;g.stroke();
+  /* game islands as real little islands once you are close */
+  if(ms>55){P.forEach(function(p){if(p.real||p.g==="port")return;var x=fx(p.lng),y=fy(p.lat);if(x<-80||y<-80||x>W+80||y>H+80)return;
+      var r=Math.max(7,(p.id==="main"?.17:p.g==="ybor"?.07:.045)*ms),n=9,s=0,j;for(j=0;j<p.id.length;j++)s=(s*31+p.id.charCodeAt(j))%997;
+      g.beginPath();for(j=0;j<=n;j++){var t=j/n*TAU,rr=r*(.78+.3*Math.abs(Math.sin(t*2.3+s))+.12*Math.sin(t*5+s*2));var X=x+Math.cos(t)*rr*1.15,Y=y+Math.sin(t)*rr*.85;if(j)g.lineTo(X,Y);else g.moveTo(X,Y);}g.closePath();
+      g.fillStyle=style==="sat"?"rgba(120,225,255,.5)":"rgba(255,255,255,.25)";g.lineWidth=Math.max(3,r*.28);g.strokeStyle=g.fillStyle;g.stroke();
+      g.fillStyle=p.kind==="space"?"#8c52ff":p.kind==="rock"?"#9a8f80":style==="sat"?"#3fae58":"#f1d898";g.fill();g.lineWidth=Math.max(1.5,r*.12);g.strokeStyle="#f3e2b0";g.stroke();});}
+}
+function pin(x,y,col,big,label,count){
+  var s=big?1.35:1;g.save();g.translate(x,y);g.scale(s,s);
+  g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(0,1,6,2.5,0,0,TAU);g.fill();
+  g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-11,-12,-11,-27,0,-27);g.bezierCurveTo(11,-27,11,-12,0,0);g.closePath();g.fillStyle=col;g.fill();g.lineWidth=2;g.strokeStyle="#fff";g.stroke();
+  if(count>1){g.fillStyle="#1b1030";g.font="700 11px system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(count,0,-17);}
+  else{g.fillStyle="#fff";g.beginPath();g.arc(0,-17,4,0,TAU);g.fill();}
+  g.restore();
+}
+function labels(list){var used=[];g.font="600 12px system-ui,sans-serif";g.textAlign="center";g.textBaseline="top";g.lineWidth=3.5;g.strokeStyle="rgba(8,6,30,.85)";
+  list.forEach(function(l){var tw=g.measureText(l.t).width,x=Math.max(tw/2+4,Math.min(W-tw/2-4,l.x)),y=l.y+4,r=[x-tw/2-3,y-2,x+tw/2+3,y+15],k;
+    if(!l.must)for(k=0;k<used.length;k++){var u=used[k];if(r[0]<u[2]&&r[2]>u[0]&&r[1]<u[3]&&r[3]>u[1])return;}
+    used.push(r);g.strokeText(l.t,x,y);g.fillStyle=l.must?"#ffe27a":"#fff";g.fillText(l.t,x,y);});
+}
+function draw(){
+  dirty=false;g.setTransform(dpr,0,0,dpr,0,0);
+  if(mode==="globe")drawGlobe();else drawMap();
+  var pts=[],i,p,q;for(i=0;i<P.length;i++){p=P[i];q=proj(p.lat,p.lng);if(q[2]<.08||q[0]<-30||q[1]<-10||q[0]>W+30||q[1]>H+40)continue;pts.push({p:p,x:q[0],y:q[1]});}
+  /* group pins that sit on top of each other */
+  var cl=[],D=mode==="globe"?30:34;pts.sort(function(a,b){return(a.p===sel?-1:0)-(b.p===sel?-1:0);});
+  pts.forEach(function(t){for(var k=0;k<cl.length;k++){var c=cl[k];if(Math.abs(c.x-t.x)<D&&Math.abs(c.y-t.y)<D){c.m.push(t.p);return;}}cl.push({x:t.x,y:t.y,m:[t.p]});});
+  cl.sort(function(a,b){return a.y-b.y;});hits=cl;
+  var labs=[];cl.forEach(function(c){var has=c.m.indexOf(sel)>=0,one=c.m.length===1,lab=one?(mode==="map"&&ms>20||has?c.m[0].name:""):(has?sel.name:c.m.length+" places");
+    pin(c.x,c.y,has?"#ffd23f":HUE[c.m[0].g],has,"",c.m.length);if(lab)labs.push({t:lab,x:c.x,y:c.y,must:has});});
+  labs.sort(function(a,b){return(b.must?1:0)-(a.must?1:0);});labels(labs);
+  var sc=document.getElementById("scale");
+  if(mode==="map"){var km=111.32*Math.cos(mlat*D2R)*(80/ms),mi=km*.6214;sc.textContent="— "+(mi>=10?Math.round(mi):mi.toFixed(1))+" miles —";}else sc.textContent="";
+}
+function loop(){if(spin&&mode==="globe"){lon0+=.12;if(lon0>180)lon0-=360;dirty=true;}if(dirty)draw();requestAnimationFrame(loop);}
+
+/* ---------- moving around ---------- */
+function setMode(m,keep){if(m===mode)return;
+  if(m==="map"&&!keep){mlng=lon0;mlat=lat0;ms=Math.max(3.2,globeR()*D2R*1.25);}
+  if(m==="globe"&&!keep){lon0=mlng;lat0=Math.max(-70,Math.min(70,mlat));gz=1;}
+  mode=m;document.getElementById("mGlobe").setAttribute("aria-pressed",String(m==="globe"));document.getElementById("mMap").setAttribute("aria-pressed",String(m==="map"));dirty=true;}
+function zoom(f,ax,ay){spin=false;
+  if(mode==="globe"){if(f>1&&gz>=2.1){setMode("map");return;}gz=Math.max(.8,Math.min(2.2,gz*f));}
+  else{if(f<1&&ms<=Math.max(W/360,H/180)*1.05){setMode("globe");return;}
+    if(ax!=null){var lng=mlng+(ax-W/2)/ms,lat=mlat-(ay-H/2)/ms;ms*=f;clampMap();mlng=lng-(ax-W/2)/ms;mlat=lat+(ay-H/2)/ms;}else ms*=f;clampMap();}
+  dirty=true;}
+function flyTo(p,z){spin=false;if(mode==="globe"&&z==null){lon0=p.lng;lat0=Math.max(-65,Math.min(65,p.lat));}else{setMode("map",true);mlng=p.lng;mlat=p.lat;ms=z||Math.max(ms,p.real||p.g==="port"?24:420);clampMap();}dirty=true;}
+var ptr={},last=null,moved=0,pinch=0;
+cv.addEventListener("pointerdown",function(e){cv.setPointerCapture(e.pointerId);ptr[e.pointerId]=[e.clientX,e.clientY];last=[e.clientX,e.clientY];moved=0;pinch=0;spin=false;hideRes();});
+cv.addEventListener("pointermove",function(e){if(!ptr[e.pointerId])return;ptr[e.pointerId]=[e.clientX,e.clientY];var ids=Object.keys(ptr);
+  if(ids.length>=2){var a=ptr[ids[0]],b=ptr[ids[1]],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){var r=cv.getBoundingClientRect();zoom(dd/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);}pinch=dd;moved=99;return;}
+  var dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];moved+=Math.abs(dx)+Math.abs(dy);
+  if(mode==="globe"){var k=R2D/globeR();lon0-=dx*k;lat0=Math.max(-80,Math.min(80,lat0+dy*k));if(lon0>180)lon0-=360;if(lon0<-180)lon0+=360;}else{mlng-=dx/ms;mlat+=dy/ms;clampMap();}
+  dirty=true;});
+function up(e){if(!ptr[e.pointerId])return;delete ptr[e.pointerId];pinch=0;if(moved<8){var r=cv.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top);}}
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",function(e){delete ptr[e.pointerId];pinch=0;});
+cv.addEventListener("wheel",function(e){e.preventDefault();var r=cv.getBoundingClientRect();zoom(e.deltaY<0?1.25:.8,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+function tap(x,y){var best=null,bd=1e9;hits.forEach(function(c){var d=Math.hypot(c.x-x,c.y-14-y);if(d<30&&d<bd){bd=d;best=c;}});if(!best)return;
+  if(best.m.length===1){pick(best.m[0]);return;}
+  var a=best.m,la=0,ln=0,span=0;a.forEach(function(p){la+=p.lat;ln+=p.lng;});la/=a.length;ln/=a.length;a.forEach(function(p){span=Math.max(span,Math.abs(p.lat-la),Math.abs(p.lng-ln));});
+  setMode("map",true);mlng=ln;mlat=la;ms=Math.min(2400,Math.max(ms*2.2,Math.min(W,H)*.36/Math.max(span,.004)));clampMap();dirty=true;}
+document.getElementById("zin").addEventListener("click",function(){zoom(1.7);});
+document.getElementById("zout").addEventListener("click",function(){zoom(1/1.7);});
+document.getElementById("home").addEventListener("click",function(){pick(byId.main);flyTo({lat:C0[0],lng:C0[1]},Math.min(W,H)/2.3);});
+document.getElementById("mGlobe").addEventListener("click",function(){setMode("globe");});
+document.getElementById("mMap").addEventListener("click",function(){setMode("map");});
+function setStyle(s){style=s;document.getElementById("sSat").setAttribute("aria-pressed",String(s==="sat"));document.getElementById("sChart").setAttribute("aria-pressed",String(s==="chart"));paintTex();dirty=true;}
+document.getElementById("sSat").addEventListener("click",function(){setStyle("sat");});
+document.getElementById("sChart").addEventListener("click",function(){setStyle("chart");});
+
+/* ---------- the chosen island ---------- */
+function ll(p){return Math.abs(p.lat).toFixed(2)+"° "+(p.lat>=0?"N":"S")+", "+Math.abs(p.lng).toFixed(2)+"° "+(p.lng>=0?"E":"W");}
+function gmaps(p){return p.q?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.q):"https://www.google.com/maps/@?api=1&map_action=map&center="+p.lat+","+p.lng+"&zoom=9&basemap=satellite";}
+function gpano(p){return"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint="+p.pano[0]+","+p.pano[1];}
+var preview=/claude|anthropic/i.test(location.hostname)||location.protocol==="file:";
+function pick(p,quiet){sel=p;dirty=true;
+  document.getElementById("sTag").textContent=GROUPS[p.g]+(p.real||p.g==="port"?" · real place":"");
+  document.getElementById("sName").textContent=p.name;
+  document.getElementById("sWhere").textContent=ll(p)+(p.q?(p.real||p.g==="port"?" · ":" · in the game's waters · real-world tie: ")+p.q:" · in the game's waters");
+  document.getElementById("sBlurb").textContent=p.blurb;
+  var h='<a class="btn" href="'+p.page+'">⛵ Sail there</a><button class="btn peg" type="button" id="aDeck">🧍 Street level</button>'+
+    '<a class="btn g" target="_blank" rel="noopener" href="'+gmaps(p)+'">📍 Google Maps ↗</a>'+
+    (p.pano?'<a class="btn g" target="_blank" rel="noopener" href="'+gpano(p)+'">🚶 Google Street View ↗</a>':'');
+  document.getElementById("sActs").innerHTML=h;document.getElementById("aDeck").addEventListener("click",function(){openDeck(p);});
+  document.getElementById("sNote").textContent=p.q?(p.pano?"Google Maps opens the real place. Street View opens the nearest street Google has photographed.":"Google Maps opens the real place."):"This island is only in the game, so Google Maps opens the stretch of sea where it sits on the chart. Street level here is drawn by the game.";
+  /* on your own website the real Google map shows right here; this preview can only link to it */
+  var em=document.getElementById("sEmbed");em.innerHTML="";
+  if(!preview&&p.q){var f=document.createElement("iframe");f.title="Google Maps: "+p.q;f.loading="lazy";f.referrerPolicy="no-referrer-when-downgrade";f.src="https://www.google.com/maps?q="+encodeURIComponent(p.q)+"&z=14&output=embed";em.appendChild(f);}
+  if(!quiet){try{history.replaceState(null,"","#"+p.id);}catch(e){}}
+}
+/* ---------- search and list ---------- */
+var qEl=document.getElementById("q"),resEl=document.getElementById("res");
+function hideRes(){resEl.style.display="none";}
+qEl.addEventListener("input",function(){var v=qEl.value.trim().toLowerCase();if(!v){hideRes();return;}
+  var m=P.filter(function(p){return(p.name+" "+p.q+" "+GROUPS[p.g]+" "+p.blurb).toLowerCase().indexOf(v)>=0;}).slice(0,8);resEl.innerHTML="";
+  if(!m.length){resEl.innerHTML='<button type="button" disabled>No island by that name<small>Try a person, a school or a city</small></button>';}
+  m.forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p.name;var s=document.createElement("small");s.textContent=GROUPS[p.g]+(p.q?" · "+p.q:"");b.appendChild(s);
+    b.addEventListener("click",function(){hideRes();qEl.value=p.name;pick(p);flyTo(p,p.real||p.g==="port"?24:420);});resEl.appendChild(b);});
+  resEl.style.display="block";});
+qEl.addEventListener("keydown",function(e){if(e.key==="Enter"){var b=resEl.querySelector("button:not([disabled])");if(b)b.click();}if(e.key==="Escape")hideRes();});
+(function(){var L=document.getElementById("list"),n=0;Object.keys(GROUPS).forEach(function(k){var a=P.filter(function(p){return p.g===k;});if(!a.length)return;
+    var d=document.createElement("div");d.className="grp";var h=document.createElement("h3");h.textContent=GROUPS[k]+" ("+a.length+")";d.appendChild(h);var w=document.createElement("div");w.className="isles";
+    a.forEach(function(p){n++;var b=document.createElement("button");b.type="button";b.textContent=p.name;var s=document.createElement("small");s.textContent=p.q?"📍 "+p.q:ll(p);b.appendChild(s);
+      b.addEventListener("click",function(){pick(p);flyTo(p,p.real||p.g==="port"?24:420);document.getElementById("atlas").scrollIntoView({behavior:still?"auto":"smooth",block:"start"});});w.appendChild(b);});
+    d.appendChild(w);L.appendChild(d);});document.getElementById("count").textContent=n+" places on the chart";})();
+
+/* ---------- street level: a look around, drawn by the game ---------- */
+var dk=document.getElementById("deck"),pc=document.getElementById("pano"),pg=pc.getContext("2d"),yaw=0,dp=null,PW=0,PH=0,objs=[],draggingP=null,praf=0;
+function rnd(seed){var a=seed>>>0||1;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function buildScene(p){var s=0,i;for(i=0;i<p.id.length;i++)s=s*31+p.id.charCodeAt(i)|0;var r=rnd(s),o=[],k=p.kind,n;
+  function add(t,b,d,h,c){o.push({t:t,b:b,d:d,h:h,c:c});}
+  var pal=["#ff5fb0","#ffd23f","#00d9ff","#8c52ff","#ff8a00","#35e08a"];
+  if(k==="city"){for(i=0;i<34;i++)add("tower",r()*360,.25+r()*.75,.25+r()*.75,pal[i%6]);for(i=0;i<6;i++)add("palm",r()*360,.7+r()*.3,.3,"");}
+  else if(k==="desert"){add("pyr",20,.5,.62,"#e0b060");add("pyr",52,.42,.5,"#d2a052");add("pyr",78,.34,.36,"#c89648");for(i=0;i<8;i++)add("palm",150+r()*160,.6+r()*.4,.3,"");for(i=0;i<5;i++)add("dune",r()*360,.3,.12,"#e6c27c");}
+  else if(k==="rome"){add("arena",40,.6,.5,"#e8d2a8");for(i=0;i<9;i++)add("col",120+i*24,.75,.42,"#f1e4c8");for(i=0;i<6;i++)add("pine",r()*360,.5+r()*.4,.36,"");}
+  else if(k==="arena"){add("arena",0,.7,.55,"#c94a6a");add("arena",170,.45,.4,"#4a6ac9");for(i=0;i<10;i++)add("palm",r()*360,.6+r()*.4,.3,"");for(i=0;i<6;i++)add("flag",r()*360,.8,.4,pal[i%6]);}
+  else if(k==="camp"){for(i=0;i<26;i++)add("pine",r()*360,.3+r()*.7,.4+r()*.25,"");for(i=0;i<5;i++)add("cabin",40+i*62+r()*20,.8,.2,"#8a5a34");add("fire",200,.95,.12,"");add("flag",20,.85,.5,"#ffd23f");add("mount",110,.2,.3,"#5a78a8");add("mount",250,.2,.36,"#4a6898");}
+  else if(k==="school"){add("school",10,.75,.34,"#a8482e");add("school",190,.55,.28,"#b85a3a");add("flag",40,.85,.55,"#ffd23f");for(i=0;i<14;i++)add("tree",r()*360,.45+r()*.5,.34,"");}
+  else if(k==="golf"){for(i=0;i<9;i++)add("flag",i*40+r()*14,.5+r()*.45,.3,"#ff3d6e");for(i=0;i<10;i++)add("palm",r()*360,.5+r()*.5,.34,"");add("cabin",300,.8,.24,"#f1e4c8");}
+  else if(k==="space"){add("dome",30,.7,.44,"#d9d4f5");add("rocket",150,.75,.56,"#ff5fb0");for(i=0;i<12;i++)add("crystal",r()*360,.4+r()*.6,.14+r()*.2,pal[i%6]);add("planet",250,.1,.3,"#ffb84a");}
+  else if(k==="rock"){add("mount",0,.5,.62,"#6a6258");add("mount",140,.4,.44,"#7a7062");add("mount",250,.45,.5,"#5e564c");for(i=0;i<7;i++)add("palm",r()*360,.7+r()*.3,.3,"");add("chest",200,.95,.1,"");}
+  else{n=k==="port"?6:3;for(i=0;i<22;i++)add("palm",r()*360,.35+r()*.65,.3+r()*.14,"");for(i=0;i<n;i++)add("hut",i*(360/n)+r()*30,.7+r()*.2,.22,pal[i%6]);if(k==="port"){for(i=0;i<8;i++)add("tower",60+r()*70,.5+r()*.3,.2+r()*.2,pal[i%6]);}add("mount",r()*360,.3,.26,"#3f8a4a");}
+  for(i=0;i<3;i++)add("ship",r()*360,.02,.12+r()*.06,"");
+  add("sign",0,1,.3,"");o.sort(function(a,b){return a.d-b.d;});return o;}
+function pfit(){var k=Math.min(2,window.devicePixelRatio||1);PW=pc.clientWidth;PH=pc.clientHeight;pc.width=PW*k;pc.height=PH*k;pg.setTransform(k,0,0,k,0,0);}
+function drawPano(){
+  var p=dp,hz=PH*.56,FOV=92,ppd=PW/FOV,space=p.kind==="space",i,o,x,rel,base,hh,ww;
+  var sky=pg.createLinearGradient(0,0,0,hz);if(space){sky.addColorStop(0,"#05021a");sky.addColorStop(1,"#3a1a7a");}else{sky.addColorStop(0,"#0a5fd0");sky.addColorStop(.6,"#42b6f5");sky.addColorStop(1,"#ffe2a8");}pg.fillStyle=sky;pg.fillRect(0,0,PW,hz+1);
+  function sx(b){rel=((b-yaw)%360+540)%360-180;return PW/2+rel*ppd;}
+  if(space){for(i=0;i<120;i++){x=sx(i*37.7%360);pg.fillStyle="rgba(255,255,255,"+(.4+(i%4)*.15)+")";pg.fillRect(x,(i*53.3)%hz,1.6,1.6);}}
+  else{x=sx(130);var sg=pg.createRadialGradient(x,hz*.3,6,x,hz*.3,PH*.3);sg.addColorStop(0,"rgba(255,252,220,1)");sg.addColorStop(.2,"rgba(255,236,150,.7)");sg.addColorStop(1,"rgba(255,220,120,0)");pg.fillStyle=sg;pg.fillRect(x-PH*.3,0,PH*.6,hz);
+    pg.fillStyle="rgba(255,255,255,.85)";for(i=0;i<9;i++){x=sx(i*41+12);var cy=hz*(.18+(i%3)*.14),cw=60+(i%4)*24;pg.beginPath();pg.ellipse(x,cy,cw,13,0,0,TAU);pg.ellipse(x+cw*.4,cy-9,cw*.5,12,0,0,TAU);pg.ellipse(x-cw*.4,cy-6,cw*.45,10,0,0,TAU);pg.fill();}}
+  var sea=pg.createLinearGradient(0,hz,0,PH);if(space){sea.addColorStop(0,"#4a2a9a");sea.addColorStop(1,"#1a0a40");}else{sea.addColorStop(0,"#1aa6e8");sea.addColorStop(.35,"#0c78c8");sea.addColorStop(1,"#0a4a9a");}pg.fillStyle=sea;pg.fillRect(0,hz,PW,PH-hz);
+  /* the ground you stand on */
+  var gr=pg.createLinearGradient(0,hz+PH*.05,0,PH);var ga=p.kind==="camp"||p.kind==="school"||p.kind==="golf"?["#4fbf62","#2e8a44"]:p.kind==="city"||p.kind==="rome"||p.kind==="arena"?["#b9b4c4","#6e6a80"]:space?["#a890e8","#5a3ab0"]:["#f6e2a6","#e0bf74"];gr.addColorStop(0,ga[0]);gr.addColorStop(1,ga[1]);
+  pg.fillStyle=gr;pg.beginPath();pg.moveTo(0,PH);pg.lineTo(0,hz+PH*.1);for(i=0;i<=24;i++){x=i/24*PW;pg.lineTo(x,hz+PH*.075+Math.sin((x/ppd+yaw)*D2R*3)*PH*.012+Math.sin((x/ppd+yaw)*D2R*7)*PH*.006);}pg.lineTo(PW,PH);pg.closePath();pg.fill();
+  for(i=0;i<objs.length;i++){o=objs[i];x=sx(o.b);if(x<-260||x>PW+260)continue;
+    base=o.t==="ship"?hz+PH*.025:o.t==="planet"?hz*.4:hz+PH*(.082+.28*o.d*o.d);hh=PH*o.h*(.35+.75*o.d);ww=hh*.5;pg.save();pg.translate(x,base);
+    if(o.t==="palm"){pg.strokeStyle="#7a5230";pg.lineWidth=Math.max(2,hh*.07);pg.beginPath();pg.moveTo(0,0);pg.quadraticCurveTo(hh*.14,-hh*.55,hh*.05,-hh);pg.stroke();pg.strokeStyle="#22a04e";pg.lineWidth=Math.max(2,hh*.06);for(var a=0;a<7;a++){var an=a/7*TAU;pg.beginPath();pg.moveTo(hh*.05,-hh);pg.quadraticCurveTo(hh*.05+Math.cos(an)*hh*.3,-hh-hh*.18,hh*.05+Math.cos(an)*hh*.46,-hh+Math.abs(Math.sin(an))*hh*.14+hh*.06);pg.stroke();}}
+    else if(o.t==="pine"||o.t==="tree"){pg.fillStyle="#6a4426";pg.fillRect(-hh*.035,-hh*.25,hh*.07,hh*.25);pg.fillStyle=o.t==="pine"?"#1f7a46":"#2fa652";if(o.t==="pine"){for(a=0;a<3;a++){pg.beginPath();pg.moveTo(0,-hh+a*hh*.2);pg.lineTo(-hh*(.14+a*.06),-hh*.2+a*hh*.02-(2-a)*hh*.2);pg.lineTo(hh*(.14+a*.06),-hh*.2+a*hh*.02-(2-a)*hh*.2);pg.closePath();pg.fill();}}else{pg.beginPath();pg.arc(0,-hh*.6,hh*.3,0,TAU);pg.fill();}}
+    else if(o.t==="tower"){pg.fillStyle="#1c1a3a";pg.fillRect(-ww*.3,-hh,ww*.6,hh);pg.fillStyle=o.c;for(a=0;a<Math.floor(hh/12);a++){pg.fillRect(-ww*.22,-hh+6+a*12,ww*.44,5);}pg.fillStyle=o.c;pg.fillRect(-ww*.3,-hh-3,ww*.6,3);}
+    else if(o.t==="pyr"){pg.fillStyle=o.c;pg.beginPath();pg.moveTo(-hh*.8,0);pg.lineTo(0,-hh);pg.lineTo(hh*.8,0);pg.closePath();pg.fill();pg.fillStyle="rgba(0,0,0,.2)";pg.beginPath();pg.moveTo(0,-hh);pg.lineTo(hh*.8,0);pg.lineTo(hh*.2,0);pg.closePath();pg.fill();}
+    else if(o.t==="dune"||o.t==="mount"){pg.fillStyle=o.c;pg.beginPath();pg.moveTo(-hh*1.4,0);pg.quadraticCurveTo(-hh*.3,-hh*1.2,0,-hh);pg.quadraticCurveTo(hh*.5,-hh*.9,hh*1.4,0);pg.closePath();pg.fill();}
+    else if(o.t==="arena"){pg.fillStyle=o.c;pg.beginPath();pg.ellipse(0,-hh*.5,hh*1.2,hh*.5,0,0,TAU);pg.fill();pg.fillRect(-hh*1.2,-hh*.5,hh*2.4,hh*.5);pg.fillStyle="rgba(20,10,40,.55)";for(a=-5;a<=5;a++){pg.beginPath();pg.arc(a*hh*.2,-hh*.18,hh*.07,Math.PI,0);pg.rect(a*hh*.2-hh*.07,-hh*.18,hh*.14,hh*.18);pg.fill();pg.beginPath();pg.arc(a*hh*.2,-hh*.55,hh*.06,Math.PI,0);pg.rect(a*hh*.2-hh*.06,-hh*.55,hh*.12,hh*.12);pg.fill();}}
+    else if(o.t==="col"){pg.fillStyle=o.c;pg.fillRect(-hh*.05,-hh,hh*.1,hh);pg.fillRect(-hh*.09,-hh,hh*.18,hh*.05);pg.fillRect(-hh*.09,-hh*.05,hh*.18,hh*.05);}
+    else if(o.t==="cabin"||o.t==="hut"||o.t==="school"){var bw=o.t==="school"?hh*2.2:hh*1.1;pg.fillStyle=o.t==="hut"?"#c98a4a":o.c;pg.fillRect(-bw/2,-hh*.62,bw,hh*.62);pg.fillStyle=o.t==="hut"?o.c:"#4a2a1a";pg.beginPath();pg.moveTo(-bw*.58,-hh*.62);pg.lineTo(0,-hh);pg.lineTo(bw*.58,-hh*.62);pg.closePath();pg.fill();pg.fillStyle="#ffe9a0";for(a=0;a<(o.t==="school"?5:1);a++)pg.fillRect(-bw*.38+a*bw*.19,-hh*.45,bw*.09,hh*.18);pg.fillStyle="#3a2010";pg.fillRect(bw*.3,-hh*.34,bw*.1,hh*.34);}
+    else if(o.t==="flag"){pg.strokeStyle="#fff";pg.lineWidth=2;pg.beginPath();pg.moveTo(0,0);pg.lineTo(0,-hh);pg.stroke();pg.fillStyle=o.c;pg.beginPath();pg.moveTo(0,-hh);pg.lineTo(hh*.26,-hh*.9);pg.lineTo(0,-hh*.8);pg.closePath();pg.fill();}
+    else if(o.t==="fire"){pg.fillStyle="#ff8a00";pg.beginPath();pg.moveTo(-hh*.3,0);pg.quadraticCurveTo(0,-hh*1.6,hh*.3,0);pg.closePath();pg.fill();pg.fillStyle="#ffe14a";pg.beginPath();pg.moveTo(-hh*.15,0);pg.quadraticCurveTo(0,-hh*.9,hh*.15,0);pg.closePath();pg.fill();}
+    else if(o.t==="chest"){pg.fillStyle="#7a4a1c";pg.fillRect(-hh*.6,-hh*.7,hh*1.2,hh*.7);pg.fillStyle="#ffd23f";pg.fillRect(-hh*.6,-hh*.45,hh*1.2,hh*.1);pg.beginPath();pg.arc(0,-hh*.75,hh*.4,Math.PI,0);pg.fill();}
+    else if(o.t==="dome"){pg.fillStyle=o.c;pg.beginPath();pg.arc(0,-hh*.35,hh*.5,Math.PI,0);pg.fill();pg.fillRect(-hh*.5,-hh*.35,hh,hh*.35);pg.strokeStyle="#8c52ff";pg.lineWidth=hh*.08;pg.beginPath();pg.moveTo(0,-hh*.6);pg.lineTo(hh*.55,-hh*1.1);pg.stroke();}
+    else if(o.t==="rocket"){pg.fillStyle="#f1f1ff";pg.beginPath();pg.moveTo(0,-hh);pg.quadraticCurveTo(hh*.2,-hh*.6,hh*.12,0);pg.lineTo(-hh*.12,0);pg.quadraticCurveTo(-hh*.2,-hh*.6,0,-hh);pg.fill();pg.fillStyle=o.c;pg.beginPath();pg.moveTo(-hh*.12,0);pg.lineTo(-hh*.28,hh*.02);pg.lineTo(-hh*.12,-hh*.25);pg.moveTo(hh*.12,0);pg.lineTo(hh*.28,hh*.02);pg.lineTo(hh*.12,-hh*.25);pg.fill();}
+    else if(o.t==="crystal"){pg.fillStyle=o.c;pg.beginPath();pg.moveTo(0,-hh);pg.lineTo(hh*.22,-hh*.3);pg.lineTo(hh*.1,0);pg.lineTo(-hh*.1,0);pg.lineTo(-hh*.22,-hh*.3);pg.closePath();pg.fill();}
+    else if(o.t==="planet"){pg.fillStyle=o.c;pg.beginPath();pg.arc(0,0,hh*.3,0,TAU);pg.fill();pg.strokeStyle="#ffe9b8";pg.lineWidth=3;pg.beginPath();pg.ellipse(0,0,hh*.52,hh*.12,-.3,0,TAU);pg.stroke();}
+    else if(o.t==="ship"){pg.fillStyle="#2a1030";pg.beginPath();pg.moveTo(-hh*.7,0);pg.quadraticCurveTo(0,hh*.3,hh*.8,-hh*.08);pg.lineTo(-hh*.7,-hh*.08);pg.fill();pg.fillRect(-hh*.04,-hh,hh*.05,hh);pg.fillStyle="#fff3d6";pg.beginPath();pg.moveTo(0,-hh*.95);pg.quadraticCurveTo(hh*.5,-hh*.6,0,-hh*.2);pg.fill();}
+    else if(o.t==="sign"){var tw;pg.font="700 "+Math.max(15,PW*.045)+"px Georgia,serif";tw=Math.min(PW*.82,pg.measureText(p.name).width+36);pg.fillStyle="#6a4426";pg.fillRect(-tw*.36,-PH*.16,8,PH*.16);pg.fillRect(tw*.36-8,-PH*.16,8,PH*.16);
+      pg.fillStyle="#2a1466";pg.strokeStyle="#ffd23f";pg.lineWidth=3;pg.beginPath();pg.rect(-tw/2,-PH*.25,tw,PH*.1);pg.fill();pg.stroke();pg.fillStyle="#ffe27a";pg.textAlign="center";pg.textBaseline="middle";pg.fillText(p.name,0,-PH*.2,tw-20);}
+    pg.restore();}
+  /* compass */
+  pg.fillStyle="rgba(20,22,34,.7)";pg.fillRect(0,70,PW,24);pg.font="700 13px system-ui,sans-serif";pg.textAlign="center";pg.textBaseline="middle";
+  [["N",0],["NE",45],["E",90],["SE",135],["S",180],["SW",225],["W",270],["NW",315]].forEach(function(c){x=sx(c[1]);pg.fillStyle=c[0].length===1?"#ffd23f":"#cfd6f5";pg.fillText(c[0],x,82);});
+  pg.fillStyle="#fff";pg.beginPath();pg.moveTo(PW/2,94);pg.lineTo(PW/2-6,102);pg.lineTo(PW/2+6,102);pg.fill();
+}
+function panoLoop(){if(!dk.classList.contains("on"))return;drawPano();praf=requestAnimationFrame(panoLoop);}
+function openDeck(p){dp=p;objs=buildScene(p);yaw=-20;dk.classList.add("on");document.getElementById("dName").textContent=p.name;document.getElementById("dSub").textContent="Street level, drawn by the game · drag to look around";
+  var r=document.getElementById("dReal");if(p.pano){r.style.display="";r.href=gpano(p);}else r.style.display="none";pfit();cancelAnimationFrame(praf);panoLoop();try{document.getElementById("dClose").focus({preventScroll:true});}catch(e){}}
+function closeDeck(){dk.classList.remove("on");cancelAnimationFrame(praf);}
+document.getElementById("dClose").addEventListener("click",closeDeck);
+document.addEventListener("keydown",function(e){if(!dk.classList.contains("on"))return;if(e.key==="Escape")closeDeck();if(e.key==="ArrowLeft")yaw-=12;if(e.key==="ArrowRight")yaw+=12;});
+document.getElementById("dL").addEventListener("click",function(){yaw-=30;});
+document.getElementById("dR").addEventListener("click",function(){yaw+=30;});
+document.getElementById("dNext").addEventListener("click",function(){var i=(P.indexOf(dp)+1)%P.length;pick(P[i]);openDeck(P[i]);});
+document.getElementById("peg").addEventListener("click",function(){openDeck(sel);});
+pc.addEventListener("pointerdown",function(e){pc.setPointerCapture(e.pointerId);draggingP=e.clientX;});
+pc.addEventListener("pointermove",function(e){if(draggingP==null)return;yaw-=(e.clientX-draggingP)*(92/Math.max(1,PW));draggingP=e.clientX;});
+pc.addEventListener("pointerup",function(){draggingP=null;});pc.addEventListener("pointercancel",function(){draggingP=null;});
+
+/* ---------- go ---------- */
+window.addEventListener("resize",function(){fit();if(dk.classList.contains("on"))pfit();});
+paintTex();fit();
+var start=byId[(location.hash||"").slice(1)];
+if(start){pick(start,true);flyTo(start,start.real||start.g==="port"?24:420);}else pick(byId.grotto,true);
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

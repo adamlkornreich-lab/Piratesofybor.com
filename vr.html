@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script src="assets/vivid.js" data-vivid="1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Ybor Cay in VR — The Pirates of Ybor</title>
+<meta name="description" content="Stand on the deck of the Pirates of Ybor warship in VR. Works in a VR headset's browser, and as a look-around 3D ride on phones and computers.">
+<meta name="theme-color" content="#05070d">
+<style>
+/* Ybor Cay in VR. © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#05070d;color:#f3ead7;font-family:Georgia,"Times New Roman",serif;overflow:hidden;overscroll-behavior:none}
+#stage{position:fixed;inset:0;touch-action:none}#stage canvas{display:block;width:100%;height:100%}
+.hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));pointer-events:none}
+.hud>*{pointer-events:auto}
+.chip{background:rgba(10,10,14,.78);border:1px solid #c9a24a;border-radius:10px;padding:8px 12px;font-size:15px}
+h1{margin:0;font-size:17px;color:#f6d67a;letter-spacing:.04em}
+button,.lnk{font:700 15px Georgia,serif;color:#f3ead7;background:linear-gradient(#3a2b20,#1d1611);border:1px solid #c9a24a;border-radius:10px;padding:10px 14px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:disabled{opacity:.6;cursor:default}button:focus-visible,.lnk:focus-visible{outline:3px solid #4fb3c8;outline-offset:2px}
+#vrBtn:not(:disabled){background:linear-gradient(#e2b85a,#b9872a);color:#1b1305}
+.ctl{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+#fireBtn{background:linear-gradient(#a32626,#5e1010);min-width:120px;min-height:64px;font-size:18px;justify-content:center}
+#note{position:fixed;left:max(10px,env(safe-area-inset-left));right:150px;bottom:calc(36px + env(safe-area-inset-bottom));max-width:440px;background:rgba(10,10,14,.78);border:1px solid rgba(201,162,74,.6);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4}
+#wm{position:fixed;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));text-align:center;font-size:10px;opacity:.75;pointer-events:none;text-shadow:0 1px 2px #000}
+#wmArt{position:fixed;left:8px;top:74px;width:70px;opacity:.36;pointer-events:none}
+body.invr .hud,body.invr .ctl,body.invr #note{opacity:.35}
+</style><script src="assets/neo3055.js" data-neo="1"></script>
+</head>
+<body>
+<div id="stage" role="img" aria-label="A 3D view from the deck of a pirate warship at night in a storm"></div>
+<div class="hud">
+  <div class="chip"><h1>🥽 Ybor Cay in VR</h1><span id="score">🛢 0</span> barrels sunk</div>
+  <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end"><button id="vrBtn" type="button" disabled>🥽 Checking for a headset…</button><a class="lnk" href="index.html">⚓ Home</a></div>
+</div>
+<p id="note" role="status">Drag to look around. Tap Fire to shoot the floating barrels.</p>
+<div class="ctl" id="ctl"><button id="muteBtn" type="button">🔊 Sound on</button><button id="fireBtn" type="button">💥 Fire</button></div>
+<img id="wmArt" src="assets/brand-watermark.png" alt="">
+<div id="wm">© 2026 Adam Kornreich / R.A. Consulting ❤ Pops &amp; Pippy</div>
+<script type="module" src="world/vr.js"></script>
+<script src="assets/fullscreen.js" data-slot="#ctl"></script>
+</body></html>

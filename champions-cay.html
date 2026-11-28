@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Champion's Cay: Events & Boxing Island — The Pirates of Ybor</title>
+<meta name="description" content="Champion's Cay, the events and boxing island of The Pirates of Ybor: Alonso Arena, the Ybor Cage and the Colosseum of Ybor, with a weekly fight card and the champion's ladder.">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Champion's Cay. © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy */
+.map{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(217,169,68,.5);box-shadow:0 12px 36px rgba(0,0,0,.6)}
+.map svg{display:block;width:100%;height:auto}
+.map a text{font:700 15px Georgia,serif;fill:#fff3c2;paint-order:stroke;stroke:#000;stroke-width:4px}
+.map a:hover .pin,.map a:focus .pin{stroke:#fff;stroke-width:4}
+.card-list{display:grid;gap:10px;margin:14px 0}
+.bout{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:linear-gradient(180deg,#2a2c33,#17181d);border:1px solid rgba(217,169,68,.4);border-radius:14px;padding:12px 14px}
+.bout .d{font-size:1.7rem}.bout b{color:var(--gold2)}.bout small{color:var(--mute);display:block}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.rung{background:#17181d;border:1px solid #3a3c45;border-radius:12px;padding:10px;text-align:center;color:var(--mute)}
+.rung.done{border-color:#8cff3c;color:#eaffd9}.rung.next{border-color:#f6d67a;color:#fff3c2}
+.head{border:2px dashed rgba(217,169,68,.7);border-radius:16px;padding:18px;text-align:center;background:rgba(23,24,29,.8)}
+.head .q{font-size:3rem;line-height:1}
+</style></head>
+<body>
+<main class="wrap">
+  <section class="hero"><span class="kick">The events and boxing island</span><h1>🏝 Champion's Cay</h1>
+    <p class="lead">One island for every fight and every big night: Alonso Arena, the Ybor Cage and the Colosseum of Ybor, with a fight card that runs all week.</p></section>
+
+  <section><h2>The island</h2>
+    <div class="map"><svg viewBox="0 0 900 460" role="img" aria-label="Map of Champion's Cay with three venues">
+      <defs><radialGradient id="sea" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#1f6b7a"/><stop offset="1" stop-color="#0b2030"/></radialGradient>
+      <radialGradient id="land" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#e3c88f"/><stop offset=".7" stop-color="#b8905a"/><stop offset="1" stop-color="#6b5236"/></radialGradient></defs>
+      <rect width="900" height="460" fill="url(#sea)"/>
+      <path d="M150 250 C120 150 260 70 420 80 C560 60 760 110 780 230 C800 340 660 410 470 400 C300 420 170 360 150 250Z" fill="url(#land)" stroke="#f3ead7" stroke-opacity=".5" stroke-width="5"/>
+      <path d="M330 300 C400 250 500 250 590 300" fill="none" stroke="#6b5236" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16"/>
+      <path d="M330 300 C340 230 400 180 460 170 M590 300 C570 230 520 185 460 170" fill="none" stroke="#6b5236" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16"/>
+      <a href="fight.html#box"><circle class="pin" cx="330" cy="300" r="34" fill="#2f62b8" stroke="#f6d67a" stroke-width="3"/><text x="330" y="308" text-anchor="middle" font-size="26">🥊</text><text x="330" y="358" text-anchor="middle">Alonso Arena</text></a>
+      <a href="fight.html#cage"><circle class="pin" cx="590" cy="300" r="34" fill="#4a4d58" stroke="#f6d67a" stroke-width="3"/><text x="590" y="308" text-anchor="middle" font-size="26">🔶</text><text x="590" y="358" text-anchor="middle">The Ybor Cage</text></a>
+      <a href="fight.html#rome"><circle class="pin" cx="460" cy="170" r="40" fill="#9c1f1f" stroke="#f6d67a" stroke-width="3"/><text x="460" y="180" text-anchor="middle" font-size="30">🏛</text><text x="460" y="120" text-anchor="middle">Colosseum of Ybor</text></a>
+      <text x="700" y="200" font-size="34">🌴</text><text x="210" y="220" font-size="34">🌴</text><text x="80" y="110" font-size="30">⛵</text><text x="800" y="400" font-size="30">⚓</text>
+    </svg></div>
+    <p style="color:var(--mute);margin-top:8px">Tap a venue to walk out and fight.</p>
+  </section>
+
+  <section><h2>This week's card</h2>
+    <p style="color:var(--mute)">In-game events. They repeat every week and are always open to play.</p>
+    <div class="card-list" id="bouts"></div>
+  </section>
+
+  <section><h2>The champion's ladder</h2>
+    <div class="ladder" id="ladder"></div>
+    <p style="margin-top:12px"><a class="btn" href="fight.html#box">🔔 Next fight</a> <a class="btn ghost" href="shop.html">🪖 Gladiator Pirate skins</a></p>
+  </section>
+
+  <section><h2>Headline guest</h2>
+    <div class="head"><div class="q">❓</div><h3 style="color:var(--gold2);margin:6px 0">Guest champion: to be announced</h3>
+      <p style="max-width:560px;margin:0 auto;color:var(--fog)">This corner is held for a real-world guest champion. A name goes up here only once that champion has signed on.</p></div>
+  </section>
+
+  <section class="panel"><h2>Book a real event</h2><p>Want a fight-night party at Gaspar's Grotto? <a href="plank-bar.html">Book the Plank Bar</a> for the space and entertainment.</p></section>
+</main>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var BOUTS=[["🥊","Monday Night Boxing","Alonso Arena · three rounds, judges' cards","fight.html#box"],["🔶","Wednesday Cage Night","The Ybor Cage · pirate MMA with kicks","fight.html#cage"],["🏛","Friday Colosseum Games","Colosseum of Ybor · gladiator pirate MMA by torchlight","fight.html#rome"],["👑","Saturday Title Night","Alonso Arena · the road to King Thunder","fight.html#box"]];
+  var box=document.getElementById("bouts");
+  BOUTS.forEach(function(b){var d=document.createElement("div");d.className="bout";
+    var i=document.createElement("div");i.className="d";i.textContent=b[0];
+    var m=document.createElement("div");var t=document.createElement("b");t.textContent=b[1];var s=document.createElement("small");s.textContent=b[2];m.appendChild(t);m.appendChild(s);
+    var a=document.createElement("a");a.className="btn";a.href=b[3];a.textContent="Fight";
+    d.appendChild(i);d.appendChild(m);d.appendChild(a);box.appendChild(d);});
+  var NAMES=["Ruben","Greg","Mark","Ed","Gerald","King Thunder"],beat=0;
+  try{beat=(JSON.parse(localStorage.getItem("py_fightprog")||"null")||{beat:0}).beat||0;}catch(e){}
+  var lad=document.getElementById("ladder");
+  NAMES.forEach(function(n,k){var r=document.createElement("div");r.className="rung"+(k<beat?" done":k===beat?" next":"");r.textContent=(k<beat?"✅ ":k===beat?"🥊 ":"🔒 ")+n;lad.appendChild(r);});
+})();
+</script>
+</body></html>

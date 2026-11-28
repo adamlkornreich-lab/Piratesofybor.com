@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam & Eve Season Three: East of Eden</title>
+<style>
+  /* Layout idea: one cinema screen on top, episode reel under it, matching the First Voyage page. */
+  :root{--ink:#f6ead2;--gold:#e9b949;--deep:#0d1b2a;--panel:#14283d;--line:#2c4a66;--ember:#d2553f;
+    --display:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--body:Georgia,"Times New Roman",serif;color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:radial-gradient(circle at 50% 0,#1d3b57,#0d1b2a 70%) #0d1b2a;color:var(--ink);font-family:var(--body);line-height:1.45;min-height:100vh}
+  main{max-width:720px;margin:0 auto;padding:18px 16px 96px;position:relative;z-index:1}
+  .eyebrow{text-align:center;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:6px 0 0}
+  h1{font-family:var(--display);font-size:1.9rem;margin:.15em 0 .1em;text-align:center;text-wrap:balance;
+    background:linear-gradient(100deg,#e9b949 20%,#fff6d0 40%,#e9b949 60%);background-size:200% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+  @keyframes shine{to{background-position:-200% 0}}
+  .sub{text-align:center;opacity:.8;margin:0 0 16px;font-style:italic}
+  h2{font-family:var(--display);color:var(--gold);font-size:1.2rem;margin:26px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 24px #0006}
+  #cinema{background:#000;padding:0;overflow:hidden}
+  #cinema:fullscreen{display:flex;flex-direction:column;justify-content:center;border:0;border-radius:0}
+  #stage{position:relative;overflow:hidden;background:#000;aspect-ratio:400/240}
+  .layer{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease}
+  .layer.on{opacity:1}
+  .layer svg{display:block;width:100%;height:100%;transform-origin:var(--ox,50%) 62%;animation:kb 9s ease-out forwards}
+  @keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.16)}}
+  #stage::before,#stage::after{content:"";position:absolute;left:0;right:0;height:8%;background:#000;z-index:4}
+  #stage::before{top:0}#stage::after{bottom:0}
+  .vig{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,#000b 100%)}
+  .grain{position:absolute;inset:-60%;z-index:3;pointer-events:none;opacity:.1;animation:grain .7s steps(5) infinite;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @keyframes grain{20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,-3%)}80%{transform:translate(5%,4%)}}
+  #tcard{position:absolute;inset:0;z-index:5;display:grid;place-content:center;gap:6px;text-align:center;background:#000;opacity:0;pointer-events:none;transition:opacity .9s ease;padding:0 8%}
+  #tcard.on{opacity:1}
+  #tc1{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+  #tc2{font-family:var(--display);font-size:clamp(1.3rem,6vw,2.1rem);color:#fff6d0;text-wrap:balance}
+  #tc3{font-size:.8rem;font-style:italic;opacity:.7}
+  .under{padding:4px 12px 14px}
+  #caption.in{animation:capin 1.4s ease both}
+  @keyframes capin{from{opacity:0;transform:translateY(6px)}}
+  #eptitle{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.8;margin:10px 4px 0;text-align:center}
+  #caption{min-height:5.6em;padding:8px 6px 4px;font-size:1.08rem;text-align:center;color:#fff;margin:0}
+  #who{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;min-height:1.2em}
+  #bar{height:5px;background:#0b1622;border-radius:3px;overflow:hidden;margin:6px 0 10px}
+  #bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+  .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  button{font:inherit;color:var(--deep);background:var(--gold);border:0;border-radius:999px;padding:10px 18px;font-weight:bold;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  button:focus-visible{outline:3px solid #fff6d0;outline-offset:2px}
+  button:disabled{opacity:.4;cursor:default}
+  .reel{display:grid;gap:8px}
+  .ep{display:grid;grid-template-columns:2.2em 1fr;gap:10px;align-items:start;width:100%;text-align:left;background:#0f2133;color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:normal}
+  .ep b{font-family:var(--display);color:var(--gold);font-size:1.3rem;line-height:1.1}
+  .ep strong{display:block}
+  .ep small{display:block;opacity:.75;font-size:.86rem}
+  .ep[aria-current="true"]{border-color:var(--gold);background:#17324b}
+  .mark{position:fixed;right:-14px;bottom:26px;width:210px;opacity:.11;pointer-events:none;z-index:0}
+  footer{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:12px 8px 10px;font-size:.82rem;z-index:2;
+    background:linear-gradient(transparent,#0d1b2aee 40%);color:var(--gold);pointer-events:none}
+  .spark{display:inline-block;animation:tw 1.8s ease-in-out infinite}
+  .spark:nth-child(2){animation-delay:.6s}
+  @keyframes tw{50%{opacity:.25;transform:scale(.7) rotate(20deg)}}
+  .twk{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .twk:nth-child(2n){animation-delay:.9s}.twk:nth-child(3n){animation-delay:1.6s}
+  .bob{animation:bob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes bob{50%{transform:translateY(3px)}}
+  .flick{animation:flick 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+  @keyframes flick{50%{transform:scale(1.12,.9);opacity:.8}}
+  .fall{animation:fall .9s linear infinite}
+  @keyframes fall{to{transform:translateY(40px)}}
+  @media (prefers-reduced-motion:reduce){h1,.spark,.twk,.bob,.flick,.fall,.grain,.layer svg,#caption.in{animation:none}.layer,#tcard{transition:none}}
+</style>
+<script src="assets/neo3055.js" data-neo="1"></script>
+</head>
+<body>
+<svg class="mark" viewBox="0 0 200 200" aria-hidden="true">
+  <g fill="#e9b949">
+    <path d="M40 78 100 34l60 44q-60-22-120 0z"/><rect x="36" y="76" width="128" height="10" rx="5"/>
+    <path d="M52 92 44 60l30 26zM148 92l8-32-30 26z"/>
+    <ellipse cx="100" cy="122" rx="54" ry="44"/>
+    <ellipse cx="100" cy="176" rx="40" ry="20"/>
+    <path d="M22 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM176 20l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM172 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+  </g>
+  <g fill="#0d1b2a"><circle cx="80" cy="116" r="7"/><path d="M106 108h30v14q-15 10-30 0z"/><path d="M92 134h16l-8 8z"/>
+    <circle cx="100" cy="58" r="8"/><path d="M84 68l32-8M84 60l32 8" stroke="#0d1b2a" stroke-width="4"/></g>
+</svg>
+<main>
+  <p class="eyebrow">Season Three</p>
+  <h1>Adam &amp; Eve: East of Eden</h1>
+  <p class="sub">Directed &amp; Produced by Adam Kornreich with Claude<br>An R.A. Consulting original series, told by Pops &amp; Pippy</p>
+
+  <div class="card" id="cinema">
+    <div id="stage">
+      <div class="layer" id="la"></div><div class="layer" id="lb"></div>
+      <div class="vig"></div><div class="grain"></div>
+      <div id="tcard"><span id="tc1"></span><span id="tc2"></span><span id="tc3"></span></div>
+    </div>
+    <div class="under">
+    <p id="eptitle"></p>
+    <p id="caption"><span id="who"></span><span id="line"></span></p>
+    <div id="bar"><i></i></div>
+    <div class="row">
+      <button class="ghost" id="back" type="button">Back</button>
+      <button id="play" type="button">Play</button>
+      <button class="ghost" id="next" type="button">Next</button>
+      <button class="ghost" id="score" type="button" aria-pressed="false">Music: Off</button>
+      <button class="ghost" id="full" type="button">Full screen</button>
+    </div>
+    </div>
+  </div>
+
+  <h2>Episodes</h2>
+  <div class="reel" id="reel"></div>
+  <p style="text-align:center;margin:26px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a style="display:inline-block;padding:10px 16px;border:1px solid rgba(233,185,73,.55);border-radius:8px;color:#f6d67a;text-decoration:none" href="adam-eve-first-voyage.html">The First Voyage: Feature Film</a><a style="display:inline-block;padding:10px 16px;border:1px solid rgba(233,185,73,.55);border-radius:8px;color:#f6d67a;text-decoration:none" href="adam-eve-trivia.html">The First Voyage: Short &amp; Trivia</a><a style="display:inline-block;padding:10px 16px;border:1px solid rgba(233,185,73,.55);border-radius:8px;color:#f6d67a;text-decoration:none" href="eden.html">In the Garden</a><a style="display:inline-block;padding:10px 16px;border:1px solid rgba(233,185,73,.55);border-radius:8px;color:#f6d67a;text-decoration:none" href="movie.html">The Pirates of Ybor Movie</a><a style="display:inline-block;padding:10px 16px;border:1px solid rgba(233,185,73,.55);border-radius:8px;color:#f6d67a;text-decoration:none" href="index.html">Home</a></p>
+</main>
+<footer><span class="spark">✦</span> © 2026 Adam Kornreich / R.A. Consulting ❤ Pops &amp; Pippy <span class="spark">✦</span></footer>
+
+<script>
+(function(){
+"use strict";
+var SKY={dawn:["#f4b183","#f9dfb0"],day:["#7fc8f0","#cfeaf7"],gold:["#f2a65a","#fbe0a0"],dusk:["#3a3158","#c9705a"],
+  night:["#0d1b2a","#1d3b57"],storm:["#23283a","#6b6f7c"],pre:["#22344f","#e7a977"]};
+var ROBE={A:"#8a6a3a",E:"#c2567a",C:"#7a3b2e",B:"#efe6cc",S:"#5d8fbf",W:"#a35d8a",L:"#6b2d6b",J:"#c98a2b",X:"#6f7f8f"};
+var SKIN={A:"#c98d5e",E:"#d9a074",C:"#b97f52",B:"#d2996b",S:"#cf9566",W:"#c48a60",L:"#b0764a",J:"#c08557",X:"#b98a66"};
+
+function fig(spec){
+  var p=spec.split(":"),k=p[0],x=+p[1],y=+(p[2]||190),t=k.toUpperCase(),kid=k!==t,old=p[3]==="old",kneel=p[3]==="kneel";
+  var s=kid?0.62:1,h=kneel?16:30,r=ROBE[t],sk=SKIN[t],o="<g transform='translate("+x+","+y+") scale("+s+")'>";
+  o+="<rect x='-8' y='"+(-h)+"' width='16' height='"+h+"' rx='6' fill='"+r+"'/>";
+  if(t==="E"||t==="W")o+="<path d='M-10 "+(-h-8)+"q10-16 20 0l2 20h-24z' fill='"+(old?"#c9c9c9":"#5a3418")+"'/>";
+  o+="<circle cx='0' cy='"+(-h-8)+"' r='8.5' fill='"+sk+"'/>";
+  if(old&&t==="A")o+="<path d='M-7 "+(-h-5)+"q7 12 14 0v6q-7 8-14 0z' fill='#d8d8d8'/>";
+  if(t==="L")o+="<path d='M-8 "+(-h-15)+"l3-7 5 5 5-5 3 7z' fill='#e9b949'/>";
+  if(p[3]==="mark")o+="<circle cx='0' cy='"+(-h-11)+"' r='2' fill='#fff6d0'/>";
+  if(p[3]==="baby")o+="<ellipse cx='9' cy='"+(-h+12)+"' rx='7' ry='5' fill='#fff3dc'/>";
+  return o+"</g>";
+}
+function sheep(x,y){return "<g transform='translate("+x+","+y+")'><ellipse rx='11' ry='7' fill='#f4f1e8'/><circle cx='10' cy='-3' r='4' fill='#3b3b3b'/><rect x='-6' y='5' width='2' height='6' fill='#3b3b3b'/><rect x='4' y='5' width='2' height='6' fill='#3b3b3b'/></g>";}
+function cat(x,y,s,hat){
+  var o="<g class='bob' transform='translate("+x+","+y+") scale("+s+")'><ellipse cx='0' cy='0' rx='14' ry='18' fill='#1a1410'/><circle cx='0' cy='-24' r='12' fill='#1a1410'/>";
+  o+="<path d='M-11-30l2-12 8 8zM11-30l-2-12-8 8z' fill='#1a1410'/><circle cx='-4' cy='-25' r='1.8' fill='#ffe27a'/><circle cx='5' cy='-25' r='1.8' fill='#ffe27a'/>";
+  o+=hat?"<path d='M-16-34 0-48l16 14q-16-6-32 0z' fill='#000'/><rect x='-17' y='-36' width='34' height='4' rx='2' fill='#e9b949'/>":"<path d='M-12-32q12-8 24 0l-1 4q-11-6-22 0z' fill='#d2553f'/>";
+  return o+"<path d='M12 8q14 2 10-14' fill='none' stroke='#1a1410' stroke-width='4' stroke-linecap='round'/></g>";
+}
+function draw(sc,n){
+  var c=SKY[sc.sky],has=function(k){return sc.p.indexOf(k)>=0;},o="";
+  o+="<svg viewBox='0 0 400 240' role='img' aria-label='Scene "+n+"'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='"+c[0]+"'/><stop offset='1' stop-color='"+c[1]+"'/></linearGradient>";
+  o+="<linearGradient id='bm' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fff6d0' stop-opacity='.9'/><stop offset='1' stop-color='#fff6d0' stop-opacity='.1'/></linearGradient></defs><rect width='400' height='240' fill='url(#g)'/>";
+  if(has("stars")){o+="<g fill='#fff'>";[[40,30],[95,55],[150,22],[210,48],[265,26],[320,60],[365,32],[60,80],[340,95],[180,70]].forEach(function(s){o+="<circle class='twk' cx='"+s[0]+"' cy='"+s[1]+"' r='1.4'/>";});o+="</g>";}
+  if(has("sun"))o+="<circle cx='320' cy='"+(sc.sky==="day"?56:sc.sky==="gold"?96:150)+"' r='64' fill='#fff3b0' opacity='.28'/><circle cx='320' cy='"+(sc.sky==="day"?56:sc.sky==="gold"?96:150)+"' r='26' fill='#ffe27a'/>";
+  if(has("moon"))o+="<circle cx='322' cy='52' r='18' fill='#f3ecd0'/><circle cx='330' cy='47' r='16' fill='"+c[0]+"'/>";
+  if(has("clouds"))o+="<g fill='#1a1d26'><ellipse cx='90' cy='40' rx='90' ry='26'/><ellipse cx='230' cy='30' rx='110' ry='30'/><ellipse cx='350' cy='46' rx='80' ry='24'/></g>";
+  if(has("gate"))o+="<path class='flick' d='M30 150q6-22 12 0z' fill='#ff8a3d'/><rect x='24' y='150' width='24' height='3' fill='#caa23d'/>";
+  if(has("city")){o+="<g fill='#2a1c2e'>";[[40,90,26],[72,70,22],[100,100,30],[136,60,24],[166,84,28],[200,50,26],[232,92,30],[268,72,24],[298,100,34],[338,80,26]].forEach(function(b){o+="<rect x='"+b[0]+"' y='"+b[1]+"' width='"+b[2]+"' height='"+(190-b[1])+"'/>";});o+="</g><g fill='#ffd36b'>";[[48,110],[80,90],[110,130],[144,80],[174,110],[208,70],[208,110],[244,120],[276,96],[310,130],[346,100]].forEach(function(w){o+="<rect class='twk' x='"+w[0]+"' y='"+w[1]+"' width='4' height='6'/>";});o+="</g>";}
+  var gcol={plain:"#b9935a",hills:"#2f8f4e",wheat:"#d8a73a",grey:"#8d8a80",rock:"#a8553a",deck:"#5a3a22",hall:"#2b1c24"}[sc.g];
+  if(sc.g==="hills"){o+="<ellipse cx='110' cy='250' rx='240' ry='84' fill='#2f8f4e'/><ellipse cx='320' cy='256' rx='210' ry='74' fill='#3faa5c'/>";}
+  else if(sc.g==="deck"){o+="<rect y='176' width='400' height='64' fill='#12324a'/><rect y='196' width='400' height='44' fill='"+gcol+"'/><g stroke='#3d2715' stroke-width='2'><path d='M0 208h400M0 222h400'/></g><rect y='186' width='400' height='6' fill='#7a5230'/><g fill='#7a5230'><rect x='30' y='166' width='6' height='30'/><rect x='130' y='166' width='6' height='30'/><rect x='270' y='166' width='6' height='30'/><rect x='366' y='166' width='6' height='30'/></g><rect y='164' width='400' height='5' fill='#7a5230'/><rect x='196' y='20' width='8' height='176' fill='#3d2715'/><circle class='flick' cx='246' cy='176' r='20' fill='#ffd36b' opacity='.25'/><rect x='241' y='168' width='10' height='14' rx='2' fill='#ffd36b'/><rect x='150' y='190' width='34' height='30' rx='4' fill='#6b4226'/>";}
+  else{o+="<rect y='186' width='400' height='54' fill='"+gcol+"'/>";}
+  if(sc.g==="wheat"||sc.g==="grey"){o+="<g stroke='"+(sc.g==="grey"?"#6f6c64":"#b78420")+"' stroke-width='2'>";for(var i=6;i<400;i+=11)o+="<path d='M"+i+" 240V"+(170+(i*7%17))+"'/>";o+="</g>";}
+  if(sc.g==="rock")o+="<path d='M0 186l60-40 50 30 70-50 60 46 80-34 80 48z' fill='#8c4530'/>";
+  if(has("hut"))o+="<rect x='270' y='150' width='70' height='42' fill='#8d7b63'/><path d='M262 152l43-30 43 30z' fill='#6b4226'/><rect x='298' y='166' width='14' height='26' fill='#3d2715'/>";
+  if(has("wall"))o+="<g fill='#9a8f84' stroke='#5b534c'><rect x='220' y='170' width='30' height='16'/><rect x='250' y='170' width='30' height='16'/><rect x='280' y='170' width='30' height='16'/><rect x='235' y='154' width='30' height='16'/><rect x='265' y='154' width='30' height='16'/></g>";
+  if(has("bigwall"))o+="<rect y='150' width='400' height='90' fill='#6f655c'/><g fill='#6f655c'><rect x='0' y='136' width='30' height='16'/><rect x='60' y='136' width='30' height='16'/><rect x='120' y='136' width='30' height='16'/><rect x='180' y='136' width='30' height='16'/><rect x='240' y='136' width='30' height='16'/><rect x='300' y='136' width='30' height='16'/><rect x='360' y='136' width='40' height='16'/></g>";
+  if(has("altars"))o+="<g fill='#8f8a82'><rect x='110' y='168' width='44' height='22' rx='3'/><rect x='246' y='168' width='44' height='22' rx='3'/></g><ellipse cx='132' cy='166' rx='14' ry='5' fill='#b78420'/>";
+  if(has("lamb"))o+=sheep(268,160);
+  if(has("beam"))o+="<path d='M250 0h36l14 168h-64z' fill='url(#bm)'/>";
+  if(has("glow"))o+="<circle class='flick' cx='200' cy='70' r='44' fill='#fff6d0' opacity='.35'/>";
+  if(has("altar1"))o+="<rect x='178' y='160' width='44' height='24' rx='3' fill='#8f8a82'/><path class='flick' d='M192 160q8-22 16 0z' fill='#ff8a3d'/>";
+  if(has("stones"))o+="<g fill='#9a958c'><ellipse cx='200' cy='188' rx='30' ry='9'/><ellipse cx='192' cy='180' rx='16' ry='7'/><ellipse cx='210' cy='179' rx='13' ry='6'/><ellipse cx='201' cy='172' rx='10' ry='5'/></g><rect x='190' y='164' width='22' height='3' rx='1.5' fill='#d8c48a'/>";
+  if(has("pipe"))o+="<rect x='186' y='196' width='26' height='4' rx='2' fill='#d8c48a' transform='rotate(-14 199 198)'/>";
+  if(has("birds")){o+="<g fill='none' stroke='#1a1410' stroke-width='2' stroke-linecap='round'>";[[120,70],[160,50],[200,80],[240,44],[280,66],[210,30]].forEach(function(b){o+="<path class='bob' d='M"+b[0]+" "+b[1]+"q6-7 12 0q6-7 12 0'/>";});o+="</g>";}
+  if(has("fire"))o+="<circle class='flick' cx='200' cy='184' r='34' fill='#ff8a3d' opacity='.22'/><path class='flick' d='M190 192q10-30 20 0z' fill='#ff8a3d'/><path class='flick' d='M195 192q5-16 10 0z' fill='#ffe27a'/>";
+  if(has("bowls"))o+="<g fill='#d8c48a'><path d='M150 196h14q-7 8-14 0z'/><path d='M172 196h14q-7 8-14 0z'/><path d='M214 196h14q-7 8-14 0z'/><path d='M236 196h14q-7 8-14 0z'/></g>";
+  if(has("forge"))o+="<circle class='flick' cx='330' cy='176' r='26' fill='#ff8a3d' opacity='.4'/><rect x='316' y='176' width='28' height='14' fill='#3b3b3b'/><path d='M60 190l40-50 40 50z' fill='#c9a36b'/>";
+  if(has("hall"))o+="<g fill='#3d2433'><rect x='30' y='40' width='22' height='150'/><rect x='348' y='40' width='22' height='150'/></g><path class='flick' d='M36 40q5-18 10 0zM354 40q5-18 10 0z' fill='#ff8a3d'/><rect x='170' y='150' width='60' height='40' rx='4' fill='#4b2b3f'/>";
+  if(has("sheep"))o+=sheep(60,196)+sheep(92,206)+sheep(36,212);
+  if(has("crowd")){for(var q=0;q<9;q++)o+=fig("X:"+(40+q*14)+":"+(212+(q%3)*6));}
+  if(has("rain")){o+="<g stroke='#bcd3e6' stroke-width='1.5' opacity='.7'>";for(var r=10;r<400;r+=22)o+="<path class='fall' d='M"+r+" "+(60+(r*5%70))+"l-4 14'/>";o+="</g>";}
+  if(has("cats"))o+=cat(167,172,1,true)+cat(120,196,.62,false);
+  (sc.f||[]).forEach(function(f){o+=fig(f);});
+  if(sc.card)o+="<rect x='30' y='86' width='340' height='62' rx='8' fill='#0d1b2a' opacity='.82'/><text x='200' y='112' text-anchor='middle' fill='#e9b949' font-family='Georgia,serif' font-size='13' letter-spacing='1.5'>"+sc.card[0]+"</text><text x='200' y='132' text-anchor='middle' fill='#f6ead2' font-family='Georgia,serif' font-size='13' letter-spacing='1.5'>"+sc.card[1]+"</text>";
+  return o+"</svg>";
+}
+function deck(sky,who,line){return {sky:sky||"night",g:"deck",p:sky==="pre"||sky==="dawn"?["cats"]:["stars","moon","cats"],who:who,line:line};}
+
+var EPS=[
+ {t:"The First Harvest",d:"Adam and Eve build a home from bare ground. Two sons grow into two very different men.",s:[
+  deck("night","Pops","I said the Garden was the end of the easy part. Tonight we go east."),
+  {sky:"dawn",g:"plain",p:["gate"],f:["A:170","E:210:190:baby"],who:"Eve",line:"In the Garden the fruit fell into our hands. Here it will come out of them. Dig."},
+  {sky:"day",g:"hills",p:["sun","hut","sheep"],f:["c:140:200","b:96:198","E:220"],who:"Eve",line:"One of you feeds us. One of you guards what is small. I need both."},
+  {sky:"gold",g:"wheat",p:["sun"],f:["A:150","C:210"],who:"Cain",line:"I didn't make the ground sing, Father. I made it obey."},
+  {sky:"dusk",g:"hills",p:["sheep","stars"],f:["B:120:200","C:300:196"],who:"Abel",line:"Stay. Watch the sun go down with me."},
+  {sky:"night",g:"plain",p:["stars","fire"],f:["A:130","E:160","C:250","B:280"],who:"Adam",line:"We took everything and gave nothing back. At the new moon, each of us brings a gift."},
+  deck("night","Pops","Gifts. Aye. It should have been a happy day.")]},
+ {t:"Two Offerings",d:"Both brothers bring a gift. One is accepted, one is not, and jealousy takes root.",s:[
+  deck("night","Pops","What do you give the One who made everything? It isn't what, little one. It's how."),
+  {sky:"night",g:"hills",p:["stars","moon","sheep"],f:["B:200:200"],who:"Abel",line:"You're the best lamb I have. So you're the one."},
+  {sky:"dawn",g:"wheat",p:[],f:["C:200"],who:"Cain",line:"The best pile stays. The rest is still food. It still came from my hands."},
+  {sky:"day",g:"hills",p:["altars","lamb","beam"],f:["C:90:196","B:320:196"],who:"The Hilltop",line:"Light falls on Abel's altar. Cain's basket sits untouched in shadow."},
+  {sky:"dusk",g:"plain",p:["hut"],f:["C:140","E:200"],who:"Eve",line:"It was never the basket, my son. It was what you kept back."},
+  {sky:"night",g:"wheat",p:["stars","glow"],f:["C:200"],who:"The Voice",line:"Why are you angry? Sin is crouching at your door. It wants you. But you can rule over it."},
+  deck("night","Pippy","He got a warning. So he listened... right?")]},
+ {t:"The Field",d:"Cain ignores the warning, and the first family loses a son.",s:[
+  deck("night","Pops","This is the hard one, Pippy. Stay close."),
+  {sky:"dawn",g:"plain",p:["hut"],f:["B:200","E:240"],who:"Eve",line:"Then go, and bring your brother home for supper."},
+  {sky:"day",g:"wheat",p:["sun"],f:["B:170","C:240"],who:"Abel",line:"Whatever you think I have, I'd share it. I'd give you half."},
+  {sky:"day",g:"wheat",p:["birds","pipe"],f:[],who:"The Far Field",line:"The birds rise all at once. A reed pipe falls to the soil. Then silence."},
+  {sky:"dusk",g:"grey",p:["glow"],f:["C:200:190:kneel"],who:"The Voice",line:"Where is Abel, your brother? His blood cries out to me from the ground."},
+  {sky:"dusk",g:"plain",p:["hut","bowls","sheep","stars"],f:["E:200:188"],who:"The Homestead",line:"Eve sets four bowls by the fire. The flock comes home with no shepherd."},
+  deck("night","Pops","Am I my brother's keeper? Every one of us is. That's why the story got written down.")]},
+ {t:"The Mark",d:"Cain is sent to wander, marked for protection and not for death. Eve mourns.",s:[
+  deck("night","Pops","He got less than he deserved. That's called mercy, and it's the strangest part of the tale."),
+  {sky:"dusk",g:"grey",p:["glow"],f:["C:200:190:kneel"],who:"The Voice",line:"You will be a wanderer on the earth. But no one will lay a hand on you."},
+  {sky:"night",g:"plain",p:["stars","fire","hut"],f:["C:90:190:mark","A:150","E:250"],who:"Eve",line:"I lost two sons today. One of them is still breathing. Go, and stay alive."},
+  {sky:"dawn",g:"hills",p:["stones","sheep"],f:["A:130:200","E:158:200"],who:"Eve",line:"We were told we would return to the dust. I did not know a child could go first."},
+  {sky:"day",g:"plain",p:["sun"],f:["C:190:190:mark","W:240"],who:"Awan",line:"You are marked, not cursed. Someone decided you should live. I intend to find out why."},
+  {sky:"gold",g:"rock",p:["sun"],f:["C:180:196:mark","W:210:196"],who:"The Land of Nod",line:"A wide, empty country of red rock. Cain looks back once. Home is gone from view."},
+  deck("night","Pops","Where do you go when you can't go home? You build something. For better or worse.")]},
+ {t:"City of Cain",d:"Cain builds the first city. His line invents music, metalwork and tents, and loses its way.",s:[
+  deck("night","Pops","When the ground won't feed you, you learn to build. Clever hands. Restless heart."),
+  {sky:"day",g:"rock",p:["sun","wall"],f:["C:180:196:mark","W:140:196:baby"],who:"Cain",line:"A wall against wandering. I'll name it for the boy, Enoch."},
+  {sky:"gold",g:"plain",p:["city"],f:[],card:["SIX GENERATIONS LATER","THE CITY OF ENOCH"],who:"The City",line:"One wall becomes streets, towers and markets."},
+  {sky:"day",g:"plain",p:["city","forge"],f:["J:100","J:200","J:300","C:250:196:mark"],who:"Jubal",line:"Great-grandfather, listen! I made the wind hold a tune."},
+  {sky:"night",g:"hall",p:["hall"],f:["L:200:150","C:90:190:mark","X:300","X:320"],who:"Lamech",line:"If Cain is avenged seven times, then Lamech seventy-seven!"},
+  {sky:"night",g:"plain",p:["stars","moon","city","bigwall"],f:["C:200:150:mark"],who:"Cain",line:"I built a wall to keep the wandering out. I built it around the wrong thing."},
+  deck("night","Pops","Adam and Eve had their own news coming. Good news, for once.")]},
+ {t:"Seth",d:"The finale. A new son is born, hope returns, and storm clouds gather for Season Four.",s:[
+  deck("pre","Pippy","I'm not going to bed on a sad ending."),
+  {sky:"day",g:"plain",p:["hut","stones"],f:["A:120:190:old","E:160:190:old"],who:"Adam",line:"The ground is not the same without the boys. Neither are we."},
+  {sky:"dawn",g:"hills",p:["hut","sun"],f:["E:300:192:baby","A:260:192:old"],who:"Eve",line:"His name is Seth. Not to replace Abel. To carry on from him."},
+  {sky:"day",g:"hills",p:["sun","stones","sheep"],f:["s:150:200","E:250:200:old"],who:"Eve",line:"He was your brother. He guarded what was small. Now that is your work."},
+  {sky:"gold",g:"hills",p:["sun","altar1","crowd"],f:["S:250:196","s:276:198","A:330:204:old","E:356:204:old"],who:"Eve",line:"We lost a garden and planted a people. I would not have believed it either."},
+  {sky:"storm",g:"plain",p:["clouds","rain","city"],f:[],card:["TEN GENERATIONS LATER, A MAN NAMED","NOAH PICKED UP A HAMMER"],who:"The Horizon",line:"A single drop of rain hits dry earth."},
+  deck("dawn","Pops","That's next season. And you'll like it. There's a boat.")]}
+];
+
+var ep=0,sc=0,timer=null,$=function(i){return document.getElementById(i);};
+var playB=$("play"),L=[$("la"),$("lb")],cur=0,tc=$("tcard"),tcT=null,lastEp=-1;
+var NUM=["One","Two","Three","Four","Five","Six"];
+var ac=null,master=null,osc=[],scoreOn=false;
+var CH={day:[146.83,220,293.66,369.99],dawn:[146.83,220,293.66,369.99],gold:[130.81,196,261.63,329.63],
+  night:[146.83,220,293.66,349.23],dusk:[123.47,185,246.94,293.66],pre:[146.83,220,293.66,349.23],storm:[110,164.81,220,261.63]};
+function mood(k){if(!ac)return;var c=CH[k]||CH.night;osc.forEach(function(o,i){try{o.frequency.setTargetAtTime(c[i],ac.currentTime,1.2);}catch(e){}});}
+function score(){
+  var b=$("score");
+  try{
+    if(!ac){
+      ac=new (window.AudioContext||window.webkitAudioContext)();
+      master=ac.createGain();master.gain.value=0;
+      var lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=850;master.connect(lp);lp.connect(ac.destination);
+      for(var i=0;i<4;i++){var o=ac.createOscillator(),g=ac.createGain();o.type=i%2?"sine":"triangle";o.detune.value=i*4-6;g.gain.value=i===3?0.14:0.24;o.connect(g);g.connect(master);o.start();osc.push(o);}
+    }
+    scoreOn=!scoreOn;
+    if(scoreOn)ac.resume();
+    master.gain.setTargetAtTime(scoreOn?0.14:0,ac.currentTime,0.6);
+    mood(EPS[ep].s[sc].sky);
+  }catch(e){scoreOn=false;}
+  b.textContent="Music: "+(scoreOn?"On":"Off");b.setAttribute("aria-pressed",scoreOn?"true":"false");
+}
+function card(a,b,c,hold){
+  $("tc1").textContent=a;$("tc2").textContent=b;$("tc3").textContent=c;tc.classList.add("on");
+  clearTimeout(tcT);if(!hold)tcT=setTimeout(function(){tc.classList.remove("on");},2600);
+}
+function show(){
+  var e=EPS[ep],s=e.s[sc],nx=1-cur,cap=$("caption");
+  L[nx].style.setProperty("--ox",(20+(sc*37+ep*23)%60)+"%");
+  L[nx].innerHTML=draw(s,sc+1);L[nx].classList.add("on");L[cur].classList.remove("on");cur=nx;
+  if(ep!==lastEp){lastEp=ep;card("Episode "+NUM[ep],e.t,"Adam & Eve: East of Eden");}
+  else{clearTimeout(tcT);tc.classList.remove("on");}
+  $("eptitle").textContent="Episode "+(ep+1)+" · "+e.t;
+  $("who").textContent=s.who||"";$("line").textContent=s.line;
+  cap.classList.remove("in");void cap.offsetWidth;cap.classList.add("in");
+  $("bar").firstElementChild.style.width=((sc+1)/e.s.length*100)+"%";
+  $("back").disabled=ep===0&&sc===0;
+  $("next").disabled=ep===EPS.length-1&&sc===e.s.length-1;
+  Array.prototype.forEach.call(document.querySelectorAll(".ep"),function(b,i){b.setAttribute("aria-current",i===ep?"true":"false");});
+  mood(s.sky);
+}
+function step(d){
+  var n=sc+d;
+  if(n>=EPS[ep].s.length){if(ep<EPS.length-1){ep++;sc=0;}else{stop();card("End of Season Three","Directed & Produced by Adam Kornreich with Claude","Next season: Noah",true);return;}}
+  else if(n<0){if(ep>0){ep--;sc=EPS[ep].s.length-1;}else return;}
+  else sc=n;
+  show();
+}
+function stop(){clearInterval(timer);timer=null;playB.textContent="Play";}
+function play(){
+  if(timer){stop();return;}
+  if(ep===EPS.length-1&&sc===EPS[ep].s.length-1){ep=0;sc=0;lastEp=-1;show();}
+  playB.textContent="Pause";timer=setInterval(function(){step(1);},7000);
+}
+$("score").addEventListener("click",score);
+$("full").addEventListener("click",function(){
+  try{var c=$("cinema");if(document.fullscreenElement){document.exitFullscreen();}else{var r=(c.requestFullscreen||c.webkitRequestFullscreen);if(r){var p=r.call(c);if(p&&p.catch)p.catch(function(){});}}}catch(e){}
+});
+playB.addEventListener("click",play);
+$("next").addEventListener("click",function(){stop();step(1);});
+$("back").addEventListener("click",function(){stop();step(-1);});
+var reel=$("reel");
+EPS.forEach(function(e,i){
+  var b=document.createElement("button");b.type="button";b.className="ep";
+  var n=document.createElement("b");n.textContent=i+1;
+  var w=document.createElement("span"),t=document.createElement("strong"),d=document.createElement("small");
+  t.textContent=e.t;d.textContent=e.d;w.appendChild(t);w.appendChild(d);b.appendChild(n);b.appendChild(w);
+  b.addEventListener("click",function(){stop();ep=i;sc=0;lastEp=-1;show();window.scrollTo({top:0,behavior:"smooth"});});
+  reel.appendChild(b);
+});
+show();
+window.__S3={EPS:EPS,draw:draw};
+})();
+</script>
+<script src="assets/grit.js"></script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bouche's Mixmaster — The Pirates of Ybor</title>
+<meta name="description" content="Bouche's Mixmaster: a DJ battle on the deck of the Treasure Ship. Trade sets with DJ Bouche 1v1 or 2v2, stay on the beat, and call Josh in for a special appearance.">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Bouche's Mixmaster. © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy */
+.mm-head{padding:18px 0 6px}
+.mm-head .where{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ember,#e04a3a)}
+.mm-head h1{margin:0;color:var(--gold2);font-size:clamp(2rem,7vw,3rem);line-height:1.05}
+.mm-head p{margin:6px 0 0;color:var(--mute);max-width:66ch}
+.sb{max-width:820px;margin:10px auto 6px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.tm{border-radius:10px;border:2px solid #2aa3a8;background:#17181d;padding:6px 10px;min-width:0}
+.tm.b{border-color:#c43a2c;text-align:right}
+.tm b{display:block;color:#f3ead7;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm span{font:700 1.3rem Georgia,serif;color:var(--gold2)}
+.tm i{font-style:normal;color:var(--gold);margin-left:6px;letter-spacing:2px}
+.tm.b i{margin:0 6px 0 0}
+.tm.up{box-shadow:0 0 0 3px rgba(246,214,122,.55)}
+.rd{text-align:center;color:var(--gold2);font-size:.85rem;max-width:11ch;line-height:1.2}
+.arena{position:relative;max-width:820px;margin:0 auto;border:3px solid #6b4b12;border-radius:12px;overflow:hidden;box-shadow:0 0 0 3px #15151a,0 18px 40px rgba(0,0,0,.7);background:#05060a}
+#mm{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:manipulation}
+.say{max-width:820px;margin:8px auto 0;text-align:center;color:#f3ead7;font-style:italic;min-height:3em}
+.who{max-width:820px;margin:6px auto 0;text-align:center;color:var(--gold2);font-weight:700;min-height:1.5em}
+.pads{max-width:820px;margin:6px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pads button{min-height:76px;border-radius:14px;border:3px solid #6b4b12;background:#17181d;color:#f3ead7;font:700 1.05rem Georgia,serif;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;padding:4px}
+.pads button small{display:block;font:400 .72rem system-ui,sans-serif;opacity:.7}
+.pads button:nth-child(1){border-color:#5aa0ff}.pads button:nth-child(2){border-color:#ff9a3c}.pads button:nth-child(3){border-color:#ff3fa4}.pads button:nth-child(4){border-color:#8cff3c}
+.pads button.hit{background:#f6d67a;color:#111}
+.pads.off button{opacity:.4}
+.ctl{max-width:820px;margin:8px auto 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#josh{min-height:52px;border-radius:12px;border:2px solid #6b4b12;background:#23252c;color:#b9b1a2;font:700 1.05rem Georgia,serif;cursor:pointer}
+#josh.ready{background:linear-gradient(180deg,#f6d67a,#d9a944);color:#15100a;border-color:#fff3c4;animation:joshp .7s infinite alternate}
+@keyframes joshp{to{box-shadow:0 0 22px rgba(246,214,122,.8)}}
+@media (prefers-reduced-motion:reduce){#josh.ready{animation:none}}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+@media (max-width:560px){.modes{grid-template-columns:minmax(0,1fr)}}
+.modes button,.diff button,.venues button{border-radius:12px;border:2px solid rgba(217,169,68,.45);background:#17181d;color:#f3ead7;padding:10px 12px;font:inherit;cursor:pointer;text-align:left;min-height:48px;min-width:0}
+.modes button b{display:block;color:var(--gold2);font-size:1.1rem}
+.modes button span{font-size:.85rem;color:var(--mute)}
+.modes button[aria-pressed=true],.diff button[aria-pressed=true],.venues button[aria-pressed=true]{background:linear-gradient(180deg,#3a2f14,#231c0c);border-color:#f6d67a}
+.case{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.case{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.case div{background:#17181d;border:1px dashed rgba(217,169,68,.4);border-radius:10px;padding:10px;text-align:center;opacity:.45;min-width:0;font-size:.85rem;color:var(--mute)}
+.case div.on{opacity:1;border-style:solid;border-color:#f6d67a;box-shadow:0 0 16px rgba(246,214,122,.25)}
+.case div span{display:block;font-size:1.8rem}.case div b{display:block;color:var(--gold2);font-size:.95rem}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.pick button{border-radius:12px;border:2px solid rgba(217,169,68,.45);background:#17181d;color:#f3ead7;padding:10px;font:inherit;cursor:pointer;min-height:64px;min-width:0}
+.pick button b{display:block;color:var(--gold2)}.pick button[aria-pressed=true]{background:linear-gradient(180deg,#3a2f14,#231c0c);border-color:#f6d67a}
+.lbl{margin:10px 0 0;color:var(--gold2);font-weight:700}
+.fine{color:var(--mute);font-size:.82rem;margin:8px 0 0}
+.diff{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.diff button,.venues button{text-align:center}
+.venues{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.mm-panel{max-width:820px;margin:12px auto 0}
+.mm-panel h2{margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.stats div{background:#17181d;border:1px solid rgba(217,169,68,.4);border-radius:10px;padding:10px;min-width:0}
+.stats b{color:var(--gold2);display:block}
+.how{color:var(--mute);font-size:.9rem;max-width:820px;margin:12px auto 0}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<main class="wrap">
+  <div class="mm-head"><div class="where">Four venues · free to play · all ages</div><h1>Bouche's Mixmaster</h1>
+    <p>DJ Bouche has the decks and he's taking challengers. Trade four-bar sets, stay on the beat, and win the crowd over three rounds. Fill your hype meter and Josh makes a special appearance to double your points. Battle on the ship, in the boxing ring, at the stadium or at the house, win the grand prizes, or call the winner on the Prediction Board.</p></div>
+
+  <div class="sb" aria-label="Scoreboard">
+    <div class="tm a" id="tA"><b id="nA">Challengers</b><span id="sA">0</span><i id="pA"></i></div>
+    <div class="rd" id="rd">Pick a battle</div>
+    <div class="tm b" id="tB"><b id="nB">DJ Bouche</b><i id="pB"></i><span id="sB">0</span></div>
+  </div>
+  <div class="arena"><canvas id="mm" width="800" height="600" aria-label="DJ battle stage: two booths, a crowd, and notes falling down four lanes toward the hit line"></canvas></div>
+  <p class="say" id="say" role="status" aria-live="polite">DJ Bouche: Pick your battle. One on one or tag team, I'm ready either way.</p>
+
+  <div id="play" hidden>
+    <div class="who" id="who"></div>
+    <div class="pads" id="pads">
+      <button type="button" data-l="0">Scratch<small>D</small></button>
+      <button type="button" data-l="1">Kick<small>F</small></button>
+      <button type="button" data-l="2">Clap<small>J</small></button>
+      <button type="button" data-l="3">Horn<small>K</small></button>
+    </div>
+    <div class="ctl"><button type="button" id="josh" disabled>📣 Call Josh · fill the hype meter</button><button type="button" class="btn ghost" id="quit">Quit</button></div>
+  </div>
+
+  <section class="panel mm-panel" id="menu">
+    <h2>Choose your battle</h2>
+    <p class="lbl">Venue</p>
+    <div class="venues" id="venues" role="group" aria-label="Venue">
+      <button type="button" data-v="deck" aria-pressed="true">⚓ Treasure Ship</button>
+      <button type="button" data-v="ring" aria-pressed="false">🥊 Boxing Ring</button>
+      <button type="button" data-v="stadium" aria-pressed="false">🏟 Stadium</button>
+      <button type="button" data-v="house" aria-pressed="false">🏠 The House</button>
+    </div>
+    <p class="lbl">Battle</p>
+    <div class="modes" id="modes" role="group" aria-label="Battle mode">
+      <button type="button" data-m="solo1" aria-pressed="true"><b>1v1 · You vs DJ Bouche</b><span>Solo. Out-mix the house DJ.</span></button>
+      <button type="button" data-m="duo1" aria-pressed="false"><b>1v1 · Player 1 vs Player 2</b><span>Two players, one screen. Take turns on the pads. Bouche hosts.</span></button>
+      <button type="button" data-m="solo2" aria-pressed="false"><b>2v2 · You &amp; Pops vs Bouche &amp; Lita</b><span>Tag team. You play two bars, Pops the bar cat plays two.</span></button>
+      <button type="button" data-m="duo2" aria-pressed="false"><b>2v2 · Two players vs Bouche &amp; Lita</b><span>Team up. Player 1 opens the set, Player 2 tags in.</span></button>
+      <button type="button" data-m="predict" aria-pressed="false"><b>🔭 Prediction Board</b><span>Two house crews battle. Call the winner for free and watch it play out.</span></button>
+    </div>
+    <div id="predBox" hidden>
+      <p class="lbl" id="predT">Tonight's exhibition</p>
+      <div class="pick" id="pick" role="group" aria-label="Call the winner"></div>
+      <p class="fine">Calls are free. A right call pays doubloons, a wrong call costs nothing. Three right calls in a row wins the Oracle's Spyglass and a 250 doubloon jackpot. Doubloons and prizes are in-game only and have no cash value.</p>
+    </div>
+    <div class="diff" id="diff" role="group" aria-label="How good is DJ Bouche tonight">
+      <button type="button" data-d="easy" aria-pressed="false">Opening act</button>
+      <button type="button" data-d="mid" aria-pressed="true">Headliner</button>
+      <button type="button" data-d="hard" aria-pressed="false">Legend</button>
+    </div>
+    <button type="button" class="btn" id="go">▶ Start the battle</button>
+  </section>
+
+  <section class="panel mm-panel" id="result" hidden>
+    <h2 id="resT">Battle over</h2>
+    <p id="resP"></p>
+    <div class="stats" id="stats"></div>
+    <button type="button" class="btn" id="again">↻ Run it back</button> <button type="button" class="btn ghost" id="toMenu">Change battle</button>
+  </section>
+
+  <section class="panel mm-panel">
+    <h2>Grand prizes</h2>
+    <div class="case" id="case"></div>
+    <p class="fine">Win a battle at each venue to collect its prize. Hold all four and the Mixmaster Crown is yours, with 500 doubloons. Prizes are kept on this device.</p>
+  </section>
+
+  <p class="how"><b>How it works.</b> Each round, both sides play the same four bars. Tap a pad as its record crosses the gold line: on the beat scores more, and streaks add a bonus. Round 1 is East Coast, Round 2 is Miami Bass, and the Final Round is Josh's Rave, worth double. Perfect hits fill your hype meter; when it is full, call Josh and he doubles your points for the rest of the set. Every battle opens with a cinematic camera shot of the venue. <a href="arcade.html">Back to the Arcade</a> · <a href="club.html">Flex Grotto (21+)</a></p>
+</main>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i);};
+var cv=$("mm"),g=cv.getContext("2d"),W=800,H=600;
+var FONT='"Pirata One",Georgia,serif';
+var LANES=[{n:"Scratch",c:"#5aa0ff"},{n:"Kick",c:"#ff9a3c"},{n:"Clap",c:"#ff3fa4"},{n:"Horn",c:"#8cff3c"}];
+var ROUNDS=[{s:"east",label:"Round 1",sub:"East Coast",pts:1,dens:.35},{s:"miami",label:"Round 2",sub:"Miami Bass",pts:1,dens:.55},{s:"rave",label:"Final Round",sub:"Josh's Rave · double points",pts:2,dens:.75}];
+var SK={easy:[.32,.36],mid:[.52,.32],hard:[.74,.2]};
+var LOOK={
+  p1:{coat:"#1f6f78",skin:"#c98d62",head:"bandana",hc:"#c22a2a"},
+  p2:{coat:"#6a3fa0",skin:"#e0b48c",head:"bandana",hc:"#e8b84a"},
+  bouche:{coat:"#7a1515",skin:"#b9835a",head:"phones",beard:1},
+  lita:{coat:"#b0277a",skin:"#d8a47f",head:"hair",hc:"#1a1014"},
+  pops:{cat:1},pippy:{cat:1,dog:1},
+  josh:{coat:"#d9a944",skin:"#c98d62",head:"captain",horn:1,trim:"#15100a"}};
+var VENUES={deck:{n:"The Treasure Ship",floor:"#2a1c12",rail:"#3a2718"},ring:{n:"The Boxing Ring",floor:"#39506a",rail:"#c22a2a"},stadium:{n:"The Stadium",floor:"#1f5a2c",rail:"#e9e2d0"},house:{n:"The House",floor:"#5a3a22",rail:"#2a1a10"}};
+var PRIZES=[["deck","⚓","Golden Anchor","Win on the Treasure Ship"],["ring","🥊","Golden Glove Belt","Win in the Boxing Ring"],["stadium","🏆","Stadium Cup","Win at the Stadium"],["house","🔑","Keys to the House","Win at the House"],["oracle","🔭","Oracle's Spyglass","3 right calls in a row"],["crown","👑","Mixmaster Crown","Grand prize: all four venues"]];
+var venue="deck",PM=null,pickIx=-1,cine=null;
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var trophies=lsGet("py_mm_trophies",{}),streak=lsGet("py_mm_streak",0);
+function showCase(){$("case").innerHTML=PRIZES.map(function(p){return '<div class="'+(trophies[p[0]]?"on":"")+'"><span>'+p[1]+'</span><b>'+p[2]+'</b>'+p[3]+'</div>';}).join("");}
+function award(k){if(trophies[k])return false;trophies[k]=1;lsSet("py_mm_trophies",trophies);showCase();return true;}
+function shot(title,sub,dur,cx,cy,k){cine={t0:performance.now(),dur:dur,title:title,sub:sub,cx:cx,cy:cy,k:k};}
+var mode="solo1",diff="mid",M=null,pulse=0,beatQ=[],hooked=false,pops=[],flash=[0,0,0,0],lastT=0,tagFlash=0;
+function beats(){return window.PoyBeats||null;}
+function perf(){return performance.now();}
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+function say(t){$("say").textContent=t;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function hash(seed,a,b){var x=Math.sin(seed*99.7+a*12.9898+b*78.233)*43758.5453;return x-Math.floor(x);}
+
+/* ---------- match setup ---------- */
+function member(name,key,human,skill){return {name:name,look:LOOK[key],human:human,skill:skill||null};}
+function team(name,members){return {name:name,members:members,score:0,pts:0,hype:0,turnScore:0,hits:0,perf:0,miss:0,joshCalls:0};}
+function rs(){var p=.36+Math.random()*.38;return [p,Math.min(.9-p,.34)];}
+function newMatch(){
+  var two=Math.random()<.5,a,b;
+  if(two){a=team("Bouche & Lita",[member("DJ Bouche","bouche",false,rs()),member("Lita","lita",false,rs())]);b=team("Pops & Pippy",[member("Pops","pops",false,rs()),member("Pippy","pippy",false,rs())]);}
+  else{var pool=[["DJ Bouche","bouche"],["Lita","lita"],["Pops","pops"],["Pippy","pippy"]],i=Math.floor(Math.random()*4),j=(i+1+Math.floor(Math.random()*3))%4;
+    a=team(pool[i][0],[member(pool[i][0],pool[i][1],false,rs())]);b=team(pool[j][0],[member(pool[j][0],pool[j][1],false,rs())]);}
+  function str(T){var x=0;T.members.forEach(function(m){x+=m.skill[0]+m.skill[1]*.6;});return x/T.members.length;}
+  var d=str(a)-str(b),pay=Math.abs(d)<.05?[40,40]:(d>0?[30,60]:[60,30]);
+  PM={teams:[a,b],pay:pay};pickIx=-1;
+  $("predT").textContent="Tonight's exhibition at "+VENUES[venue].n+" · who takes it?";
+  $("pick").innerHTML="";
+  [a,b].forEach(function(T,ix){var bt=document.createElement("button");bt.type="button";bt.setAttribute("aria-pressed","false");
+    var nb=document.createElement("b");nb.textContent=T.name;bt.appendChild(nb);bt.appendChild(document.createTextNode((pay[ix]===30?"Favorite":pay[ix]===60?"Underdog":"Even match")+" · right call pays 🪙 "+pay[ix]));
+    bt.addEventListener("click",function(){pickIx=ix;[].forEach.call($("pick").children,function(x,k){x.setAttribute("aria-pressed",String(k===ix));});});$("pick").appendChild(bt);});
+}
+function build(){
+  if(mode==="predict"){PM.teams.forEach(function(T){T.score=T.pts=T.hype=T.turnScore=T.hits=T.perf=T.miss=T.joshCalls=0;});return PM.teams;}
+  var s=SK[diff],lita=[Math.max(.1,s[0]-.1),s[1]+.04];
+  if(mode==="solo1")return [team("You",[member("You","p1",true)]),team("DJ Bouche",[member("DJ Bouche","bouche",false,s)])];
+  if(mode==="duo1")return [team("Player 1",[member("Player 1","p1",true)]),team("Player 2",[member("Player 2","p2",true)])];
+  if(mode==="solo2")return [team("You & Pops",[member("You","p1",true),member("Pops","pops",false,[.5,.32])]),team("Bouche & Lita",[member("DJ Bouche","bouche",false,s),member("Lita","lita",false,lita)])];
+  return [team("Players 1 & 2",[member("Player 1","p1",true),member("Player 2","p2",true)]),team("Bouche & Lita",[member("DJ Bouche","bouche",false,s),member("Lita","lita",false,lita)])];
+}
+function start(){
+  var B=beats();
+  if(mode==="predict"){if(!PM)newMatch();if(pickIx<0){say("DJ Bouche: Make your call first. Tap the crew you think takes it.");return;}}
+  if(!B){say("The sound system is still loading. Give it a second and tap Start again.");return;}
+  var ok=B.isOn()?true:B.start("east",false);
+  if(!ok||!B.clock()){say("This browser will not start the sound engine, and the battle needs the beat to keep time.");return;}
+  if(!hooked){hooked=true;B.onStep(function(n,t,i){if(i%4===0)beatQ.push(t);});}
+  M={teams:build(),r:-1,phase:"intro",t0:perf(),order:[0,1],turnIx:0,turn:null,seed:Math.random()*1000,banner:"",bannerSub:"",winner:-1};
+  $("menu").hidden=true;$("result").hidden=true;$("play").hidden=false;$("pads").hidden=mode==="predict";$("josh").hidden=mode==="predict";
+  shot(VENUES[venue].n,mode==="predict"?"Exhibition battle · your call: "+M.teams[pickIx].name:M.teams[0].name+" vs "+M.teams[1].name,3400,400,300,1.5);
+  nextRound();hud();
+  try{document.querySelector(".sb").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
+}
+function nextRound(){
+  var B=beats();M.r++;var R=ROUNDS[M.r];
+  M.turnIx=0;M.order=M.r%2?[1,0]:[0,1];M.seed=Math.random()*1000;M.phase="intro";M.t0=perf();M.turn=null;
+  M.banner=R.label;M.bannerSub=R.sub;
+  if(!B.isOn())B.start(R.s,false);else if((B.pendingStyle()||B.style())!==R.s)B.mixTo(R.s);
+  if(M.r===2){M.teams[0].hype=Math.min(100,M.teams[0].hype+40);M.teams[1].hype=Math.min(100,M.teams[1].hype+40);B.fx("horn");shot("FINAL ROUND","Josh takes the mic · double crowd points",2400,400,300,1.3);
+    say("Josh: Ybor, make some noise! Final round is mine. Rave tempo, double crowd points, and both crews get a hype boost.");}
+  else if(M.r===0&&mode==="predict")say("DJ Bouche: Exhibition night at "+VENUES[venue].n+". Calls are locked. "+M.teams[0].name+" on first.");
+  else if(M.r===0)say(mode==="duo1"?"DJ Bouche: I'm hosting tonight. Player 1 opens, East Coast on the decks. Watch the count.":"DJ Bouche: East Coast to open. You're up first, challenger. Watch the count.");
+  else say("DJ Bouche: Switching it up. Miami Bass coming in on the bar line. "+M.teams[1].name+(M.teams[1].members.length>1?" open":" opens")+" this one.");
+}
+function ownerOf(T,bar){return T.members.length>1?(bar<2?0:1):0;}
+function chartFor(startStep,R,B){
+  var p=B.styles[R.s]||{},fast=(p.bpm||100)>=118||M.r===0,out=[],last=-9;
+  for(var b=0;b<4;b++){
+    var pb=((startStep>>4)+b)%4,k=(p.kick&&p.kick[pb])||"x...x...x...x...",s=(p.snare&&p.snare[pb])||"....x.......x...";
+    for(var i=0;i<16;i++){
+      var l=-1;
+      if(s[i]==="x")l=2;else if(k[i]==="x")l=1;else if(i===14&&pb%2===1)l=3;else if(i%4===2&&hash(M.seed,pb,i)<R.dens)l=0;
+      if(l<0)continue;if(fast&&i%2===1)continue;
+      var rel=b*16+i;if(rel-last<(fast?2:1))continue;
+      out.push({rel:rel,l:l,bar:b,done:0,res:0,t:0});last=rel;
+    }
+  }
+  return out;
+}
+function beginTurn(c){
+  var B=beats(),ti=M.order[M.turnIx],T=M.teams[ti],R=ROUNDS[M.r];
+  var st=Math.ceil((c.step+10)/16)*16;
+  M.turn={team:ti,start:st,notes:chartFor(st,R,B),josh:false,combo:0,score:0,owner:0,best:0};
+  M.phase="turn";M.banner="";T.turnScore=0;
+  var m=T.members[0];
+  say(m.human?(m.name==="You"?"Your set. Hit each record as it crosses the gold line.":m.name+", your set. Hit each record as it crosses the gold line."):pick([m.name+" steps up. Watch the hands.",m.name+" is on the cut. Four bars."]));
+}
+function callJosh(){
+  if(!M||M.phase!=="turn")return;var tu=M.turn,T=M.teams[tu.team];
+  if(tu.josh||T.hype<100)return;
+  tu.josh=true;T.hype=0;T.joshCalls++;var B=beats();if(B)B.fx("horn");
+  pops.push({x:400,y:200,t:perf(),txt:"JOSH ×2!",c:"#f6d67a",big:1});shot("JOSH · SPECIAL APPEARANCE","Double points for "+T.name,1500,400,300,1);
+  say(pick(["Josh: Special appearance! Everything "+T.name+" hits counts double!","Josh: I'm in the building! Double points for "+T.name+"!"]));
+}
+function judge(n,res,human){
+  var tu=M.turn,T=M.teams[tu.team],B=beats();n.done=1;n.res=res;
+  var x=295+n.l*70;
+  if(res){
+    tu.combo++;tu.best=Math.max(tu.best,tu.combo);
+    var pts=((res===2?100:60)+Math.min(tu.combo,20)*3)*(tu.josh?2:1);
+    tu.score+=pts;T.score+=pts;T.hits++;if(res===2)T.perf++;
+    T.hype=Math.min(100,T.hype+(tu.josh?0:(res===2?7:4)));
+    flash[n.l]=1;pops.push({x:x,y:440,t:perf(),txt:res===2?"PERFECT":"GOOD",c:res===2?"#f6d67a":"#cfe6ff"});
+    if(B)B.fx(n.l===0?"scratch":"hit");
+  }else{
+    tu.combo=0;T.miss++;T.hype=Math.max(0,T.hype-6);
+    pops.push({x:x,y:440,t:perf(),txt:"MISS",c:"#ff6a5a"});
+    if(B&&human)B.fx("miss");
+  }
+}
+function tap(l){
+  var b=$("pads").children[l];b.classList.add("hit");setTimeout(function(){b.classList.remove("hit");},90);
+  if(!M||M.phase!=="turn")return;
+  var B=beats(),c=B&&B.clock();if(!c)return;
+  var tu=M.turn,T=M.teams[tu.team],now=c.now,best=null,bd=.17;
+  if(!T.members[tu.owner].human)return;
+  for(var i=0;i<tu.notes.length;i++){var n=tu.notes[i];
+    if(n.l!==l||n.done||!T.members[ownerOf(T,n.bar)].human)continue;
+    var d=Math.abs(B.timeOf(tu.start+n.rel)-now);if(d<bd){bd=d;best=n;}}
+  if(best)judge(best,bd<.08?2:1,true);
+  else if(now>B.timeOf(tu.start)-.2){tu.combo=0;T.hype=Math.max(0,T.hype-2);B.fx("miss");}
+}
+function endTurn(){
+  var tu=M.turn,T=M.teams[tu.team];T.turnScore=tu.score;M.turnIx++;M.t0=perf();
+  if(M.turnIx<2){
+    M.phase="swap";var N=M.teams[M.order[1]];
+    say(T.name+" put up "+tu.score+" points, best streak "+tu.best+". "+N.name+", answer that.");
+  }else{
+    var R=ROUNDS[M.r],A=M.teams[0],Bm=M.teams[1],w=A.turnScore===Bm.turnScore?-1:(A.turnScore>Bm.turnScore?0:1);
+    M.phase="roundEnd";
+    if(w<0){M.banner="Dead heat";M.bannerSub="Nobody takes the round";say("DJ Bouche: Dead even. The crowd can't split it.");}
+    else{M.teams[w].pts+=R.pts;M.banner=M.teams[w].name;M.bannerSub="take"+(M.teams[w].members.length>1||/&/.test(M.teams[w].name)?"":"s")+" "+R.label+" · +"+R.pts;
+      if(M.teams[w].name==="You")M.bannerSub="take "+R.label+" · +"+R.pts;
+      say(R.label+": "+A.name+" "+A.turnScore+" · "+Bm.name+" "+Bm.turnScore+". The crowd goes to "+M.teams[w].name+".");
+      var B=beats();if(B)B.fx("crash");}
+  }
+  hud();
+}
+function finish(){
+  var A=M.teams[0],Bm=M.teams[1],w=A.pts!==Bm.pts?(A.pts>Bm.pts?0:1):(A.score===Bm.score?-1:(A.score>Bm.score?0:1));
+  M.phase="done";M.winner=w;$("play").hidden=true;$("result").hidden=false;
+  var humanWon=w>=0&&M.teams[w].members.some(function(m){return m.human;});
+  shot(w<0?"DRAW":M.teams[w].name.toUpperCase(),w<0?"Run it back":"Champion at "+VENUES[venue].n,2800,400,380,1.4);
+  var extra="";
+  if(mode==="predict"){
+    if(w<0){extra="A draw: your call stands, your streak is safe.";}
+    else if(w===pickIx){streak++;lsSet("py_mm_streak",streak);extra="You called it. Right calls in a row: "+streak+".";
+      try{if(window.PY&&PY.earn)PY.earn(PM.pay[pickIx],"right call");}catch(e){}
+      if(streak>=3){streak=0;lsSet("py_mm_streak",0);if(award("oracle"))extra+=" Grand prize: the Oracle's Spyglass is yours.";extra+=" Jackpot: 250 doubloons.";try{if(window.PY&&PY.celebrate)PY.celebrate(250);}catch(e){}}}
+    else{streak=0;lsSet("py_mm_streak",0);extra="Wrong call this time. It cost you nothing; your streak starts over.";}
+  }else if(humanWon){
+    if(award(venue))extra="Grand prize won: "+PRIZES.filter(function(p){return p[0]===venue;})[0][2]+".";
+    if(trophies.deck&&trophies.ring&&trophies.stadium&&trophies.house&&award("crown")){extra+=" All four venues: the Mixmaster Crown and 500 doubloons are yours!";try{if(window.PY&&PY.earn)PY.earn(500,"Mixmaster Crown");}catch(e){}}
+  }
+  var youAre=A.name==="You";
+  $("resT").textContent=w<0?"A draw on the deck":(M.teams[w].name==="You"?"You win the battle!":M.teams[w].name+" win"+(M.teams[w].members.length>1?"":"s")+" the battle!");
+  $("resP").textContent=w<0?"Dead even on crowd points and score. Run it back to settle it.":
+    humanWon?(mode==="duo1"?"DJ Bouche: That's the mixmaster right there. Loser buys the next round of sodas.":"DJ Bouche: Respect. You took my deck tonight. Josh says the crown fits."):
+    mode==="predict"?"Josh: That's the exhibition. Check your call below.":"DJ Bouche: My house, my decks. Come back when your hands are faster.";
+  if(extra)$("resP").textContent+=" "+extra;
+  function row(T){var tot=T.hits+T.miss,acc=tot?Math.round(T.hits/tot*100):0;
+    return "<div><b></b>Crowd points: "+T.pts+"<br>Score: "+T.score+"<br>On beat: "+acc+"% ("+T.perf+" perfect)<br>Josh appearances: "+T.joshCalls+"</div>";}
+  $("stats").innerHTML=row(A)+row(Bm);var bs=$("stats").querySelectorAll("b");bs[0].textContent=A.name;bs[1].textContent=Bm.name;
+  say(w<0?"Josh: A tie? Not on my ship. Run it back!":"Josh: Give it up for "+M.teams[w].name+"!");
+  try{if(window.PY){if(youAre||mode==="duo2")PY.best("mixmaster",A.score);if(humanWon&&PY.celebrate)PY.celebrate();}}catch(e){}
+  if(mode==="predict")newMatch();
+  hud();
+}
+function abort(msg){M=null;$("play").hidden=true;$("result").hidden=true;$("menu").hidden=false;say(msg);hud();}
+
+/* ---------- update ---------- */
+function update(){
+  var B=beats(),c=B&&B.clock();
+  if(c){while(beatQ.length&&beatQ[0]<=c.now){beatQ.shift();pulse=1;}if(beatQ.length>32)beatQ.length=0;}
+  if(!M||M.phase==="done"||!c)return;
+  var now=c.now,R=ROUNDS[M.r],el=perf()-M.t0;
+  if(!B.isOn()){abort("DJ Bouche: No music, no battle. Turn the music back on and pick a mode.");return;}
+  if(M.phase==="intro"){
+    if(el>(M.r===2?4200:M.r===0?3600:2600)&&!B.pendingStyle()&&B.style()===R.s&&B.running())beginTurn(c);
+    else if(el>20000&&B.style()!==R.s&&!B.pendingStyle())B.mixTo(R.s);
+  }else if(M.phase==="swap"){
+    if(el>2000&&B.running())beginTurn(c);
+  }else if(M.phase==="roundEnd"){
+    if(el>3600){if(M.r<2){nextRound();hud();}else finish();}
+  }else if(M.phase==="turn"){
+    if(B.style()!==R.s){abort("DJ Bouche: Somebody changed the record mid-battle. Pick a mode and we run it back.");return;}
+    var tu=M.turn,T=M.teams[tu.team],t0=B.timeOf(tu.start),bar=clamp(Math.floor((now-t0)/(16*c.dur)),0,3),ow=now<t0?0:ownerOf(T,bar);
+    if(ow!==tu.owner){tu.owner=ow;tagFlash=perf();var m=T.members[ow];say(m.human?"Tag! "+m.name+", you're in.":"Tag! "+m.name+" takes the decks.");}
+    for(var i=0;i<tu.notes.length;i++){var n=tu.notes[i];n.t=B.timeOf(tu.start+n.rel);if(n.done)continue;
+      var mem=T.members[ownerOf(T,n.bar)];
+      if(!mem.human){if(now>=n.t){var r=Math.random();judge(n,r<mem.skill[0]?2:r<mem.skill[0]+mem.skill[1]?1:0,false);}}
+      else if(now>n.t+.17)judge(n,0,true);}
+    if(!T.members[tu.owner].human&&!tu.josh&&T.hype>=100&&now>t0+.4)callJosh();
+    if(now>B.timeOf(tu.start+64)+.3)endTurn();
+  }
+}
+
+/* ---------- HUD ---------- */
+var hudKey="";
+function stars(n){var s="";for(var i=0;i<n;i++)s+="★";return s;}
+function hud(){
+  var A=M?M.teams[0]:null,Bm=M?M.teams[1]:null,up=M&&M.turn&&M.phase==="turn"?M.turn.team:-1;
+  var tu=M&&M.phase==="turn"?M.turn:null,T=tu?M.teams[tu.team]:null,mem=T?T.members[tu.owner]:null;
+  var ready=!!(mem&&mem.human&&T.hype>=100&&!tu.josh);
+  var key=[A?A.score:0,Bm?Bm.score:0,A?A.pts:0,Bm?Bm.pts:0,M?M.r:-1,M?M.phase:"",up,mem?mem.name:"",ready,tu?tu.josh:0,T?Math.floor(T.hype/10):0].join("|");
+  if(key===hudKey)return;hudKey=key;
+  $("nA").textContent=A?A.name:"Challengers";$("nB").textContent=Bm?Bm.name:"DJ Bouche";
+  $("sA").textContent=A?A.score:0;$("sB").textContent=Bm?Bm.score:0;$("pA").textContent=A?stars(A.pts):"";$("pB").textContent=Bm?stars(Bm.pts):"";
+  $("tA").classList.toggle("up",up===0);$("tB").classList.toggle("up",up===1);
+  $("rd").textContent=M?(M.phase==="done"?"Final":ROUNDS[M.r].label+" · "+ROUNDS[M.r].sub.split(" · ")[0]):"Pick a battle";
+  $("who").textContent=!M?"":mem?(mem.human?"🎧 "+(mem.name==="You"?"You're":mem.name+" is")+" on the pads"+(tu.josh?" · Josh ×2":""):"👀 "+mem.name+" is on the cut"+(tu.josh?" · Josh ×2":"")):(M.phase==="swap"?"Next up: "+M.teams[M.order[1]].name:"Get ready…");
+  $("pads").classList.toggle("off",!(mem&&mem.human));
+  var jb=$("josh");jb.disabled=!ready;jb.classList.toggle("ready",ready);
+  jb.textContent=tu&&tu.josh?"📣 Josh is on stage · double points":ready?"📣 CALL JOSH · double points!":"📣 Call Josh · hype "+(T?Math.round(T.hype):0)+"%";
+}
+
+/* ---------- drawing ---------- */
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function person(x,y,s,o,act,flip){
+  g.save();g.translate(x,y);g.scale(s*(flip?-1:1),s);g.translate(0,-(act?pulse*9:pulse*2));
+  var a=act?Math.sin(perf()/85)*.5+.5:.15;
+  if(o.cat){
+    var fur=o.dog?"#c9a070":"#d9812c";
+    g.fillStyle=fur;g.beginPath();g.ellipse(0,-48,30,46,0,0,7);g.fill();
+    g.fillStyle="#f3d9b0";g.beginPath();g.ellipse(0,-36,15,26,0,0,7);g.fill();
+    g.fillStyle=fur;g.beginPath();g.arc(0,-110,o.dog?21:24,0,7);g.fill();
+    if(o.dog){g.beginPath();g.moveTo(-18,-120);g.lineTo(-40,-150);g.lineTo(-6,-130);g.fill();g.beginPath();g.moveTo(18,-120);g.lineTo(40,-150);g.lineTo(6,-130);g.fill();}
+    else{g.beginPath();g.moveTo(-22,-122);g.lineTo(-16,-146);g.lineTo(-4,-128);g.fill();g.beginPath();g.moveTo(22,-122);g.lineTo(16,-146);g.lineTo(4,-128);g.fill();}
+    g.fillStyle="#111";g.beginPath();g.arc(8,-113,3.5,0,7);g.fill();
+    if(o.dog){g.beginPath();g.arc(-8,-113,3.5,0,7);g.fill();}
+    else{g.beginPath();g.ellipse(-9,-113,7,6,0,0,7);g.fill();g.strokeStyle="#111";g.lineWidth=2;g.beginPath();g.moveTo(-24,-124);g.lineTo(22,-106);g.stroke();}
+    g.fillStyle="#e88";g.beginPath();g.arc(0,-104,3,0,7);g.fill();
+    g.strokeStyle="#fff3d6";g.lineWidth=1.2;g.beginPath();g.moveTo(-6,-102);g.lineTo(-26,-106);g.moveTo(-6,-100);g.lineTo(-26,-96);g.moveTo(6,-102);g.lineTo(26,-106);g.moveTo(6,-100);g.lineTo(26,-96);g.stroke();
+    g.strokeStyle=fur;g.lineWidth=11;g.lineCap="round";g.beginPath();g.moveTo(-22,-70);g.lineTo(-42,-44-a*12);g.moveTo(22,-70);g.lineTo(42,-44-(1-a)*12);g.stroke();
+    g.fillStyle="#c22a2a";g.fillRect(-20,-92,40,7);
+    g.restore();return;
+  }
+  g.fillStyle=o.coat;rr(-28,-96,56,100,14);g.fill();
+  g.strokeStyle=o.trim||"#f1d58a";g.lineWidth=3;g.beginPath();g.moveTo(0,-92);g.lineTo(0,-8);g.stroke();
+  g.strokeStyle=o.coat;g.lineWidth=12;g.lineCap="round";
+  g.beginPath();g.moveTo(-22,-80);g.lineTo(-46,-42-a*14);g.stroke();
+  if(o.horn){g.beginPath();g.moveTo(22,-80);g.lineTo(46,-112);g.stroke();
+    g.fillStyle="#e9e2d0";g.beginPath();g.moveTo(42,-118);g.lineTo(78,-138);g.lineTo(78,-96);g.lineTo(44,-106);g.closePath();g.fill();g.fillStyle="#c22a2a";g.fillRect(38,-120,8,16);}
+  else{g.beginPath();g.moveTo(22,-80);g.lineTo(46,-42-(1-a)*14);g.stroke();}
+  g.fillStyle=o.skin;g.beginPath();g.arc(-46,-42-a*14,6,0,7);g.fill();if(!o.horn){g.beginPath();g.arc(46,-42-(1-a)*14,6,0,7);g.fill();}
+  if(o.head==="hair"){g.fillStyle=o.hc;g.beginPath();g.ellipse(0,-108,25,30,0,0,7);g.fill();}
+  g.fillStyle=o.skin;g.beginPath();g.arc(0,-114,19,0,7);g.fill();
+  g.fillStyle="#15100a";g.beginPath();g.arc(-7,-117,2.4,0,7);g.arc(7,-117,2.4,0,7);g.fill();
+  g.strokeStyle="#15100a";g.lineWidth=2;g.beginPath();g.arc(0,-110,8,.15*Math.PI,.85*Math.PI);g.stroke();
+  if(o.beard){g.fillStyle="#2a1a10";g.beginPath();g.arc(0,-108,19,.08*Math.PI,.92*Math.PI);g.quadraticCurveTo(0,-104,18,-104);g.fill();}
+  if(o.head==="bandana"){g.fillStyle=o.hc;g.beginPath();g.arc(0,-118,20,Math.PI,0);g.lineTo(20,-116);g.lineTo(-20,-116);g.fill();g.beginPath();g.moveTo(18,-120);g.lineTo(34,-112);g.lineTo(22,-108);g.fill();}
+  else if(o.head==="phones"){g.fillStyle="#15151a";g.beginPath();g.arc(0,-120,20,Math.PI,0);g.fill();
+    g.strokeStyle="#ddd";g.lineWidth=4;g.beginPath();g.arc(0,-116,23,Math.PI*1.05,Math.PI*1.95);g.stroke();g.fillStyle="#ddd";rr(-28,-122,8,16,3);g.fill();rr(20,-122,8,16,3);g.fill();}
+  else if(o.head==="captain"){g.fillStyle="#15151a";g.beginPath();g.moveTo(-36,-124);g.quadraticCurveTo(0,-170,36,-124);g.quadraticCurveTo(0,-134,-36,-124);g.fill();g.strokeStyle="#f6d67a";g.lineWidth=2.5;g.stroke();
+    g.fillStyle="#f6d67a";g.beginPath();g.arc(0,-142,5,0,7);g.fill();}
+  else if(o.head==="hair"){g.fillStyle=o.hc;g.beginPath();g.arc(0,-120,20,Math.PI,0);g.fill();g.fillStyle="#f6d67a";g.beginPath();g.arc(-19,-108,3,0,7);g.arc(19,-108,3,0,7);g.fill();}
+  g.restore();
+}
+function booth(x,col,act){
+  if(act){var gr=g.createRadialGradient(x,300,10,x,300,210);gr.addColorStop(0,"rgba(246,214,122,.33)");gr.addColorStop(1,"rgba(246,214,122,0)");g.fillStyle=gr;g.fillRect(x-210,90,420,420);}
+  g.fillStyle="#1b1c21";rr(x-112,418,224,92,10);g.fill();g.strokeStyle=col;g.lineWidth=3;g.stroke();
+  g.fillStyle="#2d3038";rr(x-104,404,208,26,6);g.fill();
+  var sp=perf()/ (act?140:420);
+  [-56,56].forEach(function(dx,i){g.fillStyle="#0b0b0e";g.beginPath();g.ellipse(x+dx,416,34,11,0,0,7);g.fill();g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.moveTo(x+dx,416);g.lineTo(x+dx+Math.cos(sp+i)*30,416+Math.sin(sp+i)*9);g.stroke();
+    g.fillStyle=col;g.beginPath();g.ellipse(x+dx,416,8,3,0,0,7);g.fill();});
+  for(var i=0;i<7;i++){var h=10+Math.abs(Math.sin(perf()/160+i*1.7+x))*(act?44:16)*(0.5+pulse*.5);g.fillStyle=i>4?"#ff5a5a":col;g.fillRect(x-66+i*20,500-h,12,h);}
+}
+function drawTeam(T,x,actIdx,flip){
+  var n=T.members.length;
+  for(var i=0;i<n;i++){var dx=n>1?(i?46:-46):0;person(x+dx*(flip?-1:1),412,n>1?.88:1,T.members[i].look,actIdx===i,flip);}
+}
+function hypeBar(x,T,josh){
+  g.fillStyle="#17181d";rr(x-11,150,22,220,8);g.fill();g.strokeStyle="#6b4b12";g.lineWidth=2;g.stroke();
+  var h=212*(josh?1:T.hype/100);g.fillStyle=josh||T.hype>=100?"#f6d67a":"#e04a3a";rr(x-7,154+212-h,14,Math.max(h,0.01),5);g.fill();
+  g.fillStyle="#f1d58a";g.font="700 20px Georgia,serif";g.textAlign="center";g.fillText("HYPE",x,140);
+}
+function backdrop(t){
+  var i,sky=g.createLinearGradient(0,0,0,H);
+  if(venue==="deck"){
+    sky.addColorStop(0,"#07091a");sky.addColorStop(.6,"#1a1026");sky.addColorStop(1,"#0b0e14");g.fillStyle=sky;g.fillRect(0,0,W,H);
+    g.fillStyle="#f3ead7";for(i=0;i<40;i++){g.globalAlpha=.25+.5*hash(3,i,1);g.fillRect(hash(1,i,2)*W,hash(2,i,3)*260,2,2);}g.globalAlpha=1;
+    g.fillStyle="#f6e9c0";g.beginPath();g.arc(690,70,30,0,7);g.fill();g.fillStyle="#07091a";g.beginPath();g.arc(702,62,27,0,7);g.fill();
+    g.strokeStyle="#2a1c12";g.lineWidth=10;g.beginPath();g.moveTo(400,0);g.lineTo(400,60);g.stroke();
+    g.strokeStyle="rgba(120,90,60,.5)";g.lineWidth=2;g.beginPath();g.moveTo(400,6);g.lineTo(0,250);g.moveTo(400,6);g.lineTo(800,250);g.stroke();
+    for(i=0;i<9;i++){var bx=40+i*90,yy=6+(Math.abs(bx-400)/400)*244;g.fillStyle=["#ff3fa4","#5aa0ff","#8cff3c","#ff9a3c"][i%4];g.globalAlpha=.5+pulse*.5;g.beginPath();g.arc(bx,yy+6,5,0,7);g.fill();}g.globalAlpha=1;
+  }else if(venue==="ring"){
+    sky.addColorStop(0,"#050508");sky.addColorStop(1,"#1a1418");g.fillStyle=sky;g.fillRect(0,0,W,H);
+    for(i=0;i<160;i++){g.fillStyle=i%7===0?"rgba(246,214,122,.5)":"rgba(200,200,220,.16)";g.fillRect(hash(5,i,1)*W,90+hash(6,i,2)*230,3,3);}
+    g.fillStyle="#17181d";g.fillRect(250,0,300,26);for(i=0;i<5;i++){var lx=280+i*60;g.fillStyle="rgba(255,244,210,"+(.5+pulse*.4)+")";g.beginPath();g.arc(lx,26,9,0,Math.PI);g.fill();
+      var cg=g.createLinearGradient(0,26,0,480);cg.addColorStop(0,"rgba(255,244,210,.13)");cg.addColorStop(1,"rgba(255,244,210,0)");g.fillStyle=cg;g.beginPath();g.moveTo(lx-8,26);g.lineTo(lx+8,26);g.lineTo(lx+120-i*20,480);g.lineTo(lx-200+i*20,480);g.fill();}
+    [[12,"#c22a2a"],[788,"#2459c7"]].forEach(function(p){g.fillStyle=p[1];g.fillRect(p[0]-9,250,18,250);g.fillStyle="#f3ead7";g.fillRect(p[0]-11,244,22,10);});
+    [282,330,378].forEach(function(y,k){g.strokeStyle=["#c22a2a","#f3ead7","#2459c7"][k];g.lineWidth=5;g.beginPath();g.moveTo(12,y);g.quadraticCurveTo(400,y+10,788,y);g.stroke();});
+  }else if(venue==="stadium"){
+    sky.addColorStop(0,"#06102a");sky.addColorStop(1,"#12203a");g.fillStyle=sky;g.fillRect(0,0,W,H);
+    for(var r=0;r<7;r++){g.fillStyle=r%2?"#1b2740":"#223150";g.beginPath();g.moveTo(0,150+r*40);g.quadraticCurveTo(400,110+r*40,800,150+r*40);g.lineTo(800,200+r*40);g.quadraticCurveTo(400,160+r*40,0,200+r*40);g.fill();
+      for(i=0;i<44;i++){var fx=i*18.5+(r%2)*9,fy=166+r*40-Math.sin(fx/800*Math.PI)*38+(Math.sin(t/200+i+r)>.6?-3*pulse-2:0);g.fillStyle=["#e04a3a","#f6d67a","#5aa0ff","#f3ead7","#8cff3c"][(i*7+r*3)%5];g.globalAlpha=.55;g.fillRect(fx,fy,6,7);}g.globalAlpha=1;}
+    [[60,40],[740,40]].forEach(function(p){g.fillStyle="#2a2c33";g.fillRect(p[0]-4,p[1],8,120);g.fillStyle="#3a3d46";g.fillRect(p[0]-34,p[1]-18,68,26);
+      for(i=0;i<8;i++){g.fillStyle="rgba(255,250,225,"+(.7+pulse*.3)+")";g.beginPath();g.arc(p[0]-26+(i%4)*17,p[1]-11+(i>3?12:0),5,0,7);g.fill();}
+      var fg=g.createRadialGradient(p[0],p[1],5,p[0],p[1],260);fg.addColorStop(0,"rgba(255,250,225,.28)");fg.addColorStop(1,"rgba(255,250,225,0)");g.fillStyle=fg;g.fillRect(p[0]-260,p[1]-60,520,400);});
+  }else{
+    sky.addColorStop(0,"#3a1d3f");sky.addColorStop(1,"#22122a");g.fillStyle=sky;g.fillRect(0,0,W,H);
+    g.fillStyle="rgba(255,255,255,.03)";for(i=0;i<20;i++)g.fillRect(i*40,0,20,500);
+    [[70,110],[610,110]].forEach(function(p){g.fillStyle="#0a1030";g.fillRect(p[0],p[1],120,150);g.strokeStyle="#e9e2d0";g.lineWidth=6;g.strokeRect(p[0],p[1],120,150);g.lineWidth=3;g.beginPath();g.moveTo(p[0]+60,p[1]);g.lineTo(p[0]+60,p[1]+150);g.moveTo(p[0],p[1]+75);g.lineTo(p[0]+120,p[1]+75);g.stroke();});
+    g.fillStyle="#f6e9c0";g.beginPath();g.arc(700,150,16,0,7);g.fill();
+    [[218,150,"#e8b84a"],[548,170,"#2aa3a8"]].forEach(function(p){g.fillStyle="#15100a";g.fillRect(p[0],p[1],34,44);g.fillStyle=p[2];g.fillRect(p[0]+5,p[1]+5,24,34);});
+    g.strokeStyle="#2a1a10";g.lineWidth=2;g.beginPath();g.moveTo(0,60);g.quadraticCurveTo(200,100,400,62);g.quadraticCurveTo(600,100,800,60);g.stroke();
+    for(i=0;i<17;i++){var sx=i*50,sy=i<=8?60+Math.sin(i/8*Math.PI)*21:60+Math.sin((i-8)/8*Math.PI)*21;g.fillStyle=["#ffd27a","#ff8fb0","#9ad0ff"][i%3];g.globalAlpha=.6+pulse*.4;g.beginPath();g.arc(sx,sy+6,6,0,7);g.fill();}g.globalAlpha=1;
+    g.fillStyle="#4a2a5a";rr(300,430,200,64,16);g.fill();
+  }
+}
+function draw(){
+  var B=beats(),c=B&&B.clock(),now=c?c.now:0,t=perf();
+  g.setTransform(1,0,0,1,0,0);
+  var cn=cine,cz=1,ca=0;
+  if(cn){var u=(t-cn.t0)/cn.dur;if(u>=1){cine=null;cn=null;}else{var ez=1-Math.pow(1-u,3);cz=cn.k+(1-cn.k)*ez;ca=Math.min(1,u*6)*Math.min(1,(1-u)*5);}}
+  g.save();if(cz!==1){g.translate(cn.cx,cn.cy);g.scale(cz,cz);g.translate(-cn.cx,-cn.cy);}
+  backdrop(t);
+  /* lasers */
+  var lead=M&&M.turn&&M.phase==="turn";
+  g.globalCompositeOperation="lighter";
+  for(var L=0;L<6;L++){var ang=Math.sin(t/900+L*1.3)*.7,ox=L<3?90:710,col=["255,63,164","90,160,255","140,255,60"][L%3];
+    g.strokeStyle="rgba("+col+","+(.10+pulse*.22)+")";g.lineWidth=3;g.beginPath();g.moveTo(ox,60);g.lineTo(ox+Math.sin(ang)*700,60+Math.cos(ang)*700);g.stroke();}
+  g.globalCompositeOperation="source-over";
+  /* floor */
+  var V=VENUES[venue];g.fillStyle=V.floor;g.fillRect(0,500,W,100);g.strokeStyle="rgba(0,0,0,.35)";g.lineWidth=2;
+  if(venue==="stadium"){g.strokeStyle="rgba(255,255,255,.5)";for(var d=0;d<9;d++){g.beginPath();g.moveTo(d*100+20,500);g.lineTo(d*100-10,600);g.stroke();}}
+  else if(venue!=="ring"){for(var d2=0;d2<9;d2++){g.beginPath();g.moveTo(d2*100,500);g.lineTo(d2*100-30,600);g.stroke();}}
+  g.fillStyle=V.rail;g.fillRect(0,494,W,10);
+
+  var A=M?M.teams[0]:null,Bm=M?M.teams[1]:null,tu=lead?M.turn:null;
+  /* crowd meter */
+  if(M){var lean=clamp((A.score-Bm.score)/2500,-1,1);
+    g.fillStyle="#17181d";rr(170,14,460,22,11);g.fill();
+    g.fillStyle=lean>=0?"#2aa3a8":"#c43a2c";var w=Math.abs(lean)*226;rr(lean>=0?400-w:400,17,Math.max(w,.01),16,8);g.fill();
+    g.strokeStyle="#6b4b12";g.lineWidth=2;rr(170,14,460,22,11);g.stroke();g.fillStyle="#f6d67a";g.fillRect(398,10,4,30);
+    g.font="700 20px Georgia,serif";g.textAlign="center";g.fillStyle="#f3ead7";g.fillText("CROWD",400,58);}
+
+  /* teams */
+  if(M){
+    booth(140,"#2aa3a8",tu&&tu.team===0);booth(660,"#c43a2c",tu&&tu.team===1);
+    g.save();g.beginPath();g.rect(0,0,W,412);g.clip();
+    drawTeam(A,140,tu&&tu.team===0?tu.owner:-1,false);drawTeam(Bm,660,tu&&tu.team===1?tu.owner:-1,true);
+    g.restore();
+    hypeBar(34,A,tu&&tu.team===0&&tu.josh);hypeBar(766,Bm,tu&&tu.team===1&&tu.josh);
+  }else{
+    booth(660,"#c43a2c",true);g.save();g.beginPath();g.rect(0,0,W,412);g.clip();person(660,412,1,LOOK.bouche,true,true);g.restore();
+    person(170,500,1.15,LOOK.josh,true,false);
+  }
+
+  /* highway */
+  if(M&&M.phase!=="done"){
+    var hx=260,hw=280,top=74,hit=470,josh=tu&&tu.josh;
+    g.fillStyle="rgba(8,9,14,.82)";rr(hx,top-10,hw,hit-top+50,12);g.fill();
+    g.strokeStyle=josh?"#f6d67a":"#6b4b12";g.lineWidth=josh?5:3;g.stroke();
+    for(var l=0;l<4;l++){var lx=hx+l*70;
+      if(flash[l]>0){g.fillStyle=LANES[l].c;g.globalAlpha=flash[l]*.35;g.fillRect(lx+2,top,66,hit-top+30);g.globalAlpha=1;}
+      if(l){g.strokeStyle="rgba(255,255,255,.08)";g.lineWidth=1;g.beginPath();g.moveTo(lx,top);g.lineTo(lx,hit+30);g.stroke();}
+      g.strokeStyle=LANES[l].c;g.lineWidth=4;g.beginPath();g.arc(lx+35,hit,24,0,7);g.stroke();}
+    g.strokeStyle="#f6d67a";g.lineWidth=3;g.beginPath();g.moveTo(hx+4,hit);g.lineTo(hx+hw-4,hit);g.stroke();
+    if(tu&&c){
+      var T=M.teams[tu.team],look=Math.max(1.1,c.dur*13);
+      for(var q=0;q<tu.notes.length;q++){var n=tu.notes[q];if(n.done&&n.res)continue;
+        var dt=B.timeOf(tu.start+n.rel)-now;if(dt>look||dt<-.25)continue;
+        var ny=hit-(dt/look)*(hit-top),nx=hx+n.l*70+35,mine=T.members[ownerOf(T,n.bar)].human;
+        g.globalAlpha=n.done?.25:(mine?1:.7);
+        g.fillStyle="#0b0b0e";g.beginPath();g.arc(nx,ny,22,0,7);g.fill();g.strokeStyle=LANES[n.l].c;g.lineWidth=5;g.stroke();
+        g.fillStyle=josh?"#f6d67a":LANES[n.l].c;g.beginPath();g.arc(nx,ny,8,0,7);g.fill();g.globalAlpha=1;}
+      /* count-in */
+      var t0=B.timeOf(tu.start);
+      if(now<t0){var bl=Math.ceil((t0-now)/(4*c.dur));if(bl<=4){g.fillStyle="#f6d67a";g.font="400 150px "+FONT;g.textAlign="center";g.fillText(String(bl),400,330);}
+        g.font="400 44px "+FONT;g.fillStyle="#f3ead7";g.textAlign="center";g.fillText(T.members[0].name==="You"?"You're up":T.members[0].name,400,190);}
+      if(t-tagFlash<700&&now>=t0){g.globalAlpha=1-(t-tagFlash)/700;g.fillStyle="#f6d67a";g.font="400 110px "+FONT;g.textAlign="center";g.fillText("TAG!",400,300);g.globalAlpha=1;}
+      if(tu.combo>=5){g.fillStyle="#f3ead7";g.font="700 26px Georgia,serif";g.textAlign="center";g.fillText(tu.combo+" streak",400,hit+38);}
+      if(josh){g.fillStyle="#f6d67a";g.font="400 40px "+FONT;g.textAlign="center";g.fillText("JOSH ×2",400,top+34);
+        person(tu.team===0?232:568,404,.8,LOOK.josh,true,tu.team===1);}
+    }
+  }
+  /* banners */
+  if(M&&(M.phase==="intro"||M.phase==="roundEnd")&&M.banner){
+    g.fillStyle="rgba(5,6,10,.72)";g.fillRect(0,170,W,220);
+    if(M.phase==="intro"&&M.r===2)person(400,372,1.05,LOOK.josh,true,false);
+    g.textAlign="center";g.fillStyle="#f6d67a";g.font="400 "+(M.banner.length>12?64:86)+"px "+FONT;g.fillText(M.banner,400,M.phase==="intro"&&M.r===2?222:290);
+    g.fillStyle="#f3ead7";g.font="700 28px Georgia,serif";g.fillText(M.bannerSub,400,M.phase==="intro"&&M.r===2?384:340);
+  }
+  if(M&&M.phase==="swap"){g.fillStyle="rgba(5,6,10,.6)";g.fillRect(0,230,W,110);g.textAlign="center";g.fillStyle="#f6d67a";g.font="400 60px "+FONT;g.fillText("Next: "+M.teams[M.order[1]].name,400,305);}
+  if(!M){g.textAlign="center";g.fillStyle="#f6d67a";g.font="400 92px "+FONT;g.fillText("MIXMASTER",410,200);g.fillStyle="#f3ead7";g.font="700 28px Georgia,serif";g.fillText("DJ Bouche on the decks · Josh on the mic",410,246);}
+  if(M&&M.phase==="done"){g.fillStyle="rgba(5,6,10,.6)";g.fillRect(0,150,W,150);g.textAlign="center";g.fillStyle="#f6d67a";g.font="400 72px "+FONT;g.fillText(M.winner<0?"Draw!":M.teams[M.winner].name,400,225);g.fillStyle="#f3ead7";g.font="700 28px Georgia,serif";g.fillText(M.winner<0?"Run it back":"Mixmaster of "+VENUES[venue].n,400,272);
+    person(400,500,1.1,LOOK.josh,true,false);}
+  /* judgments */
+  for(var p=pops.length-1;p>=0;p--){var o=pops[p],age=(t-o.t)/(o.big?1400:600);if(age>1){pops.splice(p,1);continue;}
+    g.globalAlpha=1-age;g.fillStyle=o.c;g.textAlign="center";g.font=o.big?"400 96px "+FONT:"700 24px Georgia,serif";g.fillText(o.txt,o.x,o.y-age*40);g.globalAlpha=1;}
+  /* crowd */
+  for(var cr=0;cr<22;cr++){var cx=18+cr*36.5,up=Math.sin(t/240+cr*1.9)>.2,cy=574-pulse*10*(cr%2?1:.6)-(cr%3)*5;
+    g.fillStyle=cr%2?"#0c0d12":"#14151c";g.beginPath();g.arc(cx,cy,15,0,7);g.fill();rr(cx-17,cy+12,34,50,10);g.fill();
+    if(up&&lead){g.strokeStyle=g.fillStyle;g.lineWidth=7;g.lineCap="round";g.beginPath();g.moveTo(cx-13,cy+16);g.lineTo(cx-20,cy-22);g.moveTo(cx+13,cy+16);g.lineTo(cx+20,cy-22);g.stroke();}}
+  g.restore();
+  if(cn&&ca>0){var bh=64*ca;g.fillStyle="#000";g.fillRect(0,0,W,bh);g.fillRect(0,H-bh,W,bh);
+    g.globalAlpha=ca;g.textAlign="center";g.fillStyle="#f6d67a";g.font="400 34px "+FONT;g.fillText(cn.title,400,H-bh+30);g.fillStyle="#f3ead7";g.font="700 20px Georgia,serif";g.fillText(cn.sub,400,H-bh+54);
+    g.fillStyle="#b9b1a2";g.font="700 16px Georgia,serif";g.fillText("THE PIRATES OF YBOR · MIXMASTER",400,bh-22);g.globalAlpha=1;}
+}
+function frame(){
+  var t=perf(),dt=Math.min(.1,(t-lastT)/1000);lastT=t;
+  try{update();hud();}catch(e){if(window.console)console.error(e);}
+  pulse=Math.max(0,pulse-dt*3.2);for(var i=0;i<4;i++)flash[i]=Math.max(0,flash[i]-dt*5);
+  try{draw();}catch(e){if(window.console)console.error(e);}
+  requestAnimationFrame(frame);
+}
+
+/* ---------- controls ---------- */
+function group(id,attr,set){[].forEach.call($(id).children,function(b){b.addEventListener("click",function(){[].forEach.call($(id).children,function(x){x.setAttribute("aria-pressed","false");});b.setAttribute("aria-pressed","true");set(b.getAttribute(attr));});});}
+group("modes","data-m",function(v){mode=v;$("diff").hidden=v==="duo1"||v==="predict";$("predBox").hidden=v!=="predict";if(v==="predict"&&!PM)newMatch();});
+group("venues","data-v",function(v){venue=v;if(PM)$("predT").textContent="Tonight's exhibition at "+VENUES[venue].n+" · who takes it?";});
+try{var hv=(location.hash||"").replace("#","");if(VENUES[hv]){var hb=document.querySelector('#venues [data-v="'+hv+'"]');if(hb)hb.click();}}catch(e){}
+showCase();
+group("diff","data-d",function(v){diff=v;});
+$("go").addEventListener("click",start);$("again").addEventListener("click",function(){if(mode==="predict")abort("DJ Bouche: A new exhibition is posted. Make your call.");else start();});
+$("toMenu").addEventListener("click",function(){abort("DJ Bouche: Pick your battle.");});
+$("quit").addEventListener("click",function(){abort("DJ Bouche: Walking off the deck? Come back when you're ready.");});
+$("josh").addEventListener("click",callJosh);
+[].forEach.call($("pads").children,function(b){b.addEventListener("pointerdown",function(e){e.preventDefault();tap(+b.getAttribute("data-l"));});
+  b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)tap(+b.getAttribute("data-l"));}});});
+document.addEventListener("keydown",function(e){if(e.repeat||!M||M.phase==="done")return;var k=String(e.key).toLowerCase(),m={d:0,f:1,j:2,k:3}[k];
+  if(m!==undefined){e.preventDefault();tap(m);}else if(k==="h"){callJosh();}});
+lastT=perf();requestAnimationFrame(frame);
+})();
+</script>
+</body></html>

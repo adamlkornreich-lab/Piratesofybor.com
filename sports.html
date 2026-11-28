@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pirate Sports — The Pirates of Ybor</title>
+<meta name="description" content="Pirate Sports: a button for every sport. Soccer, basketball, football, baseball, hockey, tennis, bowling, races and more, free to play.">
+<link rel="stylesheet" href="assets/site.css"><style>
+/* Pirate Sports. © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy */
+#play[hidden],#pick[hidden]{display:none}
+.stage{max-width:900px;margin:0 auto}
+canvas.game{aspect-ratio:3/2;height:auto;cursor:pointer}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 10px}
+.bar h2{margin:0}
+#tap{display:flex;width:100%;max-width:900px;margin:12px auto 0;min-height:64px;font-size:1.4rem}
+#status{text-align:center;min-height:1.6em;margin:10px 0 0;color:var(--gold2)}
+.how{color:var(--mute);text-align:center;margin:8px 0 0}
+.group{margin:22px 0 8px;color:var(--ember);letter-spacing:.2em;text-transform:uppercase;font-size:.85rem}
+</style></head>
+<body>
+<main class="wrap">
+  <section class="hero"><span class="kick">Danny Alonso Island · Field Day</span><h1>🏆 Pirate Sports</h1>
+    <p class="lead">A button for every sport. Pick one, beat the pirates, win doubloons. Play solo or as a team of two on one screen. All free, all games of skill.</p></section>
+
+  <section id="pick" aria-labelledby="pickH">
+    <h2 id="pickH">Pick your sport</h2>
+    <div role="group" aria-label="Players" style="display:flex;gap:10px;margin:0 0 14px"><button class="btn ghost" id="m1" type="button" aria-pressed="true" style="flex:1;min-height:48px">🏴‍☠️ One player</button><button class="btn ghost" id="m2" type="button" aria-pressed="false" style="flex:1;min-height:48px">🤝 Two players, one team</button></div>
+    <p id="modeNote" style="margin:0 0 14px;color:var(--mute)"></p>
+    <div class="sportbar" id="sportBar"></div>
+    <noscript><p class="notice">Pirate Sports needs JavaScript switched on.</p></noscript>
+  </section>
+
+  <section id="play" hidden aria-labelledby="gTitle">
+    <div class="stage">
+      <div class="bar"><h2 id="gTitle">Sport</h2><button class="btn ghost" id="back" type="button">← All sports</button></div>
+      <div class="hud"><span class="stat" id="hScore">Score 0</span><span class="stat" id="hRound">Shot 1 / 6</span><span class="stat" id="hBest">Best 0</span></div>
+      <canvas class="game" id="cv" width="600" height="400" role="img" aria-label="Sports field"></canvas>
+      <button class="btn" id="tap" type="button">TAP</button>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="how" id="how"></p>
+    </div>
+  </section>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/sports-list.js"></script>
+<script>
+(function(){
+  var W=600,H=400,cv=document.getElementById("cv"),g=cv.getContext("2d"),F='"Pirata One",Georgia,serif';
+  var pick=document.getElementById("pick"),play=document.getElementById("play"),tapBtn=document.getElementById("tap"),
+      statusEl=document.getElementById("status"),howEl=document.getElementById("how"),
+      hScore=document.getElementById("hScore"),hRound=document.getElementById("hRound"),hBest=document.getElementById("hBest");
+  var S=null,st=null,raf=0,last=0,PYX=window.PY||{};
+  var SHOTS=6,team=false;
+  function pl(){return (st.n-1)%2+1;}
+  function TW(){return S.tw*(team&&st.assist?1.25:1);}
+  function setTeam(v){team=v;document.getElementById("m1").setAttribute("aria-pressed",String(!v));document.getElementById("m2").setAttribute("aria-pressed",String(v));var a=document.getElementById("m"+(v?2:1)),b=document.getElementById("m"+(v?1:2));a.style.boxShadow="0 0 0 3px rgba(246,214,122,.55)";b.style.boxShadow="none";
+    document.getElementById("modeNote").textContent=v?"Team play is on for every sport: take turns on one screen. In shooting sports you alternate shots and a score widens the target for your teammate. In races, Player 1 runs the first half and passes the baton to Player 2.":"Playing solo against the pirates. Switch to team play to share the screen with a teammate.";}
+  function byId(id){for(var i=0;i<POY_SPORTS.length;i++)if(POY_SPORTS[i].id===id)return POY_SPORTS[i];return null;}
+  function best(v){try{return PYX.best?PYX.best("sport_"+S.id,v):0;}catch(e){return 0;}}
+  function fit(){var d=Math.min(2,window.devicePixelRatio||1);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);}
+  function say(t){statusEl.textContent=t;}
+  function emo(ch,x,y,size,flip){g.save();g.font=size+"px serif";g.textAlign="center";g.textBaseline="middle";if(flip){g.translate(x,y);g.scale(-1,1);g.fillText(ch,0,0);}else g.fillText(ch,x,y);g.restore();}
+  function label(t,x,y,size,col,align){g.save();g.font=size+"px "+F;g.textAlign=align||"center";g.textBaseline="middle";g.lineWidth=4;g.strokeStyle="rgba(0,0,0,.75)";g.strokeText(t,x,y);g.fillStyle=col||"#fff";g.fillText(t,x,y);g.restore();}
+  function field(){var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,S.field[0]);gr.addColorStop(1,S.field[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);}
+
+  /* ---------- aim and power games ---------- */
+  function newShot(){st={kind:"shot",assist:false,phase:"aim",t:0,n:1,score:0,ax:.5,p:0,tx:.5,kx:.5,fly:0,msg:"",hit:false,over:false,spd:1};hud();prompt();}
+  function prompt(){if(st.over)return;say((team&&st.phase!=="fly"&&st.phase!=="done"?"Player "+pl()+(st.assist&&st.phase==="aim"?" (assist: wider target)":"")+": ":"")+(st.phase==="aim"?"Tap to lock your AIM":st.phase==="power"?"Tap to lock your POWER (stop in the green)":""));tapBtn.textContent=st.phase==="aim"?"🎯 LOCK AIM":st.phase==="power"?"💥 LOCK POWER":"…";}
+  function hud(){if(st.kind==="shot"){hScore.textContent="Score "+st.score;hRound.textContent=(st.over?"Final":"Shot "+Math.min(st.n,SHOTS)+" / "+SHOTS);}
+    else{hScore.textContent=st.place?"Place "+st.place+" of 4":"Race";hRound.textContent=st.time?st.time.toFixed(1)+" sec":"0.0 sec";}
+    var b=best();hBest.textContent=st.kind==="shot"?"Best "+(b||0):(b?"Best "+(100-b).toFixed(1)+" sec":"Best none yet");}
+  function stepShot(dt){
+    st.t+=dt;var sp=st.spd;
+    if(st.phase==="aim"||st.phase==="power"){
+      if(S.mv)st.tx=.5+.27*Math.sin(st.t*1.1*sp);
+      if(S.keeper)st.kx=st.tx+(TW()/2-.06)*Math.sin(st.t*2.3*sp+1);
+    }
+    if(st.phase==="aim")st.ax=.5+.42*Math.sin(st.t*2.1*sp);
+    if(st.phase==="power"){var c=(st.t*1.25*sp)%2;st.p=c<1?c:2-c;}
+    if(st.phase==="fly"){st.fly+=dt/.6;if(st.fly>=1){st.fly=1;st.phase="done";st.wait=1.1;
+      if(st.hit){st.score++;st.spd=1+st.score*.12;try{PYX.coin&&PYX.coin();}catch(e){}}
+      say(st.msg);hud();}}
+    if(st.phase==="done"){st.wait-=dt;if(st.wait<=0){st.n++;if(st.n>SHOTS)endShot();else{st.assist=team&&st.hit;st.phase="aim";st.t=Math.random()*3;st.fly=0;st.msg="";prompt();hud();}}}
+  }
+  function lockShot(){
+    if(st.over){newShot();return;}
+    if(st.phase==="aim"){st.phase="power";st.t=0;st.p=0;prompt();return;}
+    if(st.phase==="power"){
+      var lo=.6,hi=.86,off=Math.abs(st.ax-st.tx);
+      if(st.p<lo){st.hit=false;st.msg="Short! More power.";st.end=.45;}
+      else if(st.p>hi){st.hit=false;st.msg="Too strong! Over the top.";st.end=1.25;}
+      else if(off>TW()/2){st.hit=false;st.msg="Wide!";st.end=1.1;}
+      else if(S.keeper&&Math.abs(st.ax-st.kx)<.065){st.hit=false;st.msg="Saved!";st.end=.93;}
+      else{st.hit=true;st.msg=S.yes;st.end=1;}
+      st.phase="fly";st.fly=0;prompt();}
+  }
+  function endShot(){st.over=true;st.phase="over";var b=best(st.score);hud();
+    var win=st.score>=4;say((team?"Team score ":"Final score ")+st.score+" of "+SHOTS+(win?". The crew goes wild!":". Tap to try again."));tapBtn.textContent="↻ PLAY AGAIN";
+    try{if(win&&PYX.celebrate)PYX.celebrate(10+st.score*2);else if(st.score>0&&PYX.earn)PYX.earn(st.score,S.name);}catch(e){}}
+  function drawShot(){
+    field();var ink=S.dark?"#17181d":"#fff";
+    /* target */
+    var tw=TW()*W,tx=st.tx*W,x=tx-tw/2,y=42,h=72;
+    g.fillStyle="rgba(255,255,255,.14)";g.fillRect(x,y,tw,h);
+    g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=1;g.beginPath();for(var i=1;i<8;i++){g.moveTo(x+tw*i/8,y);g.lineTo(x+tw*i/8,y+h);}for(var j=1;j<4;j++){g.moveTo(x,y+h*j/4);g.lineTo(x+tw,y+h*j/4);}g.stroke();
+    g.strokeStyle="#f6d67a";g.lineWidth=5;g.strokeRect(x,y,tw,h);
+    if(S.keeper)emo(S.keeper,st.kx*W,y+h-22,38);else if(S.tgt)emo(S.tgt,tx,y+h/2,Math.min(52,tw*.55));
+    /* aim bar */
+    g.strokeStyle=ink;g.globalAlpha=.6;g.lineWidth=3;g.beginPath();g.moveTo(40,H-20);g.lineTo(W-70,H-20);g.stroke();g.globalAlpha=1;
+    var ax=st.ax*W;
+    if(st.phase==="aim"||st.phase==="power"){g.setLineDash([6,8]);g.strokeStyle=ink;g.globalAlpha=.55;g.beginPath();g.moveTo(W/2,H-60);g.lineTo(ax,y+h);g.stroke();g.setLineDash([]);g.globalAlpha=1;}
+    g.fillStyle="#e04a3a";g.beginPath();g.moveTo(ax,H-32);g.lineTo(ax-10,H-12);g.lineTo(ax+10,H-12);g.closePath();g.fill();
+    /* power meter */
+    var mx=W-44,my=60,mh=250,mw=20;g.fillStyle="rgba(0,0,0,.55)";g.fillRect(mx,my,mw,mh);
+    g.fillStyle="#3fc46a";g.fillRect(mx,my+mh*(1-.86),mw,mh*.26);
+    g.strokeStyle="#f6d67a";g.lineWidth=2;g.strokeRect(mx,my,mw,mh);
+    var py=my+mh*(1-st.p);g.fillStyle="#fff";g.fillRect(mx-6,py-3,mw+12,6);
+    label("POWER",mx+mw/2,my-14,15,"#f6d67a");
+    /* ball */
+    var bx=W/2,by=H-60,size=40;
+    if(st.phase==="fly"||st.phase==="done"){var k=st.fly,e=1-(1-k)*(1-k),end=st.end||1;
+      bx=W/2+(ax-W/2)*e*Math.min(1,end);by=(H-60)+((y+h-20)-(H-60))*e*end;size=40-14*e;}
+    emo(S.ball,bx,by,size);
+    label(S.verb,14,22,18,"#f6d67a","left");if(team&&!st.over)label("Player "+pl()+(st.assist?" · assist":""),14,46,17,"#fff","left");
+    if(st.phase==="done"&&st.msg)label(st.msg,W/2,H/2+10,st.hit?46:34,st.hit?"#f6d67a":"#ffd9d0");
+    if(st.over){g.fillStyle="rgba(0,0,0,.6)";g.fillRect(0,0,W,H);label((team?"Team: ":"Final: ")+st.score+" of "+SHOTS,W/2,H/2-18,48,"#f6d67a");label(st.score>=4?"Doubloons for the winner!":"Four or more wins doubloons",W/2,H/2+30,22,"#fff");}
+  }
+
+  /* ---------- tap races ---------- */
+  var NAMES=["You","Pops","Pippy","Capitán Loro"];
+  function newRace(){st={kind:"race",phase:"count",t:0,count:3.2,v:0,pos:[0,0,0,0],ai:[0,.092+Math.random()*.016,.098+Math.random()*.016,.104+Math.random()*.014],time:0,place:0,done:[0,0,0,0],fin:0,over:false,passed:false};
+    say(team?"Player 1, get ready…":"Get ready…");tapBtn.textContent="GET READY";hud();}
+  function stepRace(dt){
+    st.t+=dt;
+    if(st.phase==="count"){st.count-=dt;if(st.count<=0){st.phase="go";say(team?"Player 1: TAP! TAP! TAP!":"TAP! TAP! TAP!");tapBtn.textContent="👆 TAP FAST!";}return;}
+    if(st.phase==="go"){
+      st.time+=dt;st.v*=Math.exp(-1.6*dt);st.pos[0]+=st.v*dt;
+      if(team&&!st.passed&&st.pos[0]>=.5){st.passed=true;st.v=Math.min(.2,st.v+.06);say("🤝 Baton passed! Player 2: TAP! TAP! TAP!");tapBtn.textContent="👆 PLAYER 2 TAP FAST!";try{PYX.coin&&PYX.coin();}catch(e){}}
+      for(var i=1;i<4;i++)if(!st.done[i]){st.pos[i]+=st.ai[i]*(1+.18*Math.sin(st.t*1.7+i*2))*dt;if(st.pos[i]>=1){st.pos[i]=1;st.done[i]=++st.fin;}}
+      if(st.pos[0]>=1&&!st.done[0]){st.pos[0]=1;st.done[0]=++st.fin;st.place=st.done[0];endRace();}
+      if(st.time>30&&!st.done[0]){st.place=4;endRace();}
+      hud();}
+  }
+  function tapRace(){if(st.over){newRace();return;}if(st.phase==="go")st.v=Math.min(.2,st.v+.035);}
+  function endRace(){st.over=true;st.phase="over";tapBtn.textContent="↻ RACE AGAIN";
+    var p=st.place,msg=p===1?"First place! The crew goes wild!":p===2?"Second. So close!":p===3?"Third. Tap faster!":"Last. Even Pippy beat you.";say(msg+" Time "+st.time.toFixed(1)+" sec.");
+    try{if(p<4)best(100-st.time);if(p===1&&PYX.celebrate)PYX.celebrate(20);else if(p===2&&PYX.earn)PYX.earn(5,S.name);}catch(e){}hud();}
+  function drawRace(){
+    field();var ink=S.dark?"#17181d":"#fff",x0=70,x1=W-60,lh=(H-70)/4;
+    g.fillStyle=ink;g.globalAlpha=.9;for(var c=0;c<10;c++){g.fillRect(x1,40+c*(H-70)/10,8,(H-70)/20);g.fillRect(x1+8,40+(c+.5)*(H-70)/10,8,(H-70)/20);}g.globalAlpha=1;
+    for(var i=0;i<4;i++){var y=40+lh*i;
+      if(i===0){g.fillStyle="rgba(246,214,122,.2)";g.fillRect(0,y,W,lh);}
+      g.strokeStyle=ink;g.globalAlpha=.35;g.lineWidth=2;g.beginPath();g.moveTo(0,y+lh);g.lineTo(W,y+lh);g.stroke();g.globalAlpha=1;
+      label(i===0&&team?"Team · P"+(st.passed?2:1):NAMES[i],8,y+16,16,i===0?"#f6d67a":"#fff","left");
+      if(i===0&&team){g.strokeStyle="#f6d67a";g.lineWidth=2;g.setLineDash([5,5]);g.beginPath();g.moveTo(x0+(x1-x0)*.5,y+4);g.lineTo(x0+(x1-x0)*.5,y+lh-4);g.stroke();g.setLineDash([]);}
+      emo(S.icon,x0+(x1-x0)*Math.min(1,st.pos[i]),y+lh/2+6,40,true);
+      if(st.done[i])label("#"+st.done[i],x1+34,y+lh/2,20,"#f6d67a");}
+    label(S.what,W/2,20,18,"#f6d67a");
+    if(st.phase==="count")label(st.count>2.2?"3":st.count>1.2?"2":st.count>.2?"1":"GO!",W/2,H/2,90,"#f6d67a");
+    if(st.over){g.fillStyle="rgba(0,0,0,.55)";g.fillRect(0,0,W,H);label(st.place===1?(team?"Your team wins!":"You win!"):"Place "+st.place+" of 4",W/2,H/2-14,52,"#f6d67a");label(st.time.toFixed(1)+" seconds",W/2,H/2+34,24,"#fff");}
+  }
+
+  /* ---------- shared ---------- */
+  function frame(ts){if(!S)return;raf=requestAnimationFrame(frame);var dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+    if(st.kind==="shot"){stepShot(dt);drawShot();}else{stepRace(dt);drawRace();}}
+  function act(){if(!S||!st)return;if(st.kind==="shot")lockShot();else tapRace();}
+  function open(id){var s=byId(id);if(!s)return;if(s.kind==="link"){location.href=s.href;return;}
+    S=s;pick.hidden=true;play.hidden=false;document.getElementById("gTitle").textContent=s.icon+" "+s.name;
+    howEl.textContent=team?(s.kind==="shot"?"Team play: Player 1 and Player 2 take turns, three shots each. Two taps a shot: lock your aim, then stop the power in the green. When your teammate scores, your target gets wider. Four or more as a team wins doubloons.":"Team relay: Player 1 taps the first half, then passes the baton and Player 2 taps to the finish. First place wins doubloons."):s.kind==="shot"?"Two taps a shot: lock your aim, then stop the power in the green. Six shots. Score four or more to win doubloons.":"Tap as fast as you can to race Pops, Pippy and Capitán Loro. First place wins doubloons.";
+    cv.setAttribute("aria-label",s.name+" game");fit();if(s.kind==="shot")newShot();else newRace();
+    cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(frame);
+    try{if(location.hash!=="#"+id)location.hash=id;}catch(e){}
+    try{play.scrollIntoView({block:"start"});}catch(e){}}
+  function close(){S=null;st=null;cancelAnimationFrame(raf);play.hidden=true;pick.hidden=false;say("");
+    try{sessionStorage.removeItem("py_sport");}catch(e){}try{if(location.hash)location.hash="";}catch(e){}}
+  tapBtn.addEventListener("pointerdown",function(e){e.preventDefault();act();});
+  cv.addEventListener("pointerdown",function(e){e.preventDefault();act();});
+  document.addEventListener("keydown",function(e){if(!S)return;if(e.key===" "||e.key==="Enter"||e.code==="Space"){var t=e.target;if(t&&t.id==="back")return;e.preventDefault();if(!e.repeat)act();}else if(e.key==="Escape")close();});
+  document.getElementById("back").addEventListener("click",close);
+  window.addEventListener("resize",function(){if(S)fit();});
+  window.addEventListener("hashchange",function(){var h=location.hash.replace("#","");if(h&&(!S||S.id!==h))open(h);else if(!h&&S)close();});
+  document.getElementById("m1").addEventListener("click",function(){setTeam(false);});document.getElementById("m2").addEventListener("click",function(){setTeam(true);});setTeam(false);
+  POY_SPORT_BUTTONS("sportBar",open);
+  var start=location.hash.replace("#","");if(!start){try{start=sessionStorage.getItem("py_sport")||"";}catch(e){}}
+  if(start&&byId(start)&&byId(start).kind!=="link")open(start);
+})();
+</script>
+</body></html>

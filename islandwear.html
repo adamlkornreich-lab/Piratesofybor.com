@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Island Wear — The Pirates of Ybor</title>
+<meta name="description" content="Island Wear: tees, aloha shirts, board shorts, hoodies and caps from The Pirates of Ybor and Gaspar's Grotto.">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Island Wear. © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy */
+.iw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.iw article{background:linear-gradient(180deg,#2a2c33,#17181d);border:1px solid rgba(217,169,68,.4);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.iw .ic{font-size:2.6rem;line-height:1}
+.iw h3{margin:0;color:var(--gold2);font-size:1.15rem}
+.iw p{margin:0;color:var(--mute);font-size:.92rem;flex:1}
+.iw .pr{font:700 1.3rem Georgia,serif;color:#f3ead7}
+.iw label{font-size:.85rem;color:var(--mute);margin:0}
+.iw select{width:100%;min-height:44px}
+.iw .btn{width:100%}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.pay span{border:1px solid rgba(217,169,68,.45);border-radius:999px;padding:4px 12px;font-size:.85rem;color:#f3ead7;background:#17181d}
+#note{color:var(--gold2);min-height:1.5em;margin:12px 0 0}
+</style></head>
+<body>
+<main class="wrap">
+  <section class="hero"><h1>🌴 Island Wear</h1><p class="lead">Clothing from Ybor Cay: tees, aloha shirts, board shorts, hoodies and caps from The Pirates of Ybor and Gaspar's Grotto.</p>
+    <div class="pay" aria-label="Ways to pay at checkout"><span>Apple Pay</span><span>Google Pay</span><span>Cards</span><span>Bank payments</span><span>Checkout by Stripe</span></div>
+    <p id="note" role="status"></p></section>
+  <section><div class="iw" id="items"></div></section>
+  <section class="panel"><h2>Orders and returns</h2><p>Items that show Buy now open a secure Stripe checkout page, where Apple Pay, Google Pay, cards and bank payments are offered. Items that show Reserve are not on sale yet: write to <b>adamlkornreich@gmail.com</b> with the item and size and we will hold one for you. <a href="merch.html">More merch</a> · <a href="legal.html">Terms</a></p></section>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/wear-config.js"></script>
+<script>
+(function(){
+var W=window.POY_WEAR||[],box=document.getElementById("items"),note=document.getElementById("note");
+var live=W.some(function(i){return /^https:\/\/(buy|checkout)\.stripe\.com\//.test(i.stripeLink||"");});
+note.textContent=live?"":"Checkout is being switched on. Until then, reserve any item by email.";
+W.forEach(function(i){
+  var ok=/^https:\/\/(buy|checkout)\.stripe\.com\//.test(i.stripeLink||"");
+  var a=document.createElement("article");
+  var ic=document.createElement("div");ic.className="ic";ic.textContent=i.icon;a.appendChild(ic);
+  var h=document.createElement("h3");h.textContent=i.name;a.appendChild(h);
+  var p=document.createElement("p");p.textContent=i.blurb;a.appendChild(p);
+  var pr=document.createElement("div");pr.className="pr";pr.textContent=i.price;a.appendChild(pr);
+  var lb=document.createElement("label");lb.textContent="Size";lb.setAttribute("for","sz-"+i.id);a.appendChild(lb);
+  var sel=document.createElement("select");sel.id="sz-"+i.id;i.sizes.forEach(function(s){var o=document.createElement("option");o.textContent=s;sel.appendChild(o);});a.appendChild(sel);
+  var b=document.createElement("a");b.className=ok?"btn":"btn ghost";b.textContent=ok?"Buy now":"Reserve by email";
+  function href(){return ok?i.stripeLink:"mailto:adamlkornreich@gmail.com?subject="+encodeURIComponent("Reserve: "+i.name+" ("+sel.value+")");}
+  b.href=href();if(ok){b.target="_blank";b.rel="noopener";}
+  sel.addEventListener("change",function(){b.href=href();});
+  b.addEventListener("click",function(){note.textContent=ok?"Opening Stripe checkout for "+i.name+". Choose size "+sel.value+" there.":"To reserve "+i.name+" in "+sel.value+", email adamlkornreich@gmail.com.";});
+  a.appendChild(b);box.appendChild(a);
+});
+})();
+</script>
+</body></html>

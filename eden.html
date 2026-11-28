@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In the Garden: Adam and Eve — The Pirates of Ybor</title>
+<meta name="description" content="A short animated film retelling the story of Adam and Eve from the Torah (Bereshit, Genesis chapters 1 to 3).">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* In the Garden: Adam and Eve. © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy */
+.film{position:relative;max-width:980px;margin:0 auto;border:3px solid #6b4b12;border-radius:12px;overflow:hidden;box-shadow:0 0 0 3px #15151a,0 18px 40px rgba(0,0,0,.6);background:#000}
+.film canvas{display:block;width:100%;height:auto}
+.cap{min-height:5.2em;margin:14px auto 0;max-width:820px;text-align:center;font-size:1.15rem;line-height:1.5;color:#f3ead7}
+.cap b{display:block;color:var(--gold2,#f6d67a);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-bottom:4px}
+.bar{height:6px;background:#22242b;border-radius:99px;max-width:820px;margin:12px auto 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b9872a,#f6d67a)}
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.ctl .btn{min-width:108px;min-height:48px}
+.src{max-width:820px;margin:18px auto 0;color:var(--mute,#9a947f);font-size:.9rem;text-align:center}
+</style></head>
+<body data-beats-manual>
+<main class="wrap">
+  <section class="hero"><span class="kick">A short film · from the Torah</span><h1>🌳 In the Garden: Adam and Eve</h1>
+    <p class="lead">The first story of the first people, retold from Bereshit (Genesis), chapters 1 to 3: the seven days, the garden, and the road east of Eden. Eighteen scenes, about three minutes.</p></section>
+  <section class="panel">
+    <div class="film"><canvas id="cv" width="960" height="540" role="img" aria-label="Animated scenes from the story of Adam and Eve in the Garden of Eden"></canvas></div>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <div class="ctl">
+      <button class="btn ghost" id="prev" type="button">◀ Back</button>
+      <button class="btn" id="play" type="button">▶ Play</button>
+      <button class="btn ghost" id="next" type="button">Next ▶</button>
+    </div>
+    <p class="src">Retold in our own words from the Torah: Bereshit (Genesis) 1:1 to 3:24. Made with respect for every faith and every reader. The first man is Adam; the first woman is Chava, known in English as Eve.</p>
+  </section>
+  <p style="text-align:center;margin-top:18px"><a class="btn ghost" href="adam-eve-first-voyage.html">⛵ The First Voyage: Feature Film</a> <a class="btn ghost" href="adam-eve-trivia.html">🏴‍☠️ Short &amp; Trivia</a> <a class="btn ghost" href="adam-eve-east-of-eden.html">🔥 Season Three: East of Eden</a> <a class="btn ghost" href="movie.html">🎬 The Pirates of Ybor Movie</a> <a class="btn ghost" href="index.html">⚓ Home</a></p>
+</main>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var cv=document.getElementById("cv"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+  var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function sky(a,b,c){var s=g.createLinearGradient(0,0,0,H);s.addColorStop(0,a);s.addColorStop(.6,b);s.addColorStop(1,c||b);g.fillStyle=s;g.fillRect(0,0,W,H);}
+  function hill(y,amp,col,ph){g.fillStyle=col;g.beginPath();g.moveTo(0,H);for(var x=0;x<=W;x+=20)g.lineTo(x,y+Math.sin(x*.008+ph)*amp+Math.sin(x*.021+ph*2)*amp*.4);g.lineTo(W,H);g.fill();}
+  function tree(x,y,s,leaf,fruit,t){g.fillStyle="#4a3220";g.fillRect(x-7*s,y-70*s,14*s,70*s);g.fillStyle=leaf;
+    [[0,-95,46],[-34,-78,34],[34,-78,34],[0,-128,34]].forEach(function(c){g.beginPath();g.arc(x+c[0]*s+Math.sin(t+c[0])*1.5,y+c[1]*s,c[2]*s,0,7);g.fill();});
+    if(fruit){g.fillStyle=fruit;[[-20,-92],[18,-104],[2,-70],[-30,-120],[28,-76]].forEach(function(c){g.beginPath();g.arc(x+c[0]*s,y+c[1]*s,5*s,0,7);g.fill();});}}
+  function glow(x,y,r,col,a){var q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,"rgba(0,0,0,0)");g.globalAlpha=a==null?1:a;g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2);g.globalAlpha=1;}
+  /* People are shown as simple figures of light, standing behind the garden's leaves. */
+  function person(x,y,s,col,t){glow(x,y-50*s,70*s,col,.35);g.fillStyle=col;g.beginPath();g.arc(x,y-88*s,13*s,0,7);g.fill();
+    g.beginPath();g.moveTo(x-16*s,y-72*s);g.quadraticCurveTo(x,y-80*s,x+16*s,y-72*s);g.lineTo(x+12*s,y-24*s);g.lineTo(x-12*s,y-24*s);g.fill();
+    g.fillRect(x-11*s,y-26*s,9*s,26*s);g.fillRect(x+2*s,y-26*s,9*s,26*s);}
+  function bush(x,y,w,col){g.fillStyle=col;for(var i=0;i<5;i++){g.beginPath();g.arc(x+(i-2)*w*.22,y-Math.abs(i-2)*-6,w*.2,0,7);g.fill();}}
+  function stars(t,n){g.fillStyle="#fff";for(var i=0;i<n;i++){var x=(i*197.3)%W,y=(i*89.7)%(H*.7);g.globalAlpha=.3+.7*Math.abs(Math.sin(t*.8+i));g.fillRect(x,y,2,2);}g.globalAlpha=1;}
+  function river(t){g.strokeStyle="#5fb8d8";g.lineWidth=18;g.lineCap="round";g.beginPath();g.moveTo(-20,H*.8);for(var x=0;x<=W+20;x+=30)g.lineTo(x,H*.8+Math.sin(x*.012+t)*10);g.stroke();
+    g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=3;g.beginPath();for(var x2=0;x2<=W;x2+=30)g.lineTo(x2,H*.79+Math.sin(x2*.012+t+1)*10);g.stroke();}
+  function garden(t,dusk){sky(dusk?"#3a2a55":"#7ec8f0",dusk?"#c9785a":"#cdeccc",dusk?"#3d5a34":"#8fcf86");glow(W*.8,H*.2,200,dusk?"#ffb070":"#fff6c8",.8);
+    hill(H*.62,26,dusk?"#2f5a34":"#4f9a55",1);hill(H*.74,18,dusk?"#234a2a":"#3d8546",3);river(t);}
+  function animal(x,y,e,t){g.font="44px serif";g.textAlign="center";g.fillText(e,x,y+Math.sin(t*2+x)*4);}
+  var S=[
+   {h:"In the beginning",c:"Before anything else, the earth was without form, and darkness lay over the deep. Then light was called into being, and the light was good.",
+    d:function(t,p){sky("#02030a","#070a18");stars(t,90);glow(W/2,H/2,60+p*520,"#fff3c4",Math.min(1,p*1.4));}},
+   {h:"Sky and seas",c:"On the second day a great dome of sky was set between the waters above and the waters below. There was evening and there was morning.",
+    d:function(t,p){sky("#0b1230","#3d6fb0","#8fc4ea");glow(W/2,H*.2,300,"#dff0ff",.25+p*.4);g.fillStyle="#1d4f7a";g.fillRect(0,H*.62,W,H*.38);river(t);g.save();g.translate(0,-H*.12);river(t+2);g.restore();}},
+   {h:"Land and green things",c:"The waters were gathered into seas and dry land appeared. The earth put out grass, plants bearing seed, and trees bearing fruit, each after its own kind.",
+    d:function(t,p){sky("#6fb6e8","#cfeaf5","#9fd6a0");g.fillStyle="#2a6f9a";g.fillRect(0,H*.7,W,H*.3);hill(H*(.95-p*.3),30,"#6b5a3a",1);hill(H*(1.02-p*.26),20,"#4f9a55",3);if(p>.45){var s=Math.min(1,(p-.45)*2.2);tree(220,H*.78,.9*s,"#2f7d3a","#e8b84a",t);tree(520,H*.74,1.1*s,"#3a8f46","#d94a3a",t);tree(780,H*.8,.8*s,"#2a6e34",null,t);}}},
+   {h:"Lights in the sky",c:"Two great lights were set in the sky: the greater to rule the day and the lesser to rule the night, and the stars with them, to mark the seasons, the days and the years.",
+    d:function(t){var s=g.createLinearGradient(0,0,W,0);s.addColorStop(0,"#7ec8f0");s.addColorStop(.5,"#3a4a80");s.addColorStop(1,"#070a18");g.fillStyle=s;g.fillRect(0,0,W,H);g.save();g.beginPath();g.rect(W*.55,0,W*.45,H);g.clip();stars(t,90);g.restore();
+      glow(W*.2,H*.3,220,"#fff2b0",.9);g.fillStyle="#ffe680";g.beginPath();g.arc(W*.2,H*.3,46,0,7);g.fill();glow(W*.8,H*.3,140,"#dfe8ff",.6);g.fillStyle="#eef2ff";g.beginPath();g.arc(W*.8,H*.3,34,0,7);g.fill();hill(H*.74,22,"#2f6a3c",2);}},
+   {h:"Fish and birds",c:"The waters swarmed with living creatures, from the great sea beasts to the smallest fish, and birds flew across the sky. They were blessed: be fruitful and fill the seas and the air.",
+    d:function(t){sky("#7ec8f0","#bfe6f5","#2a7fae");g.fillStyle="#1f6fa0";g.fillRect(0,H*.48,W,H*.52);g.save();g.translate(0,-H*.32);river(t);g.restore();["🐋","🐟","🐠","🐬","🐙"].forEach(function(e,i){animal(120+i*180+Math.sin(t+i)*30,H*(.62+((i%3)*.11)),e,t+i);});["🕊","🦅","🦜"].forEach(function(e,i){animal(200+i*260+Math.cos(t*.7+i)*40,H*(.16+(i%2)*.1),e,t+i*2);});}},
+   {h:"Beasts and humankind",c:"The earth brought forth cattle, creeping things and wild beasts. Then humankind was made in the divine image, male and female, and given the earth to look after.",
+    d:function(t,p){garden(t);["🐂","🦌","🦁","🐢","🐇"].forEach(function(e,i){animal(120+i*90,H*.74+((i%2)*24),e,t+i);});var a=Math.max(0,Math.min(1,(p-.4)*2));person(690,H*.8,1.3,"rgba(255,236,190,"+a+")",t);person(800,H*.8,1.25,"rgba(255,222,214,"+a+")",t);bush(745,H*.84,260,"#2f7d3a");}},
+   {h:"The seventh day",c:"The heavens and the earth were finished. On the seventh day the work stopped, and that day was blessed and made holy, a day of rest.",
+    d:function(t){sky("#141a3a","#4a3a6a","#2f5a34");stars(t,100);glow(W/2,H*.3,260,"#fff3c4",.35+.08*Math.sin(t));hill(H*.66,24,"#2f5a34",1);hill(H*.78,16,"#234a2a",3);river(t);tree(180,H*.76,.9,"#234a2a",null,t);tree(780,H*.76,1,"#234a2a",null,t);}},
+   {h:"A garden in Eden",c:"A garden was planted in Eden, toward the east. A river ran out to water it, and every tree that was lovely to see and good for food grew there.",
+    d:function(t){garden(t);tree(160,H*.72,1,"#2f7d3a","#e8b84a",t);tree(820,H*.7,.9,"#3a8f46","#d94a3a",t);tree(330,H*.66,.7,"#2a6e34",null,t);tree(660,H*.66,.7,"#357f3e","#f0d060",t);}},
+   {h:"Two trees in the middle",c:"In the middle of the garden stood the tree of life, and the tree of the knowledge of good and evil.",
+    d:function(t){garden(t);tree(340,H*.76,1.35,"#2f8a48","#f6d67a",t);glow(340,H*.5,170,"#fff0a0",.35+.1*Math.sin(t*2));tree(640,H*.76,1.35,"#1f5f3a","#c8302a",t);}},
+   {h:"Adam",c:"The human was formed from the dust of the ground, and the breath of life was breathed into him. He was placed in the garden to work it and to keep it, and told: eat freely from every tree, but not from the tree of the knowledge of good and evil.",
+    d:function(t,p){garden(t);g.fillStyle="#b08a5a";g.beginPath();g.ellipse(W/2,H*.8,150,20,0,0,7);g.fill();person(W/2,H*.8,1.5,"rgba(255,236,190,"+Math.min(1,p*1.6)+")",t);tree(150,H*.72,1,"#2f7d3a","#e8b84a",t);bush(W/2,H*.83,170,"#2f7d3a");}},
+   {h:"Naming the animals",c:"Every beast of the field and every bird of the sky was brought to Adam, and whatever he called each one became its name. But among them no partner was found for him.",
+    d:function(t){garden(t);person(180,H*.8,1.3,"#ffecbe",t);bush(180,H*.83,150,"#2f7d3a");["🦁","🐘","🦒","🐑","🦌"].forEach(function(e,i){animal(380+i*120,H*.74+((i%2)*26),e,t+i);});animal(520,H*.26,"🕊",t);animal(700,H*.2,"🦅",t+2);}},
+   {h:"Chava, called Eve",c:"A deep sleep fell upon Adam, and from his side the woman was made. He said: this one at last is bone of my bones and flesh of my flesh.",
+    d:function(t,p){garden(t,p<.45);if(p<.45)stars(t,40);person(400,H*.8,1.35,"#ffecbe",t);person(560,H*.8,1.3,"rgba(255,222,214,"+Math.max(0,Math.min(1,(p-.35)*2.4))+")",t);bush(480,H*.84,300,"#2f7d3a");}},
+   {h:"The serpent's question",c:"The serpent was more cunning than any creature of the field. It asked the woman: were you truly told not to eat from any tree? She answered that only the tree in the middle was forbidden. You will not die, said the serpent. Your eyes will be opened.",
+    d:function(t){garden(t);tree(480,H*.78,1.5,"#1f5f3a","#c8302a",t);g.strokeStyle="#3f9a4a";g.lineWidth=11;g.lineCap="round";g.beginPath();for(var i=0;i<=40;i++){var a=i/40,x=455+Math.sin(a*9+t*2)*26,y=H*.76-a*200;i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();g.fillStyle="#3f9a4a";g.beginPath();g.arc(455+Math.sin(9+t*2)*26,H*.76-204,10,0,7);g.fill();person(300,H*.82,1.25,"#ffded6",t);bush(300,H*.86,160,"#2f7d3a");}},
+   {h:"The fruit",c:"She saw that the tree was good for food, a delight to the eyes, and desirable for gaining wisdom. She took its fruit and ate, and gave some to her husband beside her, and he ate.",
+    d:function(t){garden(t);tree(480,H*.78,1.5,"#1f5f3a","#c8302a",t);g.strokeStyle="#3f9a4a";g.lineWidth=11;g.lineCap="round";g.beginPath();for(var i=0;i<=40;i++){var a=i/40,x=455+Math.sin(a*9+t*2)*26,y=H*.76-a*200;i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
+      g.fillStyle="#3f9a4a";g.beginPath();g.arc(455+Math.sin(9+t*2)*26,H*.76-204,10,0,7);g.fill();person(300,H*.82,1.25,"#ffded6",t);person(680,H*.82,1.3,"#ffecbe",t);bush(300,H*.86,160,"#2f7d3a");bush(680,H*.86,160,"#2f7d3a");}},
+   {h:"“Where are you?”",c:"Their eyes were opened. They sewed fig leaves together, and when they heard the voice moving through the garden in the breeze of the day, they hid among the trees. And the voice called: where are you?",
+    d:function(t){garden(t,true);glow(W*.5,H*.22,260,"#fff3c4",.45+.2*Math.sin(t*1.5));tree(260,H*.78,1.3,"#234a2a",null,t);tree(700,H*.78,1.3,"#234a2a",null,t);person(300,H*.82,1.05,"rgba(255,222,214,.75)",t);person(740,H*.82,1.1,"rgba(255,236,190,.75)",t);bush(300,H*.86,220,"#1d3f24");bush(740,H*.86,220,"#1d3f24");}},
+   {h:"The reckoning",c:"The man blamed the woman, and the woman blamed the serpent. The serpent would crawl on its belly. Childbirth would come with pain. The ground would grow thorns, and bread would come by the sweat of the brow: for dust you are, and to dust you shall return.",
+    d:function(t){sky("#2a1d3a","#7a4a3a","#3a2f22");glow(W*.5,H*.2,260,"#fff3c4",.4);hill(H*.68,24,"#4a4a2a",2);hill(H*.8,14,"#3a3220",4);person(360,H*.82,1.25,"rgba(255,236,190,.85)",t);person(560,H*.82,1.2,"rgba(255,222,214,.85)",t);bush(460,H*.86,320,"#3a4a22");
+      g.strokeStyle="#5a4a2a";g.lineWidth=3;for(var i=0;i<9;i++){var x=90+i*100;g.beginPath();g.moveTo(x,H*.86);g.lineTo(x+10,H*.78);g.moveTo(x+4,H*.82);g.lineTo(x+16,H*.8);g.moveTo(x+6,H*.8);g.lineTo(x-4,H*.77);g.stroke();}
+      g.strokeStyle="#3f7a3a";g.lineWidth=9;g.lineCap="round";g.beginPath();for(var k=0;k<=30;k++){var xx=720+k*6,yy=H*.88+Math.sin(k*.6+t*3)*5;k?g.lineTo(xx,yy):g.moveTo(xx,yy);}g.stroke();}},
+   {h:"Mother of all living",c:"The man named his wife Chava, Eve, because she became the mother of all the living. Garments of skin were made for the two of them, and they were clothed.",
+    d:function(t){garden(t,true);person(430,H*.8,1.3,"#ffecbe",t);person(540,H*.8,1.25,"#ffded6",t);g.fillStyle="#6b5236";g.fillRect(404,H*.8-84,52,56);g.fillRect(516,H*.8-80,48,54);glow(485,H*.5,160,"#fff0c0",.3);}},
+   {h:"East of Eden",c:"They were given garments and sent out from the garden to work the ground. East of Eden, cherubim and a flaming, turning sword were set to guard the way to the tree of life.",
+    d:function(t){sky("#1a1230","#7a3a2a","#3a2a1a");stars(t,50);hill(H*.7,22,"#4a3a26",2);hill(H*.82,14,"#33271a",4);glow(W*.78,H*.5,190,"#ffd070",.5);tree(W*.78,H*.74,1.1,"#2f8a48","#f6d67a",t);
+      g.save();g.translate(W*.56,H*.56);g.rotate(Math.sin(t*2.2)*.5);var f=g.createLinearGradient(0,-110,0,40);f.addColorStop(0,"#fff6c0");f.addColorStop(.5,"#ff9a30");f.addColorStop(1,"#c8302a");g.fillStyle=f;g.beginPath();g.moveTo(0,-120);g.lineTo(12,30);g.lineTo(-12,30);g.fill();g.fillStyle="#d9a944";g.fillRect(-26,30,52,8);g.fillRect(-5,38,10,28);g.restore();glow(W*.56,H*.5,130,"#ff9a30",.4);
+      person(190,H*.86,1,"#ffecbe",t);person(260,H*.86,.96,"#ffded6",t);g.fillStyle="#6b5236";g.fillRect(170,H*.86-62,40,40);g.fillRect(241,H*.86-60,38,38);}}
+  ];
+  var i=0,t0=0,elapsed=0,playing=false,DUR=10,last=0;
+  var cap=document.getElementById("cap"),prog=document.getElementById("prog"),pb=document.getElementById("play");
+  function show(){cap.innerHTML="<b>"+(i+1)+" of "+S.length+" · "+S[i].h+"</b>"+S[i].c;}
+  function go(n){i=Math.max(0,Math.min(S.length-1,n));elapsed=0;show();if(!playing)frame(0);}
+  function setPlay(on){playing=on;pb.textContent=on?"⏸ Pause":(i===S.length-1&&elapsed>=DUR?"↺ Replay":"▶ Play");last=0;if(on)requestAnimationFrame(loop);}
+  function frame(dt){elapsed+=dt;var p=Math.min(1,elapsed/DUR);S[i].d(still?0:t0,still?1:p);prog.style.width=((i+p)/S.length*100)+"%";}
+  function loop(ts){if(!playing)return;var dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;t0+=dt;frame(dt);
+    if(elapsed>=DUR){if(i<S.length-1){i++;elapsed=0;show();}else{setPlay(false);return;}}requestAnimationFrame(loop);}
+  pb.addEventListener("click",function(){if(!playing&&i===S.length-1&&elapsed>=DUR)go(0);setPlay(!playing);});
+  document.getElementById("prev").addEventListener("click",function(){go(i-1);});
+  document.getElementById("next").addEventListener("click",function(){go(i+1);});
+  show();frame(0);
+})();
+</script>
+</body></html>
