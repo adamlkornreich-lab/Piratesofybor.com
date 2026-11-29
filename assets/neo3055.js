@@ -8,19 +8,8 @@
   window.Poy3055={on:on,name:function(s){return on?rename(s):s}};
   /* year-3055 names. Real people's names, Gaspar's Grotto, Ybor and "doubloons" stay as they are.
      No output contains its own source phrase, so a second pass changes nothing. */
-  var MAP=[
-    [/Pirate Arm Wrestling/g,'Servo Arm Wrestling'],[/Pirate Chess/g,'Photon Chess'],[/Pirate Pool/g,'Zero-G Pool'],
-    [/Pirate Bingo/g,'Quantum Bingo'],[/Pirate Trivia/g,'Neural Trivia'],[/Treasure Hunt/g,'Relic Scan'],
-    [/Ybor Pirate Boxing/g,'Ybor Plasma Boxing'],[/Pirate Boxing/g,'Plasma Boxing'],[/Andy Golf Club/g,'Andy Orbital Links'],
-    [/Merch Store/g,'Fab Store'],[/Tavern Games/g,'Cantina Games'],[/Flex Grotto/g,'Flex Dome'],
-    [/Skate the Grotto/g,'Hover-Glide the Grotto'],[/Surf (&|&amp;|and) Skate Shack/g,'Surf $1 Hover Shack'],
-    [/Tire Toss/g,'Grav-Ring Toss'],[/Crossword/g,'Holo-Grid'],[/Guitar School/g,'Synth-Guitar Academy'],
-    [/Dragon Table/g,'Neon Dragon Deck'],[/Plank Bar/g,'Skyplank Lounge'],[/Police Station (&|&amp;|and) Hospital/g,'Peace Grid $1 Med-Bay'],
-    [/Cup Pong/g,'Grav Pong'],[/Flip Cup/g,'Flip Pod'],[/The Movie\b/g,'The Holo-Film'],[/Signed Crew Member Card/g,'Signed Crew Holo-Card'],
-    [/Tiki Bar/g,'Tiki Dock'],[/Treasure Chest/g,'Relic Vault'],[/Treasure Map/g,'Relic Chart'],[/Ship's Wheel/g,'Helm Core'],
-    [/Spyglass/g,'Long-Lens'],[/Cannonball/g,'Plasma Round'],[/Cannon\b/g,'Rail Gun'],[/Cutlasses/g,'Arc Blades'],[/Cutlass/g,'Arc Blade'],
-    [/Rowboat/g,'Skimmer'],[/Lighthouse/g,'Beacon Spire'],[/Tavern\b/g,'Cantina'],[/Shipyard/g,'Star Dock'],[/Blacksmith/g,'Fabricator']
-  ];
+  /* names stay pirate: the modern look changes colors and type only */
+  var MAP=[];
   var QUICK=/Pirate|Treasure|Andy Golf|Merch|Tavern|Flex Grotto|Skate|Tire Toss|Crossword|Guitar School|Dragon Table|Plank Bar|Police Station|Cup Pong|Flip Cup|The Movie|Crew Member Card|Tiki Bar|Ship's Wheel|Spyglass|Cannon|Cutlass|Rowboat|Lighthouse|Shipyard|Blacksmith/;
   function rename(s){if(!s||!QUICK.test(s))return s;for(var i=0;i<MAP.length;i++)s=s.replace(MAP[i][0],MAP[i][1]);return s}
   if(!on){chip();return}
@@ -63,8 +52,8 @@
   function chip(){
     function go(){if(D.getElementById('neoChip')||!D.body)return;var b=D.createElement('button');b.id='neoChip';b.type='button';
       if(!on)b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483000;font:700 11px/1 system-ui,sans-serif;color:#fff;background:rgba(14,16,28,.72);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 11px;cursor:pointer;opacity:.75';
-      b.setAttribute('aria-label',on?'Year 3055 look is on. Switch to the Classic look':'Classic look is on. Switch to the year 3055 look');
-      b.innerHTML=on?'<b>3055</b> · Classic':'Classic · <b style="color:#5ef0e0">3055</b>';
+      b.setAttribute('aria-label',on?'New look is on. Switch to the Classic look':'Classic look is on. Switch to the new look');
+      b.innerHTML=on?'<b>New look</b> · Classic':'Classic · <b style="color:#5ef0e0">New look</b>';
       b.onclick=function(){try{localStorage.setItem('py_era',on?'classic':'3055')}catch(e){}location.reload()};D.body.appendChild(b)}
     if(D.body)go();else D.addEventListener('DOMContentLoaded',go)
   }

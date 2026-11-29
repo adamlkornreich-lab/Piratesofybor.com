@@ -2,12 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Neon Shore 3055 — The Pirates of Ybor</title>
-<meta name="description" content="Neon Shore, year 3055: a virtual beach. Build your look, walk the sand, and play Grav-Volley and Shell Rush for doubloons.">
+<title>Pirate Beach — The Pirates of Ybor</title>
+<meta name="description" content="Pirate Beach: a virtual beach. Build your look, walk the sand, and play Beach Volleyball and Shell Grab for doubloons.">
 <link rel="icon" href="assets/brand-watermark.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0d18">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Neon Shore 3055. Full-screen 3D beach under a glass HUD: dusk sky, warm skin and sand, one cool accent for
+/* Pirate Beach. Full-screen 3D beach under a glass HUD: dusk sky, warm skin and sand, one cool accent for
    anything you can tap. Layout: wallet and exits on top, four big actions along the bottom.
    © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy */
 :root{color-scheme:dark;--ink:#f6f7fb;--dim:#b4bad0;--glass:rgba(14,16,28,.62);--line:rgba(255,255,255,.16);--acc:#5ef0e0;--acc2:#ff7ac8;--gold:#ffd27a;--font:Outfit,"Segoe UI",system-ui,sans-serif}
@@ -45,20 +45,20 @@ button.go{background:linear-gradient(135deg,var(--acc),#7aa8ff);color:#06121a;bo
 @media (prefers-reduced-motion:reduce){.wm i{animation:none}#big{transition:none}}
 </style></head>
 <body>
-<canvas id="c" aria-label="Neon Shore, a virtual beach"></canvas>
-<div id="top"><div id="wallet" aria-live="polite"><i></i><span id="dub">0</span><small>doubloons</small></div><div style="display:flex;gap:8px"><button id="bMarket" aria-label="Open the 3055 Market">🛍</button><button id="mute" aria-label="Sound on or off">🔊</button><a class="pill" href="index.html" aria-label="Back to the ship">⌂</a></div></div>
-<div id="place">Neon Shore · 3055</div>
+<canvas id="c" aria-label="Pirate Beach, a virtual beach"></canvas>
+<div id="top"><div id="wallet" aria-live="polite"><i></i><span id="dub">0</span><small>doubloons</small></div><div style="display:flex;gap:8px"><button id="bMarket" aria-label="Open the Pirate Market">🛍</button><button id="mute" aria-label="Sound on or off">🔊</button><a class="pill" href="index.html" aria-label="Back to the ship">⌂</a></div></div>
+<div id="place">Pirate Beach</div>
 <div id="game" class="hide"><span id="gName"></span><b id="gScore">0</b><span id="gInfo"></span><button id="gQuit" style="min-height:34px;padding:6px 12px;font-size:13px">End</button></div>
 <div id="big"></div>
 <div id="hint">Tap the sand to walk · grab the gold · drag to look</div>
-<div id="dock"><button id="bVolley" class="go"><b>🏐</b>Grav-Volley</button><button id="bShell"><b>🐚</b>Shell Rush</button><button id="bDance"><b>✨</b>Dance</button><button id="bStyle"><b>🧑</b>My look</button></div>
+<div id="dock"><button id="bVolley" class="go"><b>🏐</b>Beach Volleyball</button><button id="bShell"><b>🐚</b>Shell Grab</button><button id="bDance"><b>✨</b>Dance</button><button id="bStyle"><b>🧑</b>My look</button></div>
 <button id="bump" class="go hide">BUMP</button>
 <div class="wm" aria-hidden="true"><img src="assets/brand-watermark.png" alt=""><i>✦</i> © 2026 Adam Kornreich / R.A. Consulting ❤ Pops &amp; Pippy</div>
 <div id="sheetHost"></div>
 <script src="assets/market3055.js"></script>
 <script type="module">
 /* ============================================================================
-   NEON SHORE 3055: a virtual beach. Modern avatars in every skin tone with
+   PIRATE BEACH: a virtual beach. Modern avatars in every skin tone with
    sculpted faces and full-body motion; two skill games that pay doubloons.
    ========================================================================== */
 import * as THREE from './world/three.js';
@@ -118,14 +118,14 @@ function palm(x,z,h=6,col=0x5ef0e0){const g=new THREE.Group();g.position.set(x,0
 [[-30,22],[-18,25],[-6,23],[8,26],[22,22],[34,25],[-36,12],[38,10],[-26,34],[16,36]].forEach((p,i)=>palm(p[0],p[1],rnd(5.5,7.5),i%3?0x5ef0e0:0xff7ac8));
 function cabana(x,z,name){const g=new THREE.Group();g.position.set(x,0,z);M(g,G.sph,whiteM,0,1.5,0,2.4,1.8,2.4);M(g,G.sph,glassM,0,1.5,.5,2.1,1.5,2.1);M(g,G.cyl,darkM,0,.1,0,2.6,.2,2.6);const r=M(g,G.tor,neonC,0,.24,0,2.6);r.rotation.x=Math.PI/2;
  const t=ctex(512,96,(c)=>{c.font='800 50px Outfit,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.shadowColor='#5ef0e0';c.shadowBlur=18;c.fillText(name,256,50)}),s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.scale.set(6,1.1,1);s.position.y=4;g.add(s);scene.add(g)}
-cabana(-24,27,'LUMEN CABANA 7');cabana(0,30,'HYDRO BAR · SOL-9');cabana(26,28,'TIDE-GATE LOUNGE');
+cabana(-24,27,"CAPTAIN'S CABANA");cabana(0,30,'THE GROG BAR');cabana(26,28,"SAILORS' LOUNGE");
 for(const[x,z]of[[-10,10],[-7,10.6],[6,12],[30,8]]){const g=new THREE.Group();g.position.set(x,.55,z);M(g,G.box,whiteM,0,0,0,.8,.1,2);M(g,G.box,whiteM,0,.3,-.8,.8,.1,.9).rotation.x=-.8;g.add(Object.assign(glow(0x5ef0e0,2.4,.5)));scene.add(g)}
 const lanterns=[];for(let i=0;i<14;i++){const l=glow(i%2?0xffd27a:0xff7ac8,1.6,.9);l.position.set(rnd(-40,40),rnd(3,7),rnd(4,32));l.userData={y:l.position.y,p:rnd(6)};scene.add(l);lanterns.push(l)}
 function sign(txt,x,y,z,w=5){const t=ctex(512,128,(c)=>{c.font='800 64px Outfit,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.shadowColor='#ff7ac8';c.shadowBlur=22;c.fillText(txt,256,66)}),s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.scale.set(w,w/4,1);s.position.set(x,y,z);scene.add(s);return s}
-/* the Grav-Volley court and the Shell Rush flats */
+/* the Beach Volleyball court and the Shell Grab flats */
 const COURT={x:14,z:6};{const r=M(scene,new THREE.PlaneGeometry(9,13),Mbas({color:0x5ef0e0,transparent:true,opacity:.1}),COURT.x,.02,COURT.z);r.rotation.x=-Math.PI/2;for(const[sx,sz,px,pz]of[[9,.08,0,6.5],[9,.08,0,-6.5],[.08,13,4.5,0],[.08,13,-4.5,0]])M(scene,G.box,neonC,COURT.x+px,.04,COURT.z+pz,sx,.04,sz);
- for(const s of[-1,1])M(scene,G.cyl,darkM,COURT.x+s*4.7,1.2,COURT.z,.07,2.4,.07);const net=M(scene,new THREE.PlaneGeometry(9.4,1),Mbas({color:0xff7ac8,transparent:true,opacity:.35,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}),COURT.x,1.9,COURT.z);M(scene,G.box,neonP,COURT.x,2.4,COURT.z,9.4,.05,.05);sign('GRAV-VOLLEY',COURT.x,4.2,COURT.z)}
-const SHELL={x:-14,z:-2};sign('SHELL RUSH',SHELL.x,2.2,SHELL.z-7,4);
+ for(const s of[-1,1])M(scene,G.cyl,darkM,COURT.x+s*4.7,1.2,COURT.z,.07,2.4,.07);const net=M(scene,new THREE.PlaneGeometry(9.4,1),Mbas({color:0xff7ac8,transparent:true,opacity:.35,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}),COURT.x,1.9,COURT.z);M(scene,G.box,neonP,COURT.x,2.4,COURT.z,9.4,.05,.05);sign('BEACH VOLLEYBALL',COURT.x,4.2,COURT.z)}
+const SHELL={x:-14,z:-2};sign('SHELL GRAB',SHELL.x,2.2,SHELL.z-7,4);
 
 /* ---------- people: modern avatars with real skin tones, sculpted faces and jointed bodies ---------- */
 const capG=(r,l)=>new THREE.CapsuleGeometry(r,l,6,12);
@@ -153,7 +153,7 @@ function animHuman(P,dt,t){const k=1-Math.exp(-dt*12),q=P.seed,T={hy:.95,hz:0,hr
  const L=(o,p,v)=>o.rotation[p]=lerp(o.rotation[p],v,k);P.hips.position.y=lerp(P.hips.position.y,T.hy,k);L(P.hips,'z',T.hz);L(P.hips,'y',T.hry);L(P.hips,'x',T.hrx);L(P.body,'x',T.bx);L(P.body,'y',T.by);L(P.head,'x',T.hdx);L(P.head,'y',T.hdy);
  L(P.ua,'x',T.uax);L(P.ub,'x',T.ubx);L(P.ua,'z',T.uaz);L(P.ub,'z',T.ubz);L(P.la,'x',T.lax);L(P.lb,'x',T.lbx);L(P.ta,'x',T.tax);L(P.tb,'x',T.tbx);L(P.sa,'x',T.sax);L(P.sb,'x',T.sbx)}
 const look=JSON.parse(LS.get('py_beach_look','null'))||{skin:SKIN[3],hair:HAIR[0],top:FIT[1],bottom:FIT[5],style:'short',shirt:true,soft:false,seed:3};
-/* gear bought in the 3055 Market (shared with the shop page through py_owned / py_equip) */
+/* gear bought in the Pirate Market (shared with the shop page through py_owned / py_equip) */
 const J=(k,d)=>{try{return JSON.parse(LS.get(k,'null'))||d}catch(e){return d}},owned=()=>J('py_owned',[]),eq=s=>J('py_equip',{})[s]||'';
 function setEq(slot,id){const e=J('py_equip',{});e[slot]=id;LS.set('py_equip',JSON.stringify(e));LS.set('py_save_ts',Date.now())}
 const gear=new THREE.Group();scene.add(gear);let pal=null,GEAR={};
@@ -177,16 +177,16 @@ const coinG=new THREE.CylinderGeometry(.2,.2,.045,20),coinM=Mstd({color:0xffd27a
 function dropCoin(c){c.g.position.set(rnd(-40,40),c.vault?.35:.5,rnd(-2,32));c.g.visible=true;c.wait=0}
 for(let i=0;i<22;i++){const g=new THREE.Group(),vault=i===0;if(vault){M(g,G.box,Mstd({color:0x1a1d2c,metalness:.7,roughness:.35}),0,0,0,.8,.55,.55);M(g,G.box,coinM,0,.3,0,.84,.08,.59);const gl=glow(0xffd27a,3.4,.8);g.add(gl)}else{M(g,coinG,coinM).rotation.x=Math.PI/2;const gl=glow(0xffd27a,1.1,.6);g.add(gl)}scene.add(g);const c={g,vault,wait:0};dropCoin(c);coins.push(c)}
 function stepCoins(dt){for(const c of coins){if(!c.g.visible){c.wait-=dt;if(c.wait<=0)dropCoin(c);continue}c.g.rotation.y+=dt*(c.vault?.6:2.4);if(!c.vault)c.g.position.y=.5+Math.sin(T*2+c.g.position.x)*.08;
-  if(S.mode==='free'&&Math.hypot(c.g.position.x-me.R.position.x,c.g.position.z-me.R.position.z)<(c.vault?1.3:.9)*(GEAR.magnet?3:1)){c.g.visible=false;c.wait=c.vault?75:rnd(8,20);pay((c.vault?150:15)*(GEAR.boost?2:1));if(c.vault){big('Relic Vault +'+(GEAR.boost?300:150),1200);Snd.win()}}}}
-function daily(){const d=new Date().toDateString();if(LS.get('py_beach_day','')===d)return;LS.set('py_beach_day',d);setTimeout(()=>{pay(250);big('Daily tide bonus +250',1800)},900)}
+  if(S.mode==='free'&&Math.hypot(c.g.position.x-me.R.position.x,c.g.position.z-me.R.position.z)<(c.vault?1.3:.9)*(GEAR.magnet?3:1)){c.g.visible=false;c.wait=c.vault?75:rnd(8,20);pay((c.vault?150:15)*(GEAR.boost?2:1));if(c.vault){big('Treasure Chest +'+(GEAR.boost?300:150),1200);Snd.win()}}}}
+function daily(){const d=new Date().toDateString();if(LS.get('py_beach_day','')===d)return;LS.set('py_beach_day',d);setTimeout(()=>{pay(250);big('Daily treasure +250',1800)},900)}
 /* ---------- play state ---------- */
 const V={yaw:2.2,pitch:.3,dist:5.6,goal:null,dancing:false},S={mode:'free'};let T=0;
-function setHud(){const g=S.mode!=='free';$('#dock').classList.toggle('hide',g);$('#game').classList.toggle('hide',!g);$('#bump').classList.toggle('hide',S.mode!=='volley');$('#hint').style.opacity=g?0:1;$('#place').textContent=S.mode==='volley'?'Grav-Volley Court':S.mode==='shell'?'Shell Rush Flats':'Neon Shore · 3055'}
+function setHud(){const g=S.mode!=='free';$('#dock').classList.toggle('hide',g);$('#game').classList.toggle('hide',!g);$('#bump').classList.toggle('hide',S.mode!=='volley');$('#hint').style.opacity=g?0:1;$('#place').textContent=S.mode==='volley'?'Beach Volleyball Court':S.mode==='shell'?'Shell Grab Shallows':'Pirate Beach'}
 function endGame(){if(S.mode==='free')return;const earned=S.mode==='volley'?S.rally*5+Math.floor(S.rally/10)*25:Math.max(0,S.score)*3;const best=Math.max(+LS.get('py_beach_'+S.mode,0)||0,S.mode==='volley'?S.rally:S.score);LS.set('py_beach_'+S.mode,best);const what=S.mode==='volley'?S.rally+' returns':S.score+' points';
  ball.position.y=-5;ringG.position.y=ringT.position.y=-5;shells.forEach(s=>s.g.visible=false);rival.mode='ready';me.mode='idle';const was=S.mode;S.mode='free';setHud();pay(earned);if(earned>0)Snd.win();
- sheet(was==='volley'?'Grav-Volley':'Shell Rush',(b,close)=>{b.append(el('p',null,what+'. Best: '+best+'.'),el('p',null,earned?'You earned '+earned+' doubloons.':'No doubloons this time. Go again.'));const r=el('div','row');const again=el('button','go','Play again');again.onclick=()=>{close();was==='volley'?startVolley():startShell()};const back=el('button','','Back to the beach');back.onclick=close;r.append(again,back);b.append(r)})}
+ sheet(was==='volley'?'Beach Volleyball':'Shell Grab',(b,close)=>{b.append(el('p',null,what+'. Best: '+best+'.'),el('p',null,earned?'You earned '+earned+' doubloons.':'No doubloons this time. Go again.'));const r=el('div','row');const again=el('button','go','Play again');again.onclick=()=>{close();was==='volley'?startVolley():startShell()};const back=el('button','','Back to the beach');back.onclick=close;r.append(again,back);b.append(r)})}
 $('#gQuit').onclick=endGame;
-function startVolley(){Snd.init();Snd.ui();closeSheet();S.mode='volley';S.rally=0;S.T=1.55;S.lock=0;me.R.position.set(COURT.x,0,COURT.z+4.4);me.R.rotation.y=Math.PI;me.mode='ready';V.goal=null;$('#gName').textContent='Grav-Volley';$('#gScore').textContent='0';$('#gInfo').textContent='returns';setHud();big('Tap BUMP as the ring closes',1800);serve(true)}
+function startVolley(){Snd.init();Snd.ui();closeSheet();S.mode='volley';S.rally=0;S.T=1.55;S.lock=0;me.R.position.set(COURT.x,0,COURT.z+4.4);me.R.rotation.y=Math.PI;me.mode='ready';V.goal=null;$('#gName').textContent='Beach Volleyball';$('#gScore').textContent='0';$('#gInfo').textContent='returns';setHud();big('Tap BUMP as the ring closes',1800);serve(true)}
 function serve(toMe){S.u=0;S.toMe=toMe;S.from=toMe?new V3(rival.R.position.x,1.7,rival.R.position.z+.3):new V3(me.R.position.x,1.3,me.R.position.z-.3);S.to=toMe?new V3(COURT.x+rnd(-2.6,2.6),1.2,COURT.z+rnd(3.4,5.2)):new V3(COURT.x+rnd(-2.5,2.5),1.6,COURT.z-4.2);if(toMe){S.landX=S.to.x;S.landZ=S.to.z}}
 function bump(){if(S.mode!=='volley'||!S.toMe||S.lock>T)return;if(S.u<.7){S.lock=T+.4;big('Too early',500);Snd.bad();return}me.mode='bump';setTimeout(()=>{if(S.mode==='volley')me.mode='ready'},260);const perfect=S.u>.86&&S.u<1.02;S.rally++;$('#gScore').textContent=S.rally;Snd.bump(perfect?1.3:1);if(perfect)big('Perfect',450);else if(S.rally%10===0)big(S.rally+' in a row! +25',900);S.T=Math.max(.82,S.T*.972);serve(false)}
 $('#bump').onclick=bump;
@@ -194,7 +194,7 @@ function stepVolley(dt){S.u+=dt/(S.toMe?S.T:S.T*.8);const u=Math.min(S.u,1.15),p
  if(S.toMe){me.R.position.x=lerp(me.R.position.x,S.landX,1-Math.exp(-dt*5));me.R.position.z=lerp(me.R.position.z,S.landZ+.5,1-Math.exp(-dt*5));ringT.position.set(S.landX,.05,S.landZ);ringG.position.set(S.landX,.05,S.landZ);const k=Math.max(0,1-S.u);ringG.scale.setScalar(.5+k*3.2);ringG.material.color.set(S.u>.7?0x5ef0e0:0xffd27a);if(S.u>=1.1){Snd.bad();big('Sand!',700);endGame()}}
  else{ringG.position.y=ringT.position.y=-5;rival.R.position.x=lerp(rival.R.position.x,S.to.x,1-Math.exp(-dt*5));if(S.u>.8)rival.mode='bump';if(S.u>=1){rival.mode='ready';Snd.bump(.8);serve(true)}}
  cam.position.lerp(new V3(COURT.x+(me.R.position.x-COURT.x)*.3,3.9,COURT.z+11.8),1-Math.exp(-dt*4));cam.lookAt(COURT.x,1.9,COURT.z-1)}
-function startShell(){Snd.init();Snd.ui();closeSheet();S.mode='shell';S.score=0;S.left=30;S.next=.4;me.R.position.set(SHELL.x,0,SHELL.z+2.5);me.R.rotation.y=Math.PI;me.mode='idle';V.goal=null;$('#gName').textContent='Shell Rush';$('#gScore').textContent='0';$('#gInfo').textContent='30 s';setHud();big('Tap the glowing shells. Skip the pink jellies.',2000)}
+function startShell(){Snd.init();Snd.ui();closeSheet();S.mode='shell';S.score=0;S.left=30;S.next=.4;me.R.position.set(SHELL.x,0,SHELL.z+2.5);me.R.rotation.y=Math.PI;me.mode='idle';V.goal=null;$('#gName').textContent='Shell Grab';$('#gScore').textContent='0';$('#gInfo').textContent='30 s';setHud();big('Tap the glowing shells. Skip the pink jellies.',2000)}
 function stepShell(dt){S.left-=dt;$('#gInfo').textContent=Math.max(0,Math.ceil(S.left))+' s';S.next-=dt;if(S.next<=0){S.next=lerp(.34,.7,clamp(S.left/30));const s=shells.find(s=>!s.g.visible);if(s){const r=Math.random();s.kind=r<.16?2:r<.28?1:0;const col=s.kind===2?0xff4fb0:s.kind===1?0xffd27a:0x5ef0e0;s.m.material.emissive.set(col);s.gl.material.color.set(col);s.g.position.set(SHELL.x+rnd(-7,7),.06,SHELL.z+rnd(-2.6,2.4));s.life=lerp(1.2,1.9,clamp(S.left/30));s.g.visible=true;s.g.scale.setScalar(.2)}}
  for(const s of shells)if(s.g.visible){s.life-=dt;s.g.scale.setScalar(lerp(s.g.scale.x,s.kind===1?1.25:1,.2));s.g.rotation.y+=dt*2;if(s.life<=0)s.g.visible=false}
  cam.position.lerp(new V3(SHELL.x,8.6,SHELL.z+8.4),1-Math.exp(-dt*4));cam.lookAt(SHELL.x,0,SHELL.z-.6);if(S.left<=0)endGame()}
@@ -215,14 +215,14 @@ function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=
 function closeSheet(){$('#sheetHost').textContent=''}
 function sheet(title,build){const host=$('#sheetHost');host.textContent='';const b=el('div');b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-label',title);b.append(el('h2',null,title));build(b,closeSheet);const w=el('div','sheet');w.append(b);w.addEventListener('pointerdown',e=>{if(e.target===w&&!w.dataset.lock)closeSheet()});host.append(w);return w}
 function rebuild(){const p=me.R.position.clone(),r=me.R.rotation.y;scene.remove(me.R);me=makeHuman({...look,fx:eq('fit')});me.R.position.copy(p);me.R.rotation.y=r;scene.add(me.R);LS.set('py_beach_look',JSON.stringify(look));applyGear()}
-function styleSheet(first){const w=sheet(first?'Welcome to Neon Shore':'Your look',(b,close)=>{b.append(el('p',null,first?'The year is 3055 and the tide is warm. Build your look, then step onto the sand.':'Change anything. It updates on the beach behind this panel.'));
+function styleSheet(first){const w=sheet(first?'Welcome to Pirate Beach':'Your look',(b,close)=>{b.append(el('p',null,first?'The tide is warm and the gold is out. Build your look, then step onto the sand.':'Change anything. It updates on the beach behind this panel.'));
   const sw=(title,list,key)=>{b.append(el('h3',null,title));const r=el('div','sw');list.forEach((c,i)=>{const x=el('button');x.style.background=c;x.setAttribute('aria-label',title+' '+(i+1));x.setAttribute('aria-pressed',look[key]===c);x.onclick=()=>{look[key]=c;rebuild();Snd.ui();r.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===x))};r.append(x)});b.append(r)};
   const ch=(title,list,get,set)=>{b.append(el('h3',null,title));const r=el('div','ch');list.forEach(([v,l])=>{const x=el('button',null,l);x.setAttribute('aria-pressed',get()===v);x.onclick=()=>{set(v);rebuild();Snd.ui();r.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===x))};r.append(x)});b.append(r)};
   sw('Skin tone',SKIN,'skin');ch('Hair',[['fade','Fade'],['short','Short'],['curls','Curls'],['bun','Bun'],['long','Long'],['locs','Locs'],['bald','Bald']],()=>look.style,v=>look.style=v);sw('Hair color',HAIR,'hair');
   ch('Face',[[false,'Strong'],[true,'Soft']],()=>look.soft,v=>look.soft=v);ch('Top',[[true,'Shirt on'],[false,'Shirt off']],()=>look.shirt,v=>look.shirt=v);sw('Top color',FIT,'top');sw('Shorts color',FIT,'bottom');
   const r=el('div','row'),go=el('button','go',first?'Step onto the sand':'Done');go.onclick=()=>{Snd.init();Snd.ui();close();if(first)daily()};r.append(go);b.append(r)});if(first)w.dataset.lock='1'}
 
-function marketSheet(){sheet('3055 Market',(b,close)=>{b.append(el('p',null,'Bought with the doubloons you win. You have '+dub.toLocaleString('en-US')+'.'));const own=owned();
+function marketSheet(){sheet('Pirate Market',(b,close)=>{b.append(el('p',null,'Bought with the doubloons you win. You have '+dub.toLocaleString('en-US')+'.'));const own=owned();
  for(const k of window.POY_MARKET||[]){const has=own.includes(k.id),on=eq(k.slot)===k.id,row=el('div');row.style.cssText='display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)';const ic=el('div',null,k.ic);ic.style.cssText='font-size:28px;width:38px;text-align:center';const tx=el('div');tx.style.flex='1';const nm=el('b',null,k.name);const ds=el('div',null,k.desc);ds.style.cssText='color:var(--dim);font-size:13px';tx.append(nm,ds);
   const bt=el('button',has&&!on?'':'go',has?(on?'In use':'Use'):'🪙 '+k.cost.toLocaleString('en-US'));bt.style.cssText='min-width:96px;padding:10px 12px';if(!has&&dub<k.cost){bt.className='';bt.style.opacity=.55}
   bt.onclick=()=>{if(has){setEq(k.slot,on?'':k.id);Snd.ui()}else{if(dub<k.cost){Snd.bad();bt.textContent='Need '+(k.cost-dub).toLocaleString('en-US')+' more';return}dub-=k.cost;LS.set('py_doubloons',dub);showDub();const o=owned();o.push(k.id);LS.set('py_owned',JSON.stringify(o));setEq(k.slot,k.id);Snd.win()}rebuild();marketSheet()};row.append(ic,tx,bt);b.append(row)}

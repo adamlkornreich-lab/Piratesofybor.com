@@ -2,12 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Adam &amp; Ruben's Isle 3055 — The Pirates of Ybor</title>
+<title>Adam &amp; Ruben's Isle — The Pirates of Ybor</title>
 <meta name="description" content="Adam and Ruben's own island. Gaspar's Grotto Jungle Hunt, Ybor Speedway stock cars and GWWF wrestling, solo or share play, with touch sticks, gamepads and VR.">
 <link rel="icon" href="assets/brand-watermark.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0d18">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Neon Shore 3055. Full-screen 3D beach under a glass HUD: dusk sky, warm skin and sand, one cool accent for
+/* Pirate Beach. Full-screen 3D beach under a glass HUD: dusk sky, warm skin and sand, one cool accent for
    anything you can tap. Layout: wallet and exits on top, four big actions along the bottom.
    © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy */
 :root{color-scheme:dark;--ink:#f6f7fb;--dim:#b4bad0;--glass:rgba(14,16,28,.62);--line:rgba(255,255,255,.16);--acc:#5ef0e0;--acc2:#ff7ac8;--gold:#ffd27a;--font:Outfit,"Segoe UI",system-ui,sans-serif}
@@ -60,19 +60,19 @@ body.duo #s1{left:6px;width:104px;height:104px}body.duo #jb1{left:116px;right:au
 <body>
 <canvas id="c" aria-label="Adam and Ruben's island"></canvas>
 <div id="top"><div id="wallet" aria-live="polite"><i></i><span id="dub">0</span><small>doubloons</small></div><div style="display:flex;gap:8px"><button id="vr" class="hide" aria-label="Enter VR">VR</button><button id="mute" aria-label="Sound on or off">🔊</button><a class="pill" href="index.html" aria-label="Back to the ship">⌂</a></div></div>
-<div id="place">Adam &amp; Ruben's Isle · 3055</div>
-<div id="game" class="hide"><span id="gName">Tide Run</span><b id="gScore">0</b><span id="gInfo"></span><button id="gQuit" style="min-height:34px;padding:6px 12px;font-size:13px">End</button></div>
+<div id="place">Adam &amp; Ruben's Isle</div>
+<div id="game" class="hide"><span id="gName">Doubloon Dash</span><b id="gScore">0</b><span id="gInfo"></span><button id="gQuit" style="min-height:34px;padding:6px 12px;font-size:13px">End</button></div>
 <div id="big"></div>
 <div id="hint"></div>
 <canvas id="jh" class="hide" aria-label="Game screen"></canvas>
-<div id="menu"><button id="gJungle" class="go">🌴 Grotto Jungle Hunt</button><button id="gRace" class="go">🏁 Ybor Speedway</button><button id="gWrestle" class="go">🤼 GWWF Wrestling</button><button id="b1">🪙 Island Tide Run</button><button id="bPlayers" aria-pressed="false">Players: 1</button><button id="bLook">Faces &amp; looks</button><button id="bShare">Share</button></div>
+<div id="menu"><button id="gJungle" class="go">🌴 Grotto Jungle Hunt</button><button id="gRace" class="go">🏁 Ybor Speedway</button><button id="gWrestle" class="go">🤼 GWWF Wrestling</button><button id="b1">🪙 Doubloon Dash</button><button id="bPlayers" aria-pressed="false">Players: 1</button><button id="bLook">Faces &amp; looks</button><button id="bShare">Share</button></div>
 <button id="jb1" class="jb go hide">JUMP</button><button id="jb2" class="jb go hide">GO</button>
 <div id="s1" class="stick hide"><b>ADAM</b><i></i></div><div id="s2" class="stick hide"><b>RUBEN</b><i></i></div>
 <div class="wm" aria-hidden="true"><img src="assets/brand-watermark.png" alt=""><i>✦</i> © 2026 Adam Kornreich / R.A. Consulting ❤ Pops &amp; Pippy</div>
 <div id="sheetHost"></div>
 <script type="module">
 /* ============================================================================
-   ADAM & RUBEN'S ISLE 3055. Two brothers on their own island. Solo (Ruben runs
+   ADAM & RUBEN'S ISLE. Two brothers on their own island. Solo (Ruben runs
    beside you) or share play (two sticks, two gamepads or two halves of the
    keyboard). Sculpted 3D faces with an editor for each brother; no photos.
    Optional VR through WebXR. © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy
@@ -183,7 +183,7 @@ function makeBro(key){const o=looks[key],P=makeHuman(o),hair=Mstd({color:o.hair,
  P.key=key;P.stun=0;P.vx=0;P.vz=0;return P}
 const B={};function spawnBros(){for(const k of['adam','ruben']){const old=B[k],P=makeBro(k);if(old){P.R.position.copy(old.R.position);P.R.rotation.y=old.R.rotation.y;scene.remove(old.R)}else P.R.position.set(k==='adam'?-1.2:1.2,0,4);scene.add(P.R);B[k]=P}}spawnBros();
 
-/* ---------- doubloons, storm drones, bond pads ---------- */
+/* ---------- doubloons, sea drones, bond pads ---------- */
 const coinG=new THREE.CylinderGeometry(.22,.22,.05,20),coinM=Mstd({color:0xffd27a,emissive:0xffa820,emissiveIntensity:.9,metalness:.9,roughness:.25}),coins=[];
 function spot(min=2){for(let n=0;n<40;n++){const a=rnd(6.283),r=Math.sqrt(Math.random())*(RAD-2.5),x=Math.cos(a)*r,z=Math.sin(a)*r;if(r>min&&!solid.some(s=>Math.hypot(s.x-x,s.z-z)<s.r+.8))return[x,z]}return[0,6]}
 for(let i=0;i<34;i++){const g=new THREE.Group();M(g,coinG,coinM).rotation.x=Math.PI/2;g.add(glow(0xffd27a,1.1,.55));const[x,z]=spot();g.position.set(x,.55,z);scene.add(g);coins.push({g,wait:0})}
@@ -224,9 +224,9 @@ function hud(){if(play)return;$('#place').classList.remove('hide');$('#menu').cl
 function start(two){Snd.init();Snd.ui();closeSheet();St.on=true;St.two=two;St.score=0;St.left=90;St.padT=8;St.padOn=false;St.bond=0;pads.forEach(p=>p.visible=false);while(drones.length<2)addDrone();while(drones.length>2)scene.remove(drones.pop().g);B.adam.R.position.set(-1.2,0,4);B.ruben.R.position.set(1.2,0,4);$('#gScore').textContent='0';hud();big(two?'Adam left stick · Ruben right stick':'Ruben has your back',1800)}
 function add(n,who){St.score=Math.max(0,St.score+n);$('#gScore').textContent=St.score}
 function endRun(){if(!St.on)return;St.on=false;hud();pads.forEach(p=>p.visible=false);const earned=St.score,best=Math.max(+LS.get('py_bro_best',0)||0,earned);LS.set('py_bro_best',best);pay(earned);if(earned)Snd.win();
- sheet('Tide Run over',(b,close)=>{b.append(el('p',null,earned+' doubloons earned. Brother Bonds: '+St.bond+'. Best run: '+best+'.'));const r=el('div','row'),a=el('button','go','Run it back');a.onclick=()=>{close();start(St.two)};const s=el('button','','Share the score');s.onclick=()=>share('Adam & Ruben just pulled '+earned+' doubloons off their island. Beat it:');const d=el('button','','Done');d.onclick=close;r.append(a,s,d);b.append(r)})}
+ sheet('Doubloon Dash over',(b,close)=>{b.append(el('p',null,earned+' doubloons earned. Brother Bonds: '+St.bond+'. Best run: '+best+'.'));const r=el('div','row'),a=el('button','go','Run it back');a.onclick=()=>{close();start(St.two)};const s=el('button','','Share the score');s.onclick=()=>share('Adam & Ruben just pulled '+earned+' doubloons off their island. Beat it:');const d=el('button','','Done');d.onclick=close;r.append(a,s,d);b.append(r)})}
 $('#gQuit').onclick=()=>{if(play)play.quit();else endRun()};$('#b1').onclick=()=>start(players===2);
-function share(text){Snd.ui();const url=location.href.split('#')[0],data={title:"Adam & Ruben's Isle 3055",text:text||"Come play Adam & Ruben's Isle:",url};if(navigator.share){navigator.share(data).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+url).then(()=>big('Link copied',900),()=>big('Copy the address bar link',1400))}else big('Copy the address bar link',1400)}
+function share(text){Snd.ui();const url=location.href.split('#')[0],data={title:"Adam & Ruben's Isle",text:text||"Come play Adam & Ruben's Isle:",url};if(navigator.share){navigator.share(data).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+url).then(()=>big('Link copied',900),()=>big('Copy the address bar link',1400))}else big('Copy the address bar link',1400)}
 $('#bShare').onclick=()=>share();
 function moveBro(P,v,dt,spd){if(P.stun>0){P.stun-=dt;P.mode='sit';return}const m=Math.hypot(v.x,v.y);if(m>.12){const p=P.R.position;p.x+=v.x*spd*dt;p.z+=v.y*spd*dt;const r=Math.hypot(p.x,p.z);if(r>RAD-1){p.x*=(RAD-1)/r;p.z*=(RAD-1)/r}for(const s of solid){const dx=p.x-s.x,dz2=p.z-s.z,d=Math.hypot(dx,dz2);if(d<s.r+.3&&d>0){p.x=s.x+dx/d*(s.r+.3);p.z=s.z+dz2/d*(s.r+.3)}}let a=Math.atan2(v.x,v.y)-P.R.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));P.R.rotation.y+=a*Math.min(1,dt*12);P.mode='walk';P.speed=m}else P.mode=St.on?'idle':'dance'}
 function aiStick(P){let best=null,bd=1e9;for(const c of coins)if(c.g.visible){const d=Math.hypot(c.g.position.x-P.R.position.x,c.g.position.z-P.R.position.z)+Math.hypot(c.g.position.x-B.adam.R.position.x,c.g.position.z-B.adam.R.position.z)*.35;if(d<bd){bd=d;best=c.g.position}}let tx,tz;if(St.padOn){tx=pads[1].position.x;tz=pads[1].position.z}else if(best){tx=best.x;tz=best.z}else return{x:0,y:0};const dx=tx-P.R.position.x,dz2=tz-P.R.position.z,d=Math.hypot(dx,dz2);return d<.25?{x:0,y:0}:{x:dx/d*.9,y:dz2/d*.9}}
