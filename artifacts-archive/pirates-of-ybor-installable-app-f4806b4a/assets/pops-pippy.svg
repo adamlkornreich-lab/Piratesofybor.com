@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Pops the pirate cat and Pippy the pirate chihuahua">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="55%" r="60%">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spark"><path d="M0-10L2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5z" fill="#ffd45e"/></g>
+  </defs>
+  <ellipse cx="200" cy="170" rx="190" ry="130" fill="url(#glow)"/>
+  <!-- deck planks -->
+  <path d="M20 268h360" stroke="#6b3d1a" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- ===== POPS: grey tabby bar cat, captain's hat ===== -->
+  <g transform="translate(70 70)">
+    <path d="M40 195c-10-40 0-85 50-90s65 45 55 90z" fill="#8a8f96" stroke="#2b1a0e" stroke-width="3"/>
+    <path d="M60 140q30 10 60 0M58 160q34 10 66 0M62 180q30 8 58 0" stroke="#5c6168" stroke-width="5" fill="none"/>
+    <path d="M140 185q45 5 40-40" stroke="#8a8f96" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <!-- head -->
+    <path d="M42 62l-6-40 32 22M138 62l6-40-32 22" fill="#8a8f96" stroke="#2b1a0e" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="90" cy="80" rx="55" ry="45" fill="#8a8f96" stroke="#2b1a0e" stroke-width="3"/>
+    <path d="M70 45l-4 14M90 40v16M110 45l4 14" stroke="#5c6168" stroke-width="5" stroke-linecap="round"/>
+    <!-- eye + patch -->
+    <ellipse cx="68" cy="80" rx="9" ry="11" fill="#c9e265" stroke="#2b1a0e" stroke-width="2"/>
+    <ellipse cx="68" cy="81" rx="3" ry="8" fill="#111"/>
+    <circle cx="112" cy="80" r="13" fill="#111"/>
+    <path d="M45 58L150 98" stroke="#111" stroke-width="3"/>
+    <path d="M86 98l4 5 4-5z" fill="#e58a9a" stroke="#2b1a0e" stroke-width="1.5"/>
+    <path d="M90 103q-8 9-16 3M90 103q8 9 16 3" stroke="#2b1a0e" stroke-width="2" fill="none"/>
+    <path d="M60 100l-30-4M60 106l-30 4M120 100l30-4M120 106l30 4" stroke="#f6e7c1" stroke-width="1.5"/>
+    <!-- tricorn -->
+    <path d="M22 44q68-38 136 0q-20 12-68 10t-68-10z" fill="#2b1a0e" stroke="#e0a82e" stroke-width="3"/>
+    <path d="M50 30q40-40 80 0" fill="#2b1a0e" stroke="#e0a82e" stroke-width="3"/>
+    <g transform="translate(90 32) scale(.55)"><circle r="12" fill="#f6e7c1"/><path d="M-14 14l28-8M-14 6l28 8" stroke="#f6e7c1" stroke-width="5"/><circle cx="-4" cy="-2" r="3" fill="#2b1a0e"/><circle cx="4" cy="-2" r="3" fill="#2b1a0e"/></g>
+  </g>
+
+  <!-- ===== PIPPY: tan chihuahua, red bandana, gold earring ===== -->
+  <g transform="translate(235 120)">
+    <path d="M30 145c-6-30 4-60 40-62s50 30 44 62z" fill="#d9a066" stroke="#2b1a0e" stroke-width="3"/>
+    <path d="M42 145v-20M98 145v-20" stroke="#2b1a0e" stroke-width="3"/>
+    <path d="M112 120q30-10 22-40" stroke="#d9a066" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <!-- big ears -->
+    <path d="M30 40L4-12l48 30zM110 40l26-52-48 30z" fill="#d9a066" stroke="#2b1a0e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M28 30L14 2l24 16zM112 30l14-28-24 16z" fill="#f2b8a8"/>
+    <ellipse cx="70" cy="50" rx="44" ry="38" fill="#d9a066" stroke="#2b1a0e" stroke-width="3"/>
+    <ellipse cx="70" cy="70" rx="20" ry="14" fill="#f3d3a8"/>
+    <circle cx="52" cy="48" r="9" fill="#1a0f08"/><circle cx="55" cy="45" r="3" fill="#fff"/>
+    <circle cx="88" cy="48" r="9" fill="#1a0f08"/><circle cx="91" cy="45" r="3" fill="#fff"/>
+    <ellipse cx="70" cy="64" rx="6" ry="4" fill="#1a0f08"/>
+    <path d="M70 68q-6 8-12 4M70 68q6 8 12 4" stroke="#2b1a0e" stroke-width="2" fill="none"/>
+    <!-- bandana -->
+    <path d="M28 30q42-30 84 0l-6 6q-36-22-72 0z" fill="#b3261e" stroke="#2b1a0e" stroke-width="2"/>
+    <circle cx="44" cy="26" r="2.5" fill="#f6e7c1"/><circle cx="70" cy="18" r="2.5" fill="#f6e7c1"/><circle cx="96" cy="26" r="2.5" fill="#f6e7c1"/>
+    <path d="M110 30l16 6-10 10z" fill="#b3261e" stroke="#2b1a0e" stroke-width="2"/>
+    <!-- sash + earring -->
+    <path d="M38 100q32 18 66 0" stroke="#e0a82e" stroke-width="6" fill="none"/>
+    <circle cx="20" cy="22" r="5" fill="none" stroke="#e0a82e" stroke-width="3"/>
+    <!-- crown -->
+    <path d="M56 6l4-12 6 8 4-12 4 12 6-8 4 12z" fill="#e0a82e" stroke="#2b1a0e" stroke-width="1.5"/>
+  </g>
+
+  <!-- sparkle magic -->
+  <use href="#spark" x="40" y="60"/><use href="#spark" x="360" y="70" transform="scale(1)"/>
+  <use href="#spark" x="210" y="40"/><use href="#spark" x="380" y="220"/>
+  <use href="#spark" x="25" y="230"/><use href="#spark" x="300" y="110"/>
+  <circle cx="160" cy="30" r="3" fill="#ffd45e"/><circle cx="330" cy="40" r="2.5" fill="#ffd45e"/>
+  <circle cx="60" cy="140" r="2.5" fill="#ffd45e"/><circle cx="390" cy="150" r="3" fill="#ffd45e"/>
+</svg>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grotto Crew Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Archivo+Narrow:wght@500;600;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Grotto Crew Deck: the staff board for Gaspar's Grotto. One dark tavern theme by choice (it is read behind a bar):
+   black wood, brass for what is yours, oxblood for what needs action, back-bar teal for chat and links.
+   Layout: one phone-width column, a five-tab bar at the bottom, forms in a bottom sheet. */
+:root{color-scheme:dark;
+ --bg:#0f0c0a;--panel:#1b1612;--panel2:#261f19;--line:#3d3128;--ink:#f3ead6;--mute:#ab9f8c;
+ --brass:#d8b56a;--ox:#8e1b22;--ox2:#d3434a;--teal:#46b9ae;--ok:#5fbf86;--warn:#e5a53d;--bad:#e8605a;
+ --disp:Rye,Georgia,serif;--lab:"Archivo Narrow","Arial Narrow",Arial,sans-serif;--body:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);background-image:radial-gradient(900px 380px at 50% -8%,rgba(142,27,34,.3),transparent 62%)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.app{max-width:720px;margin:0 auto;min-height:100%;padding:0 0 92px}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+header h1{font:400 23px/1 var(--disp);margin:0;color:var(--brass);letter-spacing:.5px}
+header .sub{font:600 11px/1.2 var(--lab);letter-spacing:2.2px;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.me{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;min-height:44px;max-width:52%}
+.me span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 14px var(--lab);letter-spacing:.4px}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--lab);color:#14100c;background:var(--brass);flex:none}
+.av.sm{width:26px;height:26px;font-size:11px}
+main{padding:14px 16px 0}
+h2{font:400 20px/1.15 var(--disp);color:var(--brass);margin:6px 0 10px;text-wrap:balance}
+h3{font:700 12px var(--lab);letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+p{margin:0 0 10px}.mute{color:var(--mute)}.small{font-size:13.5px}
+.note{background:#2c2110;border:1px solid #6d5522;color:#f0d79a;border-radius:8px;padding:9px 12px;font-size:14px;margin-bottom:12px}
+.note.bad{background:#311314;border-color:#7b2a2e;color:#ffc2bf}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:11px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center;width:100%;text-align:left}
+button.card:hover{background:var(--panel2)}
+.card .b{flex:1;min-width:0}
+.card .t{font:700 17px var(--lab);letter-spacing:.3px;font-variant-numeric:tabular-nums}
+.card .m{color:var(--mute);font-size:13.5px;overflow-wrap:anywhere}
+.card.mine{border-left-color:var(--brass)}.card.open{border-left-color:var(--ox2);background:linear-gradient(90deg,rgba(142,27,34,.2),var(--panel) 60%)}.card.draft{border-style:dashed;border-left-style:solid;border-left-color:var(--mute)}
+.tag{display:inline-block;font:700 11px var(--lab);letter-spacing:1.1px;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid var(--line);background:var(--panel2);color:var(--brass);margin:0 0 0 6px;vertical-align:2px;white-space:nowrap}
+.tag.r{background:var(--ox);border-color:var(--ox2);color:#fff}.tag.g{color:var(--ok);border-color:#2f6a48}.tag.w{color:var(--warn);border-color:#7a5a1c}.tag.t{color:var(--teal);border-color:#226760}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:700 14px var(--lab);letter-spacing:1.2px;text-transform:uppercase;min-height:44px}
+.btn:hover{filter:brightness(1.2)}
+.btn.p{background:linear-gradient(180deg,#e9cc8a,var(--brass));color:#1a1305;border-color:#f3dfa8}
+.btn.d{background:transparent;border-color:var(--ox2);color:#ff9d99}
+.btn.s{padding:7px 10px;min-height:38px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row.end{justify-content:flex-end}.grow{flex:1}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px;gap:3px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:transparent;border-radius:6px;min-height:40px;font:700 13px var(--lab);letter-spacing:1.2px;text-transform:uppercase;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--panel2);color:var(--brass);box-shadow:inset 0 0 0 1px var(--line)}
+.week{display:flex;align-items:center;gap:8px;margin-bottom:8px}.week b{flex:1;text-align:center;font:600 16px var(--lab);letter-spacing:1px;text-transform:uppercase}
+.ib{background:var(--panel2);border:1px solid var(--line);border-radius:8px;min-width:44px;height:44px;font-size:18px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+.days button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 0;text-align:center;min-height:58px}
+.days b{display:block;font:700 11px var(--lab);letter-spacing:1px;color:var(--mute);text-transform:uppercase}
+.days span{display:block;font:600 18px var(--lab);font-variant-numeric:tabular-nums}
+.days i{display:block;font-style:normal;font-size:10.5px;color:var(--brass);height:13px}
+.days button[aria-pressed=true]{background:linear-gradient(180deg,#4a1418,#2a0d0f);border-color:var(--ox2)}
+.days button.today span{color:var(--brass)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 12px;text-align:left;min-height:76px}
+.tile b{display:block;font:700 15px var(--lab);letter-spacing:.8px;text-transform:uppercase}.tile span{font-size:13px;color:var(--mute)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.kpi div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.kpi b{display:block;font:700 21px var(--lab);font-variant-numeric:tabular-nums}.kpi span{font:600 11px var(--lab);letter-spacing:1.4px;text-transform:uppercase;color:var(--mute)}
+label{display:block;font:700 12px var(--lab);letter-spacing:1.4px;text-transform:uppercase;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;background:#120e0b;border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--brass);flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(15,12,10,.96);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs div{display:flex;width:100%;max-width:720px}
+nav.tabs button{flex:1;background:none;border:0;padding:9px 2px 10px;font:700 11.5px var(--lab);letter-spacing:1.1px;text-transform:uppercase;color:var(--mute);position:relative;min-height:58px}
+nav.tabs button svg{display:block;margin:0 auto 3px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current=page]{color:var(--brass)}
+.dot{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--ox2);color:#fff;font:700 11px/18px var(--lab);padding:0 5px}
+.badge{min-width:22px;height:22px;border-radius:11px;background:var(--ox2);color:#fff;font:700 12px/22px var(--lab);padding:0 6px;text-align:center}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;width:100%;max-width:720px;max-height:88%;overflow-y:auto;padding:16px 16px 22px}
+.sheet h2{margin-top:0}
+.msgs{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.msg{max-width:86%;background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:8px 11px;align-self:flex-start;overflow-wrap:anywhere}
+.msg.own{align-self:flex-end;background:#12302d;border-color:#226760;border-radius:12px 12px 3px 12px}
+.msg.pin{border-color:var(--brass)}
+.msg small{display:block;font:600 11.5px var(--lab);letter-spacing:.8px;color:var(--mute);margin-bottom:2px}
+.compose{position:sticky;bottom:96px;display:flex;gap:8px;background:var(--bg);padding:8px 0}
+.bar{height:10px;background:var(--panel2);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brass)}
+.lab{display:grid;grid-template-columns:44px 1fr 74px;gap:8px;align-items:center;margin-bottom:7px;font:600 14px var(--lab);font-variant-numeric:tabular-nums}
+.lab .v{text-align:right}
+.chk{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line)}.chk.done span{color:var(--mute);text-decoration:line-through}
+.chk small{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
+.av4{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.av4 button{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:64px;padding:4px 0;font:700 12px var(--lab);letter-spacing:.8px;text-transform:uppercase}
+.av4 button b{display:block;color:var(--mute);font-size:11px;margin-bottom:4px}.av4 .any{color:var(--ok)}.av4 .none{color:var(--bad)}.av4 .am,.av4 .pm{color:var(--warn)}
+footer{margin:26px 16px 0;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px}
+footer img{width:108px;opacity:.85;filter:drop-shadow(0 0 8px rgba(216,181,106,.4))}
+footer i{font-style:normal;color:#fff3c4;animation:tw 2.4s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){footer i{animation:none}}
+@media (max-width:420px){.kpi b{font-size:18px}.days span{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div><h1>Grotto Crew Deck</h1><div class="sub" id="venueSub">Gaspar's Grotto · Ybor City</div></div>
+    <button class="me" id="meBtn" aria-label="Switch crew member"><div class="av" id="meAv">?</div><span id="meName">Who's on deck?</span></button>
+  </header>
+  <main id="main"><p class="mute">Opening the crew board…</p></main>
+  <footer><img src="brand-watermark.png" alt=""><div><i>✦</i> © 2026 Adam Kornreich / R.A. Consulting ❤ Pops &amp; Pippy<br>Built for Gaspar's Grotto, 7th Ave, Ybor City</div></footer>
+</div>
+<nav class="tabs" aria-label="Sections"><div id="tabs"></div></nav>
+<div id="sheetHost"></div>
+<script src="sample.js"></script>
+<script>
+(function(){"use strict";
+/* ============================== helpers ============================== */
+const $=id=>document.getElementById(id);
+function h(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='value')e.value=v;else if(k==='checked')e.checked=!!v;else if(k==='disabled')e.disabled=!!v;else e.setAttribute(k,v===true?'':v)}
+ for(const c of kids.flat(Infinity)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const utc=iso=>Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10));
+const addDays=(iso,n)=>new Date(utc(iso)+n*864e5).toISOString().slice(0,10);
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dow=iso=>(new Date(utc(iso)).getUTCDay()+6)%7;                 /* Monday = 0 */
+const weekOf=iso=>addDays(iso,-dow(iso));
+const nice=iso=>DOW[dow(iso)]+' '+MON[+iso.slice(5,7)-1]+' '+(+iso.slice(8,10));
+const mins=t=>+t.slice(0,2)*60+ +t.slice(3,5);
+const clock=t=>{let hh=+t.slice(0,2),m=t.slice(3,5);const ap=hh>=12?'PM':'AM';hh=hh%12||12;return hh+(m==='00'?'':':'+m)+' '+ap};
+const span=s=>clock(s.start)+' to '+clock(s.end);
+const hrs=s=>((mins(s.end)-mins(s.start)+1440)%1440)/60;
+const startAt=s=>new Date(+s.date.slice(0,4),+s.date.slice(5,7)-1,+s.date.slice(8,10),0,mins(s.start)).getTime(),endAt=s=>startAt(s)+hrs(s)*36e5;
+const overlap=(a,b)=>startAt(a)<endAt(b)&&startAt(b)<endAt(a);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const ini=n=>(n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const ago=ms=>{const m=Math.round((Date.now()-ms)/6e4);if(m<1)return'now';if(m<60)return m+' min ago';if(m<1440)return Math.round(m/60)+' hr ago';const d=new Date(ms);return MON[d.getMonth()]+' '+d.getDate()};
+const STATIONS=['Main Bar','Plank Bar','Courtyard Bar','Floor','Patio','Front Door','Kitchen','Stage & Events','Whole house'];
+const ROLES=['Bartender','Server','Barback','Host','Door','Line Cook','Dishwasher','Sound & Stage','Manager'];
+const CHANNELS=[['all','All crew','Everyone on the roster'],['foh','Bar & floor','Bartenders, servers, barbacks, host and door'],['boh','Kitchen','Cooks and dish'],['mgr','Managers','Managers only']];
+
+/* ============================== data ============================== */
+const COLS=['staff','shifts','timeoff','avail','chat','punch','log','tasks','taskdone','venue','pay'];
+const S={mode:'boot',d:{},stale:false,readOnly:false,note:''};COLS.forEach(c=>S.d[c]={});
+let db=null,U={tab:'today',week:weekOf(todayISO()),day:todayISO(),sview:'mine',chan:null,more:null,me:LS.get('grotto_me',null)};
+const all=c=>Object.entries(S.d[c]).map(([id,v])=>({id,...v}));
+const staffName=id=>(S.d.staff[id]||{}).name||'Someone';
+const me=()=>S.d.staff[U.me]?{id:U.me,...S.d.staff[U.me]}:null;
+const isMgr=()=>!!(me()&&me().manager);
+const venue=()=>S.d.venue.main||{name:"Gaspar's Grotto",auto:false,target:24,forecast:[0,0,0,0,0,0,0]};
+function saveLocal(){LS.set('grotto_crew_v1',S.d)}
+function fail(e){if(e&&(e.code==='invalid_argument'||e.code==='revoked'||e.code==='not_granted')){S.readOnly=true;S.note='You can read this board but not change it. Ask the owner to add you as an editor.'}else S.note='That change did not save. Check your connection and try again.';render()}
+async function put(col,id,doc){S.d[col]={...S.d[col],[id]:doc};render();if(S.mode==='db'){try{await db.doc(col+'/'+id).set(doc)}catch(e){fail(e)}}else saveLocal()}
+async function del(col,id){const c={...S.d[col]};delete c[id];S.d[col]=c;render();if(S.mode==='db'){try{await db.doc(col+'/'+id).delete()}catch(e){fail(e)}}else saveLocal()}
+const patch=(col,id,f)=>put(col,id,{...S.d[col][id],...f});
+async function loadSample(){const s=GROTTO_SAMPLE(weekOf(todayISO())),ops=[];for(const c of COLS)for(const id in (s[c]||{}))ops.push([c,id,s[c][id]]);
+ if(S.mode!=='db'){for(const[c,id,d]of ops)S.d[c]={...S.d[c],[id]:d};saveLocal();return render()}
+ /* shared board: write one at a time, shifts first so the board fills in order, and wait out a busy store */
+ ops.sort((x,y)=>(x[0]==='staff')-(y[0]==='staff'));let n=0;S.loading=true;for(const[c,id,d]of ops){for(let tries=0;tries<4;tries++){try{await db.doc(c+'/'+id).set(d);break}catch(e){if(e&&(e.code==='invalid_argument'||e.code==='revoked'||e.code==='quota_exceeded'))return fail(e);await new Promise(r=>setTimeout(r,1500*(tries+1)))}}
+  n++;if(n%10===0||n===ops.length){S.note=n<ops.length?'Loading the sample: '+n+' of '+ops.length+'…':'';if(n===ops.length)S.loading=false;render()}}}
+function startLocal(why){S.mode='local';S.note=why;const saved=LS.get('grotto_crew_v1',null);if(saved&&saved.staff&&Object.keys(saved.staff).length){COLS.forEach(c=>S.d[c]=saved[c]||{})}else{const s=GROTTO_SAMPLE(weekOf(todayISO()));COLS.forEach(c=>S.d[c]=s[c]||{});saveLocal()}render()}
+async function boot(){let got=null;try{if(window.claude&&typeof window.claude.use==='function')got=await window.claude.use('db')}catch(e){}
+ if(!got)return startLocal('Practice mode: this copy keeps its changes on this device only.');
+ db=got;S.mode='db';let first=0;const timer=setTimeout(()=>{S.stale=true;render()},10000);
+ for(const c of COLS){const q=c==='chat'?db.collection(c).orderBy('at','desc').limit(300):db.collection(c);
+  q.onSnapshot(snap=>{const m={};for(const d of snap.docs)m[d.id]=d.data();S.d[c]=m;if(!snap.metadata.fromCache){first++;if(first>=COLS.length){clearTimeout(timer);S.stale=false}}render()},e=>{clearTimeout(timer);if(c==='pay')return;S.note='The shared board stopped answering. What you see may be out of date.';render()})}
+ render()}
+
+/* ============================== rules of the house ============================== */
+const myShifts=(id,from)=>all('shifts').filter(s=>s.staff===id&&s.date>=from).sort((a,b)=>startAt(a)-startAt(b));
+const weekShifts=w=>all('shifts').filter(s=>s.date>=w&&s.date<=addDays(w,6)&&(s.pub||isMgr())).sort((a,b)=>startAt(a)-startAt(b));
+const weekHours=(id,w)=>all('shifts').filter(s=>s.staff===id&&s.date>=w&&s.date<=addDays(w,6)).reduce((t,s)=>t+hrs(s),0);
+const grabs=()=>all('shifts').filter(s=>s.pub&&s.date>=todayISO()&&(s.staff===null||s.state==='released')).sort((a,b)=>startAt(a)-startAt(b));
+function warnings(staffId,s){const w=[];if(all('shifts').some(o=>o.id!==s.id&&o.staff===staffId&&overlap(o,s)))w.push('already on another shift then');
+ if(all('timeoff').some(t=>t.staff===staffId&&t.status==='approved'&&s.date>=t.from&&s.date<=t.to))w.push('has approved time off');
+ const a=(S.d.avail[staffId]||{}).d;if(a){const v=a[dow(s.date)],am=mins(s.start)<16*60;if(v==='none'||(v==='am'&&!am)||(v==='pm'&&am))w.push('marked not available');}
+ if(weekHours(staffId,weekOf(s.date))+(s.staff===staffId?0:hrs(s))>40)w.push('over 40 hours that week');
+ const st=S.d.staff[staffId];if(st&&(st.certs||[]).some(c=>c.exp<s.date))w.push('a certificate is expired');return w}
+const pendingForMgr=()=>({pick:all('shifts').filter(s=>s.req&&s.req.type==='pickup'),swap:all('shifts').filter(s=>s.req&&s.req.type==='swap'&&s.req.ok),off:all('timeoff').filter(t=>t.status==='pending')});
+const swapsForMe=()=>all('shifts').filter(s=>s.req&&s.req.type==='swap'&&!s.req.ok&&(S.d.shifts[s.req.with]||{}).staff===U.me);
+function approvePickup(s){return put('shifts',s.id,strip({...s,staff:s.req.by,state:'set',req:null}))}
+async function approveSwap(s){const o=S.d.shifts[s.req.with];if(!o)return patch('shifts',s.id,{req:null});await put('shifts',s.req.with,{...o,staff:s.staff,state:'set',req:null});await put('shifts',s.id,strip({...s,staff:o.staff,state:'set',req:null}))}
+const strip=s=>{const c={...s};delete c.id;return c};
+function requestPickup(s){const req={type:'pickup',by:U.me,at:Date.now()};if(venue().auto)return put('shifts',s.id,strip({...s,staff:U.me,state:'set',req:null}));return put('shifts',s.id,strip({...s,req}))}
+function say(ch,text,pin){return put('chat',uid(),{ch,from:U.me,text:text.slice(0,1000),at:Date.now(),pin:!!pin})}
+const dmId=(a,b)=>'dm_'+[a,b].sort().join('_');
+const seen=()=>LS.get('grotto_seen_'+U.me,{});
+function canSee(ch){const m=me();if(!m)return false;if(ch==='all')return true;if(ch==='mgr')return!!m.manager;if(ch==='foh'||ch==='boh')return m.manager||m.dept===ch;return ch.startsWith('dm_')&&ch.split('_').slice(1).includes(U.me)}
+const unread=ch=>all('chat').filter(m=>m.ch===ch&&m.from!==U.me&&m.at>(seen()[ch]||0)).length;
+const myChans=()=>{const dms=[...new Set(all('chat').filter(m=>m.ch.startsWith('dm_')&&canSee(m.ch)).map(m=>m.ch))];return[...CHANNELS.filter(c=>canSee(c[0])).map(c=>c[0]),...dms]};
+const totalUnread=()=>myChans().reduce((n,c)=>n+unread(c),0);
+const openPunch=()=>all('punch').find(p=>p.staff===U.me&&!p.out);
+
+/* ============================== sheet (forms) ============================== */
+function sheet(title,build){const host=$('sheetHost');host.textContent='';const close=()=>{host.textContent=''};const body=h('div',{role:'dialog','aria-modal':'true','aria-label':title},h('h2',null,title));build(body,close);
+ const wrap=h('div',{class:'sheet',onclick:e=>{if(e.target===wrap)close()}},body);host.append(wrap);const f=body.querySelector('input,select,textarea,button');if(f)f.focus();return close}
+function field(body,label,el){const id='f'+uid();el.id=id;body.append(h('label',{for:id},label),el);return el}
+function pickMe(){sheet("Who's on deck?",(b,close)=>{b.append(h('p',{class:'mute small'},'Pick your name. The board shows your shifts, your requests and your chats.'));const list=all('staff').sort((a,c)=>a.name.localeCompare(c.name));
+  if(!list.length)b.append(h('p',null,'No crew on the roster yet.'));for(const s of list)b.append(h('button',{class:'card'+(s.id===U.me?' mine':''),onclick:()=>{U.me=s.id;LS.set('grotto_me',s.id);close();render()}},h('div',{class:'av'},ini(s.name)),h('div',{class:'b'},h('div',{class:'t'},s.name,s.manager?h('span',{class:'tag'},'Manager'):null),h('div',{class:'m'},s.role))))})}
+$('meBtn').onclick=pickMe;
+
+function shiftSheet(s){const mine=s.staff===U.me,mgr=isMgr(),who=s.staff?staffName(s.staff):'Open shift';
+ sheet(nice(s.date)+' · '+span(s),(b,close)=>{b.append(h('p',null,h('b',null,s.role),' at ',s.station,' · ',who,' · ',hrs(s).toFixed(1).replace('.0',''),' hours'));if(s.note)b.append(h('p',{class:'mute'},'Note: ',s.note));
+  const act=h('div',{class:'row'});b.append(act);const A=(label,cls,fn)=>act.append(h('button',{class:'btn '+cls,onclick:async()=>{await fn();close()}},label));
+  if(!s.pub){b.append(h('p',{class:'note'},'Draft. The crew cannot see this shift until the week is published.'))}
+  if(s.req&&s.req.type==='pickup')b.append(h('p',{class:'note'},staffName(s.req.by)+' asked to pick this up. Waiting on a manager.'));
+  if(s.req&&s.req.type==='swap'){const o=S.d.shifts[s.req.with];b.append(h('p',{class:'note'},'Swap offered for '+(o?nice(o.date)+', '+span(o)+' ('+staffName(o.staff)+')':'a shift that is gone')+(s.req.ok?'. Accepted, waiting on a manager.':'. Waiting on '+(o?staffName(o.staff):'them')+'.')))}
+  if(mine&&s.pub&&!s.req){if(s.state==='released')A('Take it back','',()=>patch('shifts',s.id,{state:'set'}));else{A('Release shift','d',()=>patch('shifts',s.id,{state:'released'}));act.append(h('button',{class:'btn',onclick:()=>{close();swapSheet(s)}},'Offer a swap'))}}
+  if(mine&&s.req&&s.req.type==='swap')A('Cancel swap','d',()=>patch('shifts',s.id,{req:null}));
+  if(!mine&&s.pub&&me()&&!s.req&&(s.staff===null||s.state==='released')){const w=warnings(U.me,s);if(w.length)b.append(h('p',{class:'note'},'Heads up: you are '+w.join(', ')+'.'));A(venue().auto?'Pick up shift':'Ask to pick up','p',()=>requestPickup(s))}
+  if(s.req&&s.req.by===U.me&&s.req.type==='pickup')A('Cancel my request','d',()=>patch('shifts',s.id,{req:null}));
+  if(mgr)act.append(h('button',{class:'btn',onclick:()=>{close();editShift(s)}},'Edit shift'));
+  act.append(h('button',{class:'btn',onclick:close},'Close'))})}
+function swapSheet(s){sheet('Offer a swap',(b,close)=>{b.append(h('p',{class:'mute small'},'Pick the shift you want in return for '+nice(s.date)+', '+span(s)+'. They accept first, then a manager approves.'));
+  const opts=all('shifts').filter(o=>o.pub&&o.staff&&o.staff!==U.me&&o.date>=todayISO()&&o.role===s.role&&!o.req).sort((a,c)=>startAt(a)-startAt(c)).slice(0,40);
+  if(!opts.length)b.append(h('p',null,'No matching '+s.role+' shifts to swap with right now.'));for(const o of opts)b.append(h('button',{class:'card',onclick:async()=>{await patch('shifts',s.id,{req:{type:'swap',by:U.me,with:o.id,ok:false,at:Date.now()}});close()}},h('div',{class:'b'},h('div',{class:'t'},nice(o.date),' · ',span(o)),h('div',{class:'m'},staffName(o.staff),' · ',o.station))));
+  b.append(h('div',{class:'row end'},h('button',{class:'btn',onclick:close},'Cancel')))})}
+function editShift(s){const isNew=!s.id,v=s.id?{...s}:{date:U.day,start:'17:00',end:'23:00',role:'Bartender',station:'Main Bar',staff:null,note:'',pub:false,state:'set',req:null,...s};
+ sheet(isNew?'Add a shift':'Edit shift',(b,close)=>{const date=field(b,'Date',h('input',{type:'date',value:v.date}));const two=h('div',{class:'two'});b.append(two);const c1=h('div'),c2=h('div');two.append(c1,c2);
+  const st=field(c1,'Starts',h('input',{type:'time',value:v.start})),en=field(c2,'Ends',h('input',{type:'time',value:v.end}));
+  const role=field(b,'Role',h('select',null,ROLES.map(r=>h('option',{value:r,selected:r===v.role},r))));const station=field(b,'Station',h('select',null,STATIONS.map(r=>h('option',{value:r,selected:r===v.station},r))));
+  const who=field(b,'Crew member',h('select',null,h('option',{value:''},'Open shift (up for grabs)'),all('staff').sort((a,c)=>a.name.localeCompare(c.name)).map(p=>h('option',{value:p.id,selected:p.id===v.staff},p.name+' · '+p.role))));
+  const warn=h('p',{class:'note',hidden:true});b.append(warn);const note=field(b,'Note for the crew',h('input',{type:'text',value:v.note||'',maxlength:160}));
+  const read=()=>({...v,date:date.value||v.date,start:st.value||v.start,end:en.value||v.end,role:role.value,station:station.value,staff:who.value||null,note:note.value.trim()});
+  const check=()=>{const n=read();const w=n.staff?warnings(n.staff,{...n,id:s.id||'new'}):[];warn.hidden=!w.length;warn.textContent=w.length?staffName(n.staff)+' is '+w.join(', ')+'. You can still save.':''};[date,st,en,who].forEach(e=>e.addEventListener('change',check));check();
+  b.append(h('div',{class:'row end',style:'margin-top:14px'},!isNew?h('button',{class:'btn d',onclick:async()=>{await del('shifts',s.id);close()}},'Delete'):null,h('span',{class:'grow'}),h('button',{class:'btn',onclick:close},'Cancel'),h('button',{class:'btn p',onclick:async()=>{const n=strip(read());n.state='set';await put('shifts',s.id||uid(),n);close()}},'Save')))})}
+
+/* ============================== views ============================== */
+function shiftCard(s,opt={}){const mine=s.staff===U.me,open=s.staff===null||s.state==='released';
+ return h('button',{class:'card'+(mine?' mine':'')+(open?' open':'')+(!s.pub?' draft':''),onclick:()=>shiftSheet(s)},h('div',{class:'b'},
+  h('div',{class:'t'},opt.date?nice(s.date)+' · ':'',span(s),s.staff===null?h('span',{class:'tag r'},'Open'):null,s.state==='released'?h('span',{class:'tag r'},'Up for grabs'):null,!s.pub?h('span',{class:'tag'},'Draft'):null,s.req?h('span',{class:'tag w'},s.req.type==='swap'?'Swap pending':'Pickup pending'):null),
+  h('div',{class:'m'},s.role,' · ',s.station,s.staff?' · '+staffName(s.staff):'',s.note?' · '+s.note:'')),s.staff?h('div',{class:'av sm'},ini(staffName(s.staff))):null)}
+function vToday(m){const who=me(),t=todayISO();if(!who){m.append(h('h2',null,'Welcome aboard'),h('p',null,'Pick your name to see your shifts.'),h('button',{class:'btn p',onclick:pickMe},"Choose who's on deck"));return}
+ m.append(h('h2',null,'Ahoy, '+who.name.split(' ')[0]));
+ const next=myShifts(U.me,addDays(t,-1)).find(s=>endAt(s)>Date.now()-0&&s.pub);
+ m.append(h('h3',null,'Your next shift'));if(next)m.append(shiftCard(next,{date:true}));else m.append(h('p',{class:'mute'},'Nothing on the schedule for you yet.'));
+ const p=openPunch();m.append(h('div',{class:'row',style:'margin:10px 0 2px'},p?h('button',{class:'btn d',onclick:()=>patch('punch',p.id,{out:Date.now()})},'Clock out'):h('button',{class:'btn p',onclick:()=>put('punch',uid(),{staff:U.me,in:Date.now(),out:null,date:t})},'Clock in'),h('span',{class:'mute small'},p?'On the clock since '+new Date(p.in).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'You are off the clock.')));
+ const need=[];const sw=swapsForMe();if(sw.length)need.push(h('button',{class:'card open',onclick:()=>go('trades')},h('div',{class:'b'},h('div',{class:'t'},sw.length+' swap '+(sw.length>1?'offers need':'offer needs')+' your answer'))));
+ if(isMgr()){const q=pendingForMgr(),n=q.pick.length+q.swap.length+q.off.length;if(n)need.push(h('button',{class:'card open',onclick:()=>go('trades')},h('div',{class:'b'},h('div',{class:'t'},n+' request'+(n>1?'s':'')+' waiting for approval'),h('div',{class:'m'},q.pick.length+' pickups · '+q.swap.length+' swaps · '+q.off.length+' time off'))))}
+ const g=grabs().filter(s=>s.staff!==U.me);if(g.length)need.push(h('button',{class:'card',onclick:()=>go('trades')},h('div',{class:'b'},h('div',{class:'t'},g.length+' shift'+(g.length>1?'s':'')+' up for grabs'),h('div',{class:'m'},'Next: '+nice(g[0].date)+', '+span(g[0])+' at '+g[0].station))));
+ const exp=(who.certs||[]).filter(c=>c.exp<addDays(t,30));for(const c of exp)need.push(h('div',{class:'card'},h('div',{class:'b'},h('div',{class:'t'},c.name,h('span',{class:'tag '+(c.exp<t?'r':'w')},c.exp<t?'Expired':'Expires soon')),h('div',{class:'m'},'Good through '+nice(c.exp)+'. Show the renewed card to a manager.'))));
+ if(need.length){m.append(h('h3',null,'Needs you'));need.forEach(n=>m.append(n))}
+ const pins=all('chat').filter(x=>x.pin&&x.ch==='all').sort((a,b)=>b.at-a.at).slice(0,2);if(pins.length){m.append(h('h3',null,'From the managers'));for(const x of pins)m.append(h('div',{class:'card mine'},h('div',{class:'b'},h('div',null,x.text),h('div',{class:'m'},staffName(x.from),' · ',ago(x.at)))))}
+ const on=all('shifts').filter(s=>s.date===t&&s.pub&&s.staff).sort((a,b)=>startAt(a)-startAt(b));m.append(h('h3',null,'On deck today · '+nice(t)));
+ if(!on.length)m.append(h('p',{class:'mute'},'No one is scheduled today.'));for(const s of on)m.append(shiftCard(s));
+ const tk=all('tasks'),done=S.d.taskdone[t]||{};if(tk.length){const n=tk.filter(x=>done[x.id]).length;m.append(h('h3',null,'Checklists'),h('button',{class:'card',onclick:()=>{U.more='tasks';go('more')}},h('div',{class:'b'},h('div',{class:'t'},n+' of '+tk.length+' done today'),h('div',{class:'bar',style:'margin-top:6px'},h('i',{style:'width:'+(n/tk.length*100)+'%'})))))}}
+function vSchedule(m){const mgr=isMgr(),w=U.week,ws=weekShifts(w);
+ m.append(h('div',{class:'week'},h('button',{class:'ib','aria-label':'Previous week',onclick:()=>{U.week=addDays(w,-7);U.day=U.week;render()}},'‹'),h('b',null,'Week of '+MON[+w.slice(5,7)-1]+' '+(+w.slice(8,10))),h('button',{class:'ib','aria-label':'Next week',onclick:()=>{U.week=addDays(w,7);U.day=U.week;render()}},'›')));
+ m.append(h('div',{class:'seg'},[['mine','My shifts'],['all','Everyone'],...(mgr?[['build','Build']]:[])].map(([k,l])=>h('button',{'aria-pressed':String(U.sview===k),onclick:()=>{U.sview=k;render()}},l))));
+ if(U.sview==='mine'){const mine=ws.filter(s=>s.staff===U.me&&s.pub),tot=mine.reduce((t,s)=>t+hrs(s),0);m.append(h('div',{class:'kpi'},h('div',null,h('b',null,mine.length),h('span',null,'Shifts')),h('div',null,h('b',null,tot.toFixed(1).replace('.0','')),h('span',null,'Hours')),h('div',null,h('b',null,ws.filter(s=>s.pub&&(s.staff===null||s.state==='released')).length),h('span',null,'Up for grabs'))));
+  if(!mine.length)m.append(h('p',{class:'mute'},ws.some(s=>s.pub)?'You are not on the schedule this week.':'This week has not been published yet.'));for(const s of mine)m.append(shiftCard(s,{date:true}));return}
+ const t=todayISO();m.append(h('div',{class:'days'},DOW.map((d,i)=>{const iso=addDays(w,i),n=ws.filter(s=>s.date===iso).length;return h('button',{class:iso===t?'today':'','aria-pressed':String(U.day===iso),'aria-label':nice(iso)+', '+n+' shifts',onclick:()=>{U.day=iso;render()}},h('b',null,d),h('span',null,+iso.slice(8,10)),h('i',null,n?n+' on':''))})));
+ if(U.day<w||U.day>addDays(w,6))U.day=w;const day=ws.filter(s=>s.date===U.day);
+ if(U.sview==='build'){const drafts=ws.filter(s=>!s.pub),hours=ws.reduce((t,s)=>t+hrs(s),0),openN=ws.filter(s=>s.staff===null).length;
+  m.append(h('div',{class:'kpi'},h('div',null,h('b',null,ws.length),h('span',null,'Shifts')),h('div',null,h('b',null,Math.round(hours)),h('span',null,'Hours')),h('div',null,h('b',null,openN),h('span',null,'Unfilled'))));
+  m.append(h('div',{class:'row',style:'margin-bottom:12px'},h('button',{class:'btn p',onclick:()=>editShift({date:U.day})},'+ Add shift'),h('button',{class:'btn',onclick:()=>copyWeek(w)},'Copy last week'),h('button',{class:'btn',disabled:!drafts.length,onclick:()=>publishWeek(w,drafts)},drafts.length?'Publish '+drafts.length+' draft'+(drafts.length>1?'s':''):'All published')))}
+ m.append(h('h3',null,nice(U.day)));if(!day.length)m.append(h('p',{class:'mute'},'No shifts this day.'));
+ for(const st of STATIONS){const g=day.filter(s=>s.station===st);if(!g.length)continue;m.append(h('div',{class:'small mute',style:'margin:10px 0 4px;font-weight:600'},st));g.forEach(s=>m.append(shiftCard(s)))}}
+function copyWeek(w){const prev=all('shifts').filter(s=>s.date>=addDays(w,-7)&&s.date<w);sheet('Copy last week',(b,close)=>{b.append(h('p',null,prev.length?'Copy '+prev.length+' shifts from last week into this week as drafts? Nobody sees them until you publish.':'Last week has no shifts to copy.'),h('div',{class:'row end'},h('button',{class:'btn',onclick:close},'Cancel'),prev.length?h('button',{class:'btn p',onclick:async()=>{close();for(const s of prev)await put('shifts',uid(),{...strip(s),date:addDays(s.date,7),pub:false,state:'set',req:null})}},'Copy as drafts'):null))})}
+async function publishWeek(w,drafts){for(const s of drafts)await put('shifts',s.id,strip({...s,pub:true}));await say('all','The schedule for the week of '+MON[+w.slice(5,7)-1]+' '+(+w.slice(8,10))+' is posted. Check your shifts.',true)}
+function vTrades(m){const mgr=isMgr();m.append(h('h2',null,'Shift trades'));
+ if(mgr){const q=pendingForMgr(),n=q.pick.length+q.swap.length+q.off.length;m.append(h('h3',null,'Waiting for your approval'+(n?' · '+n:'')));if(!n)m.append(h('p',{class:'mute'},'Nothing to approve.'));
+  const item=(title,sub,warn,yes,no)=>m.append(h('div',{class:'card open'},h('div',{class:'b'},h('div',{class:'t'},title),h('div',{class:'m'},sub),warn?h('div',{class:'m',style:'color:var(--warn)'},warn):null,h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'btn p s',onclick:yes},'Approve'),h('button',{class:'btn d s',onclick:no},'Deny')))));
+  for(const s of q.pick){const w=warnings(s.req.by,s);item(staffName(s.req.by)+' picks up '+nice(s.date),span(s)+' · '+s.role+' at '+s.station+(s.staff?' · from '+staffName(s.staff):' · open shift'),w.length?'Heads up: '+w.join(', '):'',()=>approvePickup(s),()=>patch('shifts',s.id,{req:null}))}
+  for(const s of q.swap){const o=S.d.shifts[s.req.with];item(staffName(s.staff)+' swaps with '+(o?staffName(o.staff):'?'),nice(s.date)+' '+span(s)+(o?'  for  '+nice(o.date)+' '+span(o):''),'',()=>approveSwap(s),()=>patch('shifts',s.id,{req:null}))}
+  for(const t of q.off)item(staffName(t.staff)+' asks for time off',(t.from===t.to?nice(t.from):nice(t.from)+' to '+nice(t.to))+(t.note?' · '+t.note:''),myShifts(t.staff,t.from).some(s=>s.date<=t.to)?'Already scheduled in that range':'',()=>patch('timeoff',t.id,{status:'approved'}),()=>patch('timeoff',t.id,{status:'denied'}))}
+ const sw=swapsForMe();if(sw.length){m.append(h('h3',null,'Swap offers for you'));for(const s of sw){const o=S.d.shifts[s.req.with];m.append(h('div',{class:'card open'},h('div',{class:'b'},h('div',{class:'t'},staffName(s.staff)+' wants to swap'),h('div',{class:'m'},'They give: '+nice(s.date)+', '+span(s)+' at '+s.station),h('div',{class:'m'},'You give: '+nice(o.date)+', '+span(o)+' at '+o.station),h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'btn p s',onclick:()=>patch('shifts',s.id,{req:{...s.req,ok:true}})},'Accept'),h('button',{class:'btn d s',onclick:()=>patch('shifts',s.id,{req:null})},'Decline')))))}}
+ const g=grabs();m.append(h('h3',null,'Up for grabs'+(g.length?' · '+g.length:'')));if(!g.length)m.append(h('p',{class:'mute'},'No open or released shifts right now.'));for(const s of g)m.append(shiftCard(s,{date:true}));
+ const mine=all('shifts').filter(s=>s.req&&s.req.by===U.me);if(mine.length){m.append(h('h3',null,'Your requests'));for(const s of mine)m.append(shiftCard(s,{date:true}))}
+ m.append(h('p',{class:'mute small',style:'margin-top:14px'},venue().auto?'Pickups are approved automatically.':'A manager approves every pickup and swap before the schedule changes.'))}
+function vChat(m){const who=me();if(!who){m.append(h('p',null,'Pick your name to open chat.'));return}
+ if(!U.chan){m.append(h('h2',null,'Crew chat'));for(const ch of myChans()){const meta=CHANNELS.find(c=>c[0]===ch),other=ch.startsWith('dm_')?ch.split('_').slice(1).find(x=>x!==U.me):null,last=all('chat').filter(x=>x.ch===ch).sort((a,b)=>b.at-a.at)[0],n=unread(ch);
+   m.append(h('button',{class:'card'+(n?' mine':''),onclick:()=>{U.chan=ch;render()}},h('div',{class:'av'},meta?'#':ini(staffName(other))),h('div',{class:'b'},h('div',{class:'t'},meta?meta[1]:staffName(other)),h('div',{class:'m'},last?staffName(last.from).split(' ')[0]+': '+last.text.slice(0,70):(meta?meta[2]:'No messages yet'))),n?h('span',{class:'badge'},n):null))}
+  m.append(h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn',onclick:()=>sheet('Message a crew member',(b,close)=>{for(const s of all('staff').filter(s=>s.id!==U.me).sort((a,c)=>a.name.localeCompare(c.name)))b.append(h('button',{class:'card',onclick:()=>{U.chan=dmId(U.me,s.id);close();render()}},h('div',{class:'av'},ini(s.name)),h('div',{class:'b'},h('div',{class:'t'},s.name),h('div',{class:'m'},s.role))))})},'+ Direct message')));return}
+ const ch=U.chan,meta=CHANNELS.find(c=>c[0]===ch),other=ch.startsWith('dm_')?ch.split('_').slice(1).find(x=>x!==U.me):null;if(!canSee(ch)){U.chan=null;return vChat(m)}
+ m.append(h('div',{class:'row',style:'margin-bottom:10px'},h('button',{class:'ib','aria-label':'Back to chats',onclick:()=>{U.chan=null;render()}},'‹'),h('h2',{style:'margin:0'},meta?meta[1]:staffName(other))));
+ const list=all('chat').filter(x=>x.ch===ch).sort((a,b)=>a.at-b.at),box=h('div',{class:'msgs'});if(!list.length)box.append(h('p',{class:'mute'},'No messages yet. Say ahoy.'));
+ for(const x of list)box.append(h('div',{class:'msg'+(x.from===U.me?' own':'')+(x.pin?' pin':'')},h('small',null,staffName(x.from),' · ',ago(x.at),x.pin?' · Announcement':''),x.text,isMgr()&&x.from!==U.me||x.from===U.me?h('button',{class:'btn s',style:'display:block;margin-top:6px;min-height:30px;padding:3px 8px','aria-label':'Delete message',onclick:()=>del('chat',x.id)},'Delete'):null));
+ m.append(box);const sn=seen();if(list.length&&(sn[ch]||0)<list[list.length-1].at){sn[ch]=list[list.length-1].at;LS.set('grotto_seen_'+U.me,sn);setTimeout(tabs,0)}
+ const inp=h('input',{type:'text',id:'chatBox',placeholder:'Message '+(meta?meta[1]:staffName(other)),maxlength:1000,'aria-label':'Message'}),pin=isMgr()&&ch==='all'?h('input',{type:'checkbox',id:'chatPin','aria-label':'Pin as an announcement'}):null;
+ const send=()=>{const t=inp.value.trim();if(!t)return;inp.value='';say(ch,t,pin&&pin.checked)};inp.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+ m.append(h('div',{class:'compose'},inp,h('button',{class:'btn p',onclick:send},'Send')));if(pin)m.append(h('div',{class:'row small mute'},pin,h('label',{for:'chatPin',style:'margin:0'},'Pin as an announcement on everyone’s Today page')));setTimeout(()=>scrollTo(0,document.body.scrollHeight),0)}
+const MORE=[['timeoff','Time off','Ask for days off and see the answers'],['avail','Availability','Tell the managers when you can work'],['team','Crew list','Phone numbers, roles and certificates'],['clock','Time clock','Your punches and hours'],['tasks','Checklists','Opening and closing duties'],['log','Manager log','Shift notes, repairs and the 86 list',1],['labor','Labor','Hours and cost against forecast sales',1],['settings','Settings','House rules and sample data',1]];
+function vMore(m){if(!U.more){m.append(h('h2',null,'More'));m.append(h('div',{class:'grid'},MORE.filter(x=>!x[3]||isMgr()).map(x=>h('button',{class:'tile',onclick:()=>{U.more=x[0];render()}},h('b',null,x[1]),h('span',null,x[2])))));
+  m.append(h('h3',null,'Off the clock'),h('a',{class:'btn',href:'https://claude.ai/artifact/HosPSNT57uHqdxRv7bLXJh',style:'display:inline-flex;align-items:center;text-decoration:none'},'Play The Pirates of Ybor'),h('p',{class:'mute small',style:'margin-top:14px'},'This board runs on the honor system: anyone who can open it can pick any name. It has no push notifications; check the tabs for red badges.'));return}
+ const meta=MORE.find(x=>x[0]===U.more);m.append(h('div',{class:'row',style:'margin-bottom:10px'},h('button',{class:'ib','aria-label':'Back',onclick:()=>{U.more=null;render()}},'‹'),h('h2',{style:'margin:0'},meta[1])));({timeoff:mTimeoff,avail:mAvail,team:mTeam,clock:mClock,tasks:mTasks,log:mLog,labor:mLabor,settings:mSettings})[U.more](m)}
+function mTimeoff(m){const t=todayISO();m.append(h('button',{class:'btn p',onclick:()=>sheet('Ask for time off',(b,close)=>{const two=h('div',{class:'two'});b.append(two);const c1=h('div'),c2=h('div');two.append(c1,c2);const f=field(c1,'First day',h('input',{type:'date',value:addDays(t,14),min:t})),to=field(c2,'Last day',h('input',{type:'date',value:addDays(t,14),min:t})),n=field(b,'Reason (optional)',h('input',{type:'text',maxlength:120}));
+   b.append(h('div',{class:'row end',style:'margin-top:14px'},h('button',{class:'btn',onclick:close},'Cancel'),h('button',{class:'btn p',onclick:async()=>{if(!f.value)return;await put('timeoff',uid(),{staff:U.me,from:f.value,to:to.value&&to.value>=f.value?to.value:f.value,note:n.value.trim(),status:'pending',at:Date.now()});close()}},'Send request')))})},'+ Ask for time off'));
+ const list=all('timeoff').filter(x=>isMgr()||x.staff===U.me).sort((a,b)=>b.from.localeCompare(a.from));m.append(h('h3',null,isMgr()?'All requests':'Your requests'));if(!list.length)m.append(h('p',{class:'mute'},'No requests yet.'));
+ for(const x of list)m.append(h('div',{class:'card'+(x.staff===U.me?' mine':'')},h('div',{class:'b'},h('div',{class:'t'},x.from===x.to?nice(x.from):nice(x.from)+' to '+nice(x.to),h('span',{class:'tag '+(x.status==='approved'?'g':x.status==='denied'?'r':'w')},x.status)),h('div',{class:'m'},staffName(x.staff),x.note?' · '+x.note:'')),x.staff===U.me&&x.status==='pending'?h('button',{class:'btn s d',onclick:()=>del('timeoff',x.id)},'Withdraw'):null))}
+function mAvail(m){const cur=((S.d.avail[U.me]||{}).d||Array(7).fill('any')).slice(),next={any:'am',am:'pm',pm:'none',none:'any'},lab={any:'Any time',am:'Days only',pm:'Nights only',none:'Not free'};
+ m.append(h('p',{class:'mute'},'Tap a day to change it. Managers see a warning when they schedule you outside these times.'),h('div',{class:'av4'},DOW.map((d,i)=>h('button',{'aria-label':d+': '+lab[cur[i]],onclick:()=>{cur[i]=next[cur[i]];put('avail',U.me,{d:cur})}},h('b',null,d),h('span',{class:cur[i]},lab[cur[i]])))));
+ if(isMgr()){m.append(h('h3',null,'Crew availability'));for(const s of all('staff').sort((a,c)=>a.name.localeCompare(c.name))){const d=(S.d.avail[s.id]||{}).d;if(!d||d.every(v=>v==='any'))continue;m.append(h('div',{class:'card'},h('div',{class:'b'},h('div',{class:'t'},s.name),h('div',{class:'m'},DOW.map((x,i)=>d[i]==='any'?null:x+': '+lab[d[i]]).filter(Boolean).join(' · ')))))}}}
+function mTeam(m){const t=todayISO(),mgr=isMgr();if(mgr)m.append(h('button',{class:'btn p',style:'margin-bottom:10px',onclick:()=>editStaff({})},'+ Add crew member'));
+ for(const s of all('staff').sort((a,c)=>(c.manager?1:0)-(a.manager?1:0)||a.name.localeCompare(c.name))){const bad=(s.certs||[]).filter(c=>c.exp<addDays(t,30));
+  m.append(h('div',{class:'card'+(s.id===U.me?' mine':'')},h('div',{class:'av'},ini(s.name)),h('div',{class:'b'},h('div',{class:'t'},s.name,s.manager?h('span',{class:'tag'},'Manager'):null,bad.map(c=>h('span',{class:'tag '+(c.exp<t?'r':'w')},c.name+(c.exp<t?' expired':' due')))),h('div',{class:'m'},s.role,s.phone?' · ':'',s.phone?h('a',{href:'tel:'+s.phone.replace(/[^0-9+]/g,''),style:'color:var(--teal)'},s.phone):null,mgr?' · '+weekHours(s.id,weekOf(t)).toFixed(0)+' h this week':'')),s.id!==U.me?h('button',{class:'btn s','aria-label':'Message '+s.name,onclick:()=>{U.chan=dmId(U.me,s.id);go('chat')}},'Chat'):null,mgr?h('button',{class:'btn s',onclick:()=>editStaff(s)},'Edit'):null))}}
+function editStaff(s){const isNew=!s.id;sheet(isNew?'Add crew member':'Edit '+s.name,(b,close)=>{const name=field(b,'Name',h('input',{type:'text',value:s.name||'',maxlength:60})),role=field(b,'Role',h('select',null,[...ROLES,'General Manager','Bar Manager'].map(r=>h('option',{value:r,selected:r===s.role},r)))),dept=field(b,'Chat group',h('select',null,[['foh','Bar & floor'],['boh','Kitchen'],['mgr','Managers']].map(([v,l])=>h('option',{value:v,selected:v===s.dept},l)))),phone=field(b,'Phone',h('input',{type:'tel',value:s.phone||'',maxlength:20}));
+  const wage=field(b,'Hourly wage (owner and editors only)',h('input',{type:'number',min:0,step:.25,value:(S.d.pay[s.id]||{}).wage??''}));const cn=field(b,'Certificate (for example Responsible Vendor)',h('input',{type:'text',value:((s.certs||[])[0]||{}).name||'',maxlength:40})),ce=field(b,'Certificate good through',h('input',{type:'date',value:((s.certs||[])[0]||{}).exp||''}));
+  const mg=h('input',{type:'checkbox',id:'fmgr',checked:!!s.manager});b.append(h('div',{class:'row',style:'margin-top:12px'},mg,h('label',{for:'fmgr',style:'margin:0'},'Manager (can build schedules and approve requests)')));
+  b.append(h('div',{class:'row end',style:'margin-top:14px'},!isNew&&s.id!==U.me?h('button',{class:'btn d',onclick:async()=>{await del('staff',s.id);close()}},'Remove'):null,h('span',{class:'grow'}),h('button',{class:'btn',onclick:close},'Cancel'),h('button',{class:'btn p',onclick:async()=>{if(!name.value.trim())return name.focus();const id=s.id||uid(),rest=(s.certs||[]).slice(1);await put('staff',id,{name:name.value.trim(),role:role.value,dept:dept.value,phone:phone.value.trim(),manager:mg.checked,certs:cn.value.trim()&&ce.value?[{name:cn.value.trim(),exp:ce.value},...rest]:rest});if(wage.value!=='')await put('pay',id,{wage:+wage.value});close()}},'Save')))})}
+function mClock(m){const w=weekOf(todayISO()),mgr=isMgr(),list=all('punch').filter(p=>(mgr||p.staff===U.me)&&p.date>=addDays(w,-7)).sort((a,b)=>b.in-a.in),hh=p=>((p.out||Date.now())-p.in)/36e5,tf=ms=>new Date(ms).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+ const mineW=all('punch').filter(p=>p.staff===U.me&&p.date>=w).reduce((t,p)=>t+hh(p),0);m.append(h('div',{class:'kpi'},h('div',null,h('b',null,mineW.toFixed(1)),h('span',null,'Worked this week')),h('div',null,h('b',null,weekHours(U.me,w).toFixed(1)),h('span',null,'Scheduled')),h('div',null,h('b',null,openPunch()?'In':'Out'),h('span',null,'Right now'))));
+ if(mgr){m.append(h('h3',null,'Crew hours this week'));const by={};for(const p of all('punch').filter(p=>p.date>=w))by[p.staff]=(by[p.staff]||0)+hh(p);const ids=Object.keys(by);if(!ids.length)m.append(h('p',{class:'mute'},'No punches this week yet.'));for(const id of ids.sort((a,b)=>by[b]-by[a]))m.append(h('div',{class:'lab'},h('span',null,ini(staffName(id))),h('span',null,staffName(id)+' · scheduled '+weekHours(id,w).toFixed(1)),h('span',{class:'v'},by[id].toFixed(1)+' h')))}
+ m.append(h('h3',null,mgr?'All punches, last two weeks':'Your punches'));if(!list.length)m.append(h('p',{class:'mute'},'No punches yet. Clock in from the Today page.'));
+ for(const p of list)m.append(h('div',{class:'card'+(p.staff===U.me?' mine':'')},h('div',{class:'b'},h('div',{class:'t'},nice(p.date)+' · '+tf(p.in)+' to '+(p.out?tf(p.out):'now'),!p.out?h('span',{class:'tag g'},'On the clock'):null),h('div',{class:'m'},staffName(p.staff)+' · '+hh(p).toFixed(2)+' hours')),mgr?h('button',{class:'btn s d',onclick:()=>del('punch',p.id)},'Delete'):null))}
+function mTasks(m){const t=todayISO(),done=S.d.taskdone[t]||{},mgr=isMgr();m.append(h('p',{class:'mute'},nice(t)+'. Anyone on shift can check these off.'));
+ for(const[k,l]of[['open','Opening'],['close','Closing']]){m.append(h('h3',null,l));const list=all('tasks').filter(x=>x.list===k).sort((a,b)=>(a.order||0)-(b.order||0));if(!list.length)m.append(h('p',{class:'mute'},'No tasks on this list.'));
+  for(const x of list){const d=done[x.id],cb=h('input',{type:'checkbox',id:'tk'+x.id,checked:!!d,onchange:()=>{const n={...done};if(cb.checked)n[x.id]={by:U.me,at:Date.now()};else delete n[x.id];put('taskdone',t,n)}});m.append(h('div',{class:'chk'+(d?' done':'')},cb,h('label',{for:'tk'+x.id,style:'margin:0;text-transform:none;letter-spacing:0;font:inherit;color:inherit'},h('span',null,x.text)),d?h('small',null,staffName(d.by).split(' ')[0]):null,mgr?h('button',{class:'btn s','aria-label':'Remove task',style:'min-height:30px;padding:2px 8px;margin-left:'+(d?'6px':'auto'),onclick:()=>del('tasks',x.id)},'✕'):null))}
+  if(mgr){const inp=h('input',{type:'text',id:'tkadd'+k,placeholder:'Add a task to '+l.toLowerCase(),'aria-label':'New '+l.toLowerCase()+' task',maxlength:100});m.append(h('div',{class:'row',style:'margin-top:8px'},h('div',{class:'grow'},inp),h('button',{class:'btn',onclick:()=>{if(inp.value.trim())put('tasks',uid(),{list:k,text:inp.value.trim(),order:Date.now()})}},'Add')))}}}
+function mLog(m){const cats=['Sales','Staff','Guests','Maintenance','Events','86 list'],cat=h('select',{id:'logCat','aria-label':'Category'},cats.map(c=>h('option',null,c))),txt=h('textarea',{id:'logTxt',placeholder:'What should the next manager know?','aria-label':'Log entry',maxlength:600});
+ m.append(cat,h('div',{style:'height:8px'}),txt,h('div',{class:'row end',style:'margin:8px 0 4px'},h('button',{class:'btn p',onclick:()=>{if(txt.value.trim())put('log',uid(),{date:todayISO(),cat:cat.value,text:txt.value.trim(),by:U.me,at:Date.now()})}},'Add to the log')));
+ let last='';for(const x of all('log').sort((a,b)=>b.at-a.at).slice(0,80)){if(x.date!==last){m.append(h('h3',null,nice(x.date)));last=x.date}m.append(h('div',{class:'card'},h('div',{class:'b'},h('div',null,h('span',{class:'tag t',style:'margin:0 8px 0 0'},x.cat),x.text),h('div',{class:'m'},staffName(x.by),' · ',ago(x.at))),h('button',{class:'btn s','aria-label':'Delete entry',onclick:()=>del('log',x.id)},'✕')))}}
+function mLabor(m){const w=U.week,v=venue(),ws=all('shifts').filter(s=>s.date>=w&&s.date<=addDays(w,6)),havePay=Object.keys(S.d.pay).length>0;let TH=0,TC=0,TS=0;const rows=DOW.map((d,i)=>{const day=ws.filter(s=>s.date===addDays(w,i)),hh=day.reduce((t,s)=>t+hrs(s),0),cost=day.reduce((t,s)=>t+hrs(s)*((S.d.pay[s.staff]||{}).wage||0),0),sales=(v.forecast||[])[i]||0;TH+=hh;TC+=cost;TS+=sales;return{d,hh,cost,sales}});
+ const pct=TS?TC/TS*100:0;m.append(h('p',{class:'mute'},'Week of '+nice(w)+'. Change the week on the Schedule tab.'),h('div',{class:'kpi'},h('div',null,h('b',null,Math.round(TH)),h('span',null,'Hours')),h('div',null,h('b',null,havePay?money(TC):'n/a'),h('span',null,'Labor cost')),h('div',null,h('b',{style:'color:'+(havePay&&pct>v.target?'var(--bad)':'var(--ok)')},havePay&&TS?pct.toFixed(1)+'%':'n/a'),h('span',null,'Of sales · goal '+v.target+'%'))));
+ if(!havePay)m.append(h('p',{class:'note'},'Wages are visible to the owner and editors only, so cost is hidden here. Hours still show.'));
+ m.append(h('h3',null,'By day'));const mx=Math.max(1,...rows.map(r=>r.hh));for(const r of rows){const p=r.sales&&havePay?r.cost/r.sales*100:null;m.append(h('div',{class:'lab'},h('span',null,r.d),h('div',null,h('div',{class:'bar'},h('i',{style:'width:'+(r.hh/mx*100)+'%;background:'+(p!==null&&p>v.target?'var(--bad)':'var(--brass)')})),h('div',{class:'small mute'},r.hh.toFixed(0)+' h'+(havePay?' · '+money(r.cost):'')+' · forecast '+money(r.sales))),h('span',{class:'v',style:p!==null&&p>v.target?'color:var(--bad)':''},p===null?'':p.toFixed(1)+'%')))}
+ m.append(h('h3',null,'Forecast sales by day'));const ins=DOW.map((d,i)=>h('input',{type:'number',min:0,step:100,value:(v.forecast||[])[i]||0,'aria-label':d+' forecast sales',id:'fc'+i}));m.append(h('div',{class:'grid',style:'grid-template-columns:repeat(auto-fill,minmax(88px,1fr))'},ins.map((x,i)=>h('div',null,h('label',{for:'fc'+i,style:'margin-top:0'},DOW[i]),x))),h('div',{class:'row end',style:'margin-top:10px'},h('button',{class:'btn p',onclick:()=>put('venue','main',{...v,forecast:ins.map(x=>+x.value||0)})},'Save forecast')))}
+function mSettings(m){const v=venue(),auto=h('input',{type:'checkbox',id:'setAuto',checked:!!v.auto,onchange:()=>put('venue','main',{...v,auto:auto.checked})}),tg=h('input',{type:'number',id:'setTg',min:5,max:60,value:v.target});
+ m.append(h('div',{class:'row'},auto,h('label',{for:'setAuto',style:'margin:0'},'Approve shift pickups automatically')),h('label',{for:'setTg'},'Labor goal, percent of sales'),tg,h('div',{class:'row end',style:'margin-top:8px'},h('button',{class:'btn',onclick:()=>put('venue','main',{...v,target:+tg.value||24})},'Save goal')));
+ m.append(h('h3',null,'Data'),h('p',{class:'mute small'},S.mode==='db'?'This board is shared: everyone who can edit it sees the same schedule and chat.':'Practice mode keeps everything on this device only.'),h('div',{class:'row'},h('button',{class:'btn',onclick:()=>sheet('Load the sample crew and weeks',(b,close)=>b.append(h('p',null,'Adds 13 made-up crew members and two sample weeks. Existing entries with the same ids are replaced.'),h('div',{class:'row end'},h('button',{class:'btn',onclick:close},'Cancel'),h('button',{class:'btn p',onclick:()=>{close();loadSample()}},'Load sample'))))},'Load sample data'),
+  h('button',{class:'btn d',onclick:()=>sheet('Clear the whole schedule',(b,close)=>b.append(h('p',null,'Deletes every shift, request and punch. The crew list, chats and checklists stay.'),h('div',{class:'row end'},h('button',{class:'btn',onclick:close},'Cancel'),h('button',{class:'btn d',onclick:async()=>{close();for(const c of['shifts','timeoff','punch'])for(const id of Object.keys(S.d[c]))await del(c,id)}},'Delete them'))))},'Clear schedule')))}
+
+/* ============================== shell ============================== */
+const ICON={today:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',schedule:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',trades:'<path d="M7 7h13l-3-3M17 17H4l3 3"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+const TABS=[['today','Today'],['schedule','Schedule'],['trades','Trades'],['chat','Chat'],['more','More']];
+function go(t){U.tab=t;if(t!=='chat')U.chan=U.chan;render();scrollTo(0,0)}
+function tabs(){const host=$('tabs');host.textContent='';const q=isMgr()?pendingForMgr():null,tr=swapsForMe().length+(q?q.pick.length+q.swap.length+q.off.length:0),cu=me()?totalUnread():0;
+ for(const[k,l]of TABS){const b=h('button',{'aria-current':U.tab===k?'page':null,onclick:()=>{if(k==='chat')U.chan=null;if(k==='more')U.more=null;go(k)}});b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg>';b.append(l);const n=k==='trades'?tr:k==='chat'?cu:0;if(n)b.append(h('span',{class:'dot'},n));host.append(b)}}
+let keepFocus=null;
+function render(){const m=$('main'),who=me(),act=document.activeElement;keepFocus=act&&act.id&&m.contains(act)&&/INPUT|TEXTAREA|SELECT/.test(act.tagName)?{id:act.id,v:act.value,s:act.selectionStart}:null;
+ $('meAv').textContent=who?ini(who.name):'?';$('meName').textContent=who?who.name:"Who's on deck?";$('venueSub').textContent=(venue().name||"Gaspar's Grotto")+' · Ybor City';
+ m.textContent='';if(S.note)m.append(h('p',{class:'note'+(S.readOnly?' bad':'')},S.note));if(S.stale)m.append(h('p',{class:'note'},'Still reaching the shared board. What you see may be out of date.'));
+ if(S.mode==='boot'){m.append(h('p',{class:'mute'},'Opening the crew board…'));tabs();return}
+ if(S.mode==='db'&&!Object.keys(S.d.staff).length){m.append(h('h2',null,'Set up the board'),h('p',null,'The shared board is empty. Start with a sample crew and two sample weeks, then replace them with the real roster from More, Crew list.'),S.loading?null:h('div',{class:'row'},h('button',{class:'btn p',onclick:()=>loadSample()},'Load the sample crew')));tabs();return}
+ if(!who&&U.me){U.me=null}
+ ({today:vToday,schedule:vSchedule,trades:vTrades,chat:vChat,more:vMore})[U.tab](m);tabs();
+ if(keepFocus){const e=$(keepFocus.id);if(e){e.value=keepFocus.v;e.focus();try{e.setSelectionRange(keepFocus.s,keepFocus.s)}catch(x){}}}}
+window.__deck={S,U,render,go};
+render();boot();
+})();
+</script>
+</body>
+</html>

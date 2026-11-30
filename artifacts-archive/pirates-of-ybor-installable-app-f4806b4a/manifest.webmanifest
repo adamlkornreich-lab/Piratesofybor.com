@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Pirates of Ybor",
+  "short_name": "Pirates Ybor",
+  "description": "Pirate trivia, treasure hunts and tavern games with Pops & Pippy.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a0f08",
+  "theme_color": "#0f5c73",
+  "categories": ["games", "entertainment", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Trivia Ahoy", "url": "/#trivia" },
+    { "name": "Treasure Hunt", "url": "/#treasure" }
+  ]
+}

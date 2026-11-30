@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaspar&#39;s Grotto Crew Schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --iron:#14161a; --iron2:#1d2026; --iron3:#282c34; --line:#3a3f4a;
+  --brass:#c9a24b; --brass2:#e6c877; --red:#a3161c; --red2:#d32a2f;
+  --ink:#f1ead9; --mute:#a59f90; --ok:#4fae7b; --sea:#3d8fb5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--iron);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;
+  background-image:radial-gradient(1200px 500px at 50% -10%,rgba(163,22,28,.28),transparent 60%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 2px,transparent 2px 46px);}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{max-width:760px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-bottom:84px}
+header{padding:16px 16px 10px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(0,0,0,.45),transparent)}
+.crest{width:46px;height:46px;flex:none}
+h1{font:400 27px/1 "Pirata One",serif;margin:0;color:var(--brass2);letter-spacing:.5px}
+.sub{font:600 12px/1.2 "Barlow Condensed",sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.play{margin-left:auto;text-decoration:none;background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;
+  font:700 15px "Barlow Condensed",sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:10px 14px;border-radius:6px;
+  border:1px solid #e7565a;box-shadow:0 2px 0 #5c0b0f;white-space:nowrap}
+main{padding:14px 14px 0;flex:1;position:relative}
+.view{display:none}.view.on{display:block}
+h2{font:400 24px "Pirata One",serif;color:var(--brass2);margin:4px 0 10px}
+.note{color:var(--mute);font-size:14px}
+.banner{background:#3a2a10;border:1px solid var(--brass);color:var(--brass2);padding:9px 12px;border-radius:6px;font-size:14px;margin-bottom:12px;display:none}
+.banner.on{display:block}
+.weekbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.weekbar .lbl{flex:1;text-align:center;font:600 17px "Barlow Condensed",sans-serif;letter-spacing:1px;text-transform:uppercase}
+.ib{background:var(--iron3);border:1px solid var(--line);border-radius:6px;min-width:44px;height:44px;font-size:18px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:14px}
+.day{background:var(--iron2);border:1px solid var(--line);border-radius:6px;padding:7px 0 6px;text-align:center}
+.day b{display:block;font:700 12px "Barlow Condensed",sans-serif;letter-spacing:1px;color:var(--mute);text-transform:uppercase}
+.day span{display:block;font:600 19px "Barlow Condensed",sans-serif}
+.day i{display:block;font-style:normal;font-size:11px;color:var(--brass);height:14px}
+.day.sel{background:linear-gradient(180deg,#4a1114,#2a0c0e);border-color:var(--red2)}
+.day.today span{color:var(--brass2)}
+.card{background:var(--iron2);border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:6px;padding:11px 12px;margin-bottom:9px;display:flex;gap:10px;align-items:center}
+.card.open{border-left-color:var(--red2);background:linear-gradient(90deg,rgba(163,22,28,.18),var(--iron2) 60%)}
+.card.mine{border-left-color:var(--ok)}
+.card .t{font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.5px}
+.card .w{font-weight:600}
+.card .m{color:var(--mute);font-size:13.5px}
+.card .body{flex:1;min-width:0}
+.tag{display:inline-block;font:700 11px "Barlow Condensed",sans-serif;letter-spacing:1.2px;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:var(--iron3);border:1px solid var(--line);color:var(--brass2);margin-left:6px;vertical-align:2px}
+.tag.r{color:#fff;background:var(--red);border-color:var(--red2)}
+.btn{background:var(--iron3);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:1.3px;text-transform:uppercase;min-height:44px}
+.btn.p{background:linear-gradient(180deg,var(--brass2),var(--brass));color:#1b1404;border-color:#f1dc9d}
+.btn.d{background:transparent;border-color:var(--red2);color:#ff8d90}
+.btn.s{padding:7px 10px;min-height:38px;font-size:13px}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.empty{border:1px dashed var(--line);border-radius:6px;padding:22px 14px;text-align:center;color:var(--mute);margin-bottom:12px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stat div{background:var(--iron2);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.stat b{display:block;font:600 28px "Barlow Condensed",sans-serif;color:var(--brass2)}
+.stat span{font:600 12px "Barlow Condensed",sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0d0e11;border-top:1px solid var(--brass);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:flex;max-width:760px;width:100%}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--mute);padding:9px 0 8px;font:700 11.5px "Barlow Condensed",sans-serif;letter-spacing:1px;text-transform:uppercase;position:relative}
+nav a svg{display:block;margin:0 auto 3px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:var(--brass2)}
+nav a .dot{position:absolute;top:6px;left:50%;margin-left:8px;min-width:16px;height:16px;border-radius:8px;background:var(--red2);color:#fff;font-size:10px;line-height:16px;padding:0 4px;display:none}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:10;display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{background:var(--iron2);border:1px solid var(--brass);border-bottom:0;border-radius:12px 12px 0 0;width:100%;max-width:760px;padding:16px 16px 22px;max-height:92vh;overflow:auto}
+.sheet h3{font:400 23px "Pirata One",serif;color:var(--brass2);margin:0 0 12px}
+label{display:block;font:700 12px "Barlow Condensed",sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--iron);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brass2);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* chat */
+.chans{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.chan{flex:none;background:var(--iron2);border:1px solid var(--line);border-radius:20px;padding:7px 14px;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:1px;text-transform:uppercase;min-height:38px}
+.chan.on{background:var(--red);border-color:var(--red2);color:#fff}
+.msgs{display:flex;flex-direction:column;gap:8px;min-height:40vh;margin-bottom:10px}
+.msg{max-width:84%;background:var(--iron2);border:1px solid var(--line);border-radius:10px 10px 10px 2px;padding:8px 11px;align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:#3a1215;border-color:#6d1f24;border-radius:10px 10px 2px 10px}
+.msg .who{font:700 12px "Barlow Condensed",sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--brass2)}
+.msg .when{font-size:11px;color:var(--mute);margin-left:6px;font-weight:400;letter-spacing:0;text-transform:none}
+.msg .x{background:none;border:0;color:var(--mute);font-size:12px;padding:4px 0 0;text-decoration:underline}
+.send{position:sticky;bottom:84px;display:flex;gap:8px;background:var(--iron);padding:8px 0}
+.send input{flex:1}
+/* crew + links */
+.li{display:flex;align-items:center;gap:10px;background:var(--iron2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:8px}
+.li .body{flex:1;min-width:0}
+.li a{color:var(--brass2);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.av{width:38px;height:38px;border-radius:50%;background:var(--red);border:2px solid var(--brass);display:grid;place-items:center;font:700 15px "Barlow Condensed",sans-serif;flex:none}
+.hero{border:1px solid var(--brass);border-radius:8px;padding:20px 16px;text-align:center;margin-bottom:14px;
+  background:radial-gradient(400px 160px at 50% 0,rgba(201,162,75,.22),transparent),linear-gradient(180deg,#2a0c0e,var(--iron2))}
+.hero h2{font-size:32px;margin:0 0 4px}
+.hero .play{display:inline-block;margin:12px 0 0;font-size:18px;padding:13px 22px}
+footer{margin:26px 14px 0;padding:14px 0 6px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:12.5px;position:relative}
+footer .wm{color:var(--brass);font-weight:600;font-size:13.5px}
+.spark{position:absolute;color:var(--brass2);opacity:.7;animation:tw 2.4s infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.spark{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1d2026" stroke="#c9a24b" stroke-width="2"/><path d="M24 9v26M15 16h18M13 30c2 6 9 8 11 8s9-2 11-8M10 28l3 2-1 3M38 28l-3 2 1 3" stroke="#e6c877" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="3" fill="none" stroke="#e6c877" stroke-width="2"/></svg>
+  <div><h1>Gaspar's Grotto</h1><div class="sub">Crew Schedule</div></div>
+  <a class="play" href="https://piratesofybor.com" target="_blank" rel="noopener">Play ▸</a>
+</header>
+<main>
+  <div class="banner" id="banner"></div>
+
+  <section class="view" id="v-schedule">
+    <div class="weekbar"><button class="ib" id="wkPrev" aria-label="Previous week">‹</button><div class="lbl" id="wkLbl"></div><button class="ib" id="wkNext" aria-label="Next week">›</button></div>
+    <div class="days" id="days"></div>
+    <div class="row" style="margin-bottom:10px"><h2 id="dayTitle" style="flex:1;margin:0"></h2><button class="btn p s wr" id="addShift">+ Shift</button></div>
+    <div id="dayList"></div>
+  </section>
+
+  <section class="view" id="v-my-shifts">
+    <h2>My Shifts</h2>
+    <div id="myWrap"></div>
+  </section>
+
+  <section class="view" id="v-open">
+    <h2>Open Shifts</h2>
+    <p class="note">Shifts nobody holds yet, or that a crew member released. Pick one up and it's yours.</p>
+    <div id="openList"></div>
+  </section>
+
+  <section class="view" id="v-chat">
+    <h2>Crew Chat</h2>
+    <div class="chans" id="chans"></div>
+    <div class="msgs" id="msgs"></div>
+    <form class="send" id="sendForm"><input id="msgIn" maxlength="600" placeholder="Message the crew…" aria-label="Message" autocomplete="off"><button class="btn p" id="sendBtn">Send</button></form>
+  </section>
+
+  <section class="view" id="v-crew">
+    <div class="row" style="margin-bottom:10px"><h2 style="flex:1;margin:0">Crew</h2><button class="btn p s wr" id="addCrew">+ Crew</button></div>
+    <p class="note">Tap "This is me" on your own name so My Shifts and pick-ups know who you are.</p>
+    <div id="crewList"></div>
+  </section>
+
+  <section class="view" id="v-game">
+    <div class="hero">
+      <h2>Pirates of Ybor</h2>
+      <div class="note">Clock out, then board the ship. Pops &amp; Pippy are waiting.</div>
+      <a class="play" href="https://piratesofybor.com" target="_blank" rel="noopener">Board the ship ▸</a>
+    </div>
+    <div class="row" style="margin-bottom:10px"><h2 style="flex:1;margin:0">Game Links</h2><button class="btn p s wr" id="addLink">+ Link</button></div>
+    <div id="linkList"></div>
+  </section>
+</main>
+<footer>
+  <span class="spark" style="left:12%;top:8px">✦</span><span class="spark" style="right:14%;top:14px;animation-delay:.8s">✧</span><span class="spark" style="left:30%;bottom:4px;animation-delay:1.5s">✦</span>
+  <div class="wm">© 2026 Adam Kornreich / R.A. Consulting ❤ Pops &amp; Pippy</div>
+  <div>Part of the Pirates of Ybor project. An original scheduling tool, not affiliated with HotSchedules.</div>
+</footer>
+</div>
+
+<nav><div>
+  <a href="#schedule" data-v="schedule"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Schedule</a>
+  <a href="#my-shifts" data-v="my-shifts"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-6 8-6s7 1 8 6"/></svg>Mine</a>
+  <a href="#open" data-v="open"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Open<span class="dot" id="openDot"></span></a>
+  <a href="#chat" data-v="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</a>
+  <a href="#crew" data-v="crew"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2 20c1-4 4-5 6-5s5 1 6 5M15 15c3 0 6 1 7 5"/></svg>Crew</a>
+  <a href="#game" data-v="game"><svg viewBox="0 0 24 24"><path d="M12 3v13M5 16h14l-2 4H7zM12 5l6 8h-6M12 7l-5 6h5"/></svg>Game</a>
+</div></nav>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>
+(function(){
+"use strict";
+var ROLES=["Bartender","Server","Barback","Door","Kitchen","DJ","Host","Manager"];
+var CHANS=[["all","All Crew"],["bar","Bar"],["floor","Floor"],["kitchen","Kitchen"],["managers","Managers"]];
+var VIEWS=["schedule","my-shifts","open","chat","crew","game"];
+var DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+var S={db:null,user:null,uid:null,canWrite:true,crew:[],shifts:[],chat:[],links:[],me:null,names:{},
+  week:monday(new Date()),day:iso(new Date()),chan:"all",loaded:false};
+var $=function(id){return document.getElementById(id)};
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function pad(n){return (n<10?"0":"")+n}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function t12(t){if(!t)return"";var p=t.split(":"),h=+p[0],m=p[1];var a=h>=12?"p":"a";h=h%12||12;return h+(m==="00"?"":":"+m)+a}
+function hours(s){if(!s.start||!s.end)return 0;var a=s.start.split(":"),b=s.end.split(":");var m=(+b[0]*60+ +b[1])-(+a[0]*60+ +a[1]);if(m<=0)m+=1440;return m/60}
+function crewName(id){for(var i=0;i<S.crew.length;i++)if(S.crew[i].id===id)return S.crew[i].name;return null}
+function banner(msg){var b=$("banner");b.textContent=msg||"";b.classList.toggle("on",!!msg)}
+function fail(e){banner(e&&e.code==="quota_exceeded"?"Storage is full. Delete old shifts or messages, then try again.":
+  e&&e.code==="invalid_argument"?"That change wasn't saved. You may have view-only access to this page.":"Couldn't save just now. Try again in a moment.");}
+
+/* ---------- routing ---------- */
+function route(){var h=(location.hash||"").slice(1);if(VIEWS.indexOf(h)<0)h="schedule";
+  VIEWS.forEach(function(v){$("v-"+v).classList.toggle("on",v===h)});
+  document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.v===h)});
+  if(h==="chat")setTimeout(function(){window.scrollTo(0,document.body.scrollHeight)},30);}
+window.addEventListener("hashchange",route);
+
+/* ---------- render ---------- */
+function shiftCard(s,showDate){
+  var mine=S.me&&s.crewId===S.me, open=!s.crewId;
+  var c=el("div","card"+(open?" open":"")+(mine?" mine":""));
+  var b=el("div","body");
+  var t=el("div","t",(showDate?parse(s.date).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+" · ":"")+t12(s.start)+" – "+t12(s.end));
+  t.appendChild(el("span","tag",s.role||"Crew"));
+  if(open)t.appendChild(el("span","tag r","Open"));
+  b.appendChild(t);
+  b.appendChild(el("div","w",open?"Needs a hand":(crewName(s.crewId)||"Former crew")+(mine?" (you)":"")));
+  if(s.note)b.appendChild(el("div","m",s.note));
+  c.appendChild(b);
+  var acts=el("div","row");
+  if(S.canWrite){
+    if(open&&S.me){var p=el("button","btn p s","Pick up");p.onclick=function(ev){ev.stopPropagation();save(s.id,{crewId:S.me})};acts.appendChild(p)}
+    else if(mine){var r=el("button","btn d s","Release");r.onclick=function(ev){ev.stopPropagation();save(s.id,{crewId:""})};acts.appendChild(r)}
+    var e=el("button","btn s","Edit");e.onclick=function(){shiftSheet(s)};acts.appendChild(e);
+  }
+  c.appendChild(acts);
+  return c;
+}
+function byTime(a,b){return (a.date+a.start).localeCompare(b.date+b.start)}
+function render(){
+  /* week */
+  var end=addDays(S.week,6);
+  $("wkLbl").textContent=S.week.toLocaleDateString(undefined,{month:"short",day:"numeric"})+" – "+end.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+  var days=$("days");days.textContent="";var today=iso(new Date());
+  for(var i=0;i<7;i++){(function(i){var d=addDays(S.week,i),k=iso(d);
+    var n=S.shifts.filter(function(s){return s.date===k}).length;
+    var b=el("button","day"+(k===S.day?" sel":"")+(k===today?" today":""));
+    b.appendChild(el("b",null,DN[i]));b.appendChild(el("span",null,d.getDate()));b.appendChild(el("i",null,n?n+(n===1?" shift":" shifts"):""));
+    b.onclick=function(){S.day=k;render()};days.appendChild(b)})(i)}
+  $("dayTitle").textContent=parse(S.day).toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
+  var dl=$("dayList");dl.textContent="";
+  var ds=S.shifts.filter(function(s){return s.date===S.day}).sort(byTime);
+  if(!ds.length)dl.appendChild(el("div","empty",S.loaded?"No shifts posted for this day yet.":"Loading the schedule…"));
+  ds.forEach(function(s){dl.appendChild(shiftCard(s))});
+
+  /* mine */
+  var mw=$("myWrap");mw.textContent="";
+  if(!S.me||!crewName(S.me)){var e=el("div","empty","Tell the app who you are to see your shifts.");var g=el("a","btn p","Go to Crew");g.href="#crew";g.style.cssText="display:inline-block;margin-top:10px;text-decoration:none";e.appendChild(el("br"));e.appendChild(g);mw.appendChild(e)}
+  else{
+    var up=S.shifts.filter(function(s){return s.crewId===S.me&&s.date>=today}).sort(byTime);
+    var w0=iso(monday(new Date())),w1=iso(addDays(monday(new Date()),6));
+    var wk=S.shifts.filter(function(s){return s.crewId===S.me&&s.date>=w0&&s.date<=w1});
+    var hrs=wk.reduce(function(a,s){return a+hours(s)},0);
+    var st=el("div","stat");var a=el("div");a.appendChild(el("b",null,wk.length));a.appendChild(el("span",null,"Shifts this week"));
+    var b2=el("div");b2.appendChild(el("b",null,Math.round(hrs*10)/10));b2.appendChild(el("span",null,"Hours this week"));st.appendChild(a);st.appendChild(b2);mw.appendChild(st);
+    if(!up.length)mw.appendChild(el("div","empty","No upcoming shifts for "+crewName(S.me)+"."));
+    up.forEach(function(s){mw.appendChild(shiftCard(s,true))});
+  }
+
+  /* open */
+  var ol=$("openList");ol.textContent="";
+  var os=S.shifts.filter(function(s){return !s.crewId&&s.date>=today}).sort(byTime);
+  if(!os.length)ol.appendChild(el("div","empty","Every shift is covered."));
+  os.forEach(function(s){ol.appendChild(shiftCard(s,true))});
+  var od=$("openDot");od.textContent=os.length;od.style.display=os.length?"block":"none";
+
+  /* crew */
+  var cl=$("crewList");cl.textContent="";
+  if(!S.crew.length)cl.appendChild(el("div","empty",S.loaded?"No crew yet. Add your first crew member.":"Loading the crew…"));
+  S.crew.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).forEach(function(c){
+    var li=el("div","li");li.appendChild(el("div","av",(c.name||"?").slice(0,1).toUpperCase()));
+    var b=el("div","body");b.appendChild(el("div","w",c.name+(S.me===c.id?" (you)":"")));b.appendChild(el("div","m",c.role||""));li.appendChild(b);
+    if(S.me!==c.id){var m=el("button","btn s","This is me");m.onclick=function(){setMe(c.id)};li.appendChild(m)}
+    if(S.canWrite){var x=el("button","btn d s","Remove");x.onclick=function(){confirmSheet("Remove "+c.name+" from the crew? Their shifts become open shifts.",function(){removeCrew(c.id)})};li.appendChild(x)}
+    cl.appendChild(li)});
+
+  /* links */
+  var ll=$("linkList");ll.textContent="";
+  if(!S.links.length)ll.appendChild(el("div","empty","Add links to the Arcade, the open world, the store, or any page of the game."));
+  S.links.forEach(function(l){var li=el("div","li");var b=el("div","body");var a=el("a",null,l.label);a.href=l.url;a.target="_blank";a.rel="noopener";b.appendChild(a);b.appendChild(el("div","m",l.url));li.appendChild(b);
+    if(S.canWrite){var x=el("button","btn d s","Remove");x.onclick=function(){S.db.doc("links/"+l.id).delete().catch(fail)};li.appendChild(x)}ll.appendChild(li)});
+
+  document.querySelectorAll(".wr").forEach(function(b){b.style.display=S.canWrite&&S.db?"":"none"});
+  renderChat();
+}
+function renderChat(){
+  var ch=$("chans");ch.textContent="";
+  CHANS.forEach(function(c){var b=el("button","chan"+(S.chan===c[0]?" on":""),c[1]);b.onclick=function(){S.chan=c[0];renderChat()};ch.appendChild(b)});
+  var box=$("msgs");box.textContent="";
+  var ms=S.chat.filter(function(m){return (m.chan||"all")===S.chan}).sort(function(a,b){return a.ts-b.ts});
+  if(!ms.length)box.appendChild(el("div","empty",S.db?"No messages here yet. Say ahoy.":"Chat needs you to be signed in."));
+  ms.forEach(function(m){var mine=m.uid&&m.uid===S.uid;var d=el("div","msg"+(mine?" me":""));
+    var w=el("div","who",mine?"You":(S.names[m.uid]||"Crew"));
+    w.appendChild(el("span","when",new Date(m.ts).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})));
+    d.appendChild(w);d.appendChild(el("div",null,m.text));
+    if(mine&&S.canWrite){var x=el("button","x","Delete");x.onclick=function(){S.db.doc("chat/"+m.id).delete().catch(fail)};d.appendChild(x)}
+    box.appendChild(d)});
+  $("msgIn").disabled=$("sendBtn").disabled=!(S.db&&S.canWrite);
+}
+
+/* ---------- sheets ---------- */
+function openSheet(build){var s=$("sheet");s.textContent="";build(s);$("scrim").classList.add("on");var f=s.querySelector("input,select,button");if(f)f.focus()}
+function closeSheet(){$("scrim").classList.remove("on")}
+$("scrim").addEventListener("click",function(e){if(e.target===this)closeSheet()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+function field(parent,lbl,node){var l=el("label",null,lbl);parent.appendChild(l);parent.appendChild(node);return node}
+function input(type,val){var i=el("input");i.type=type;if(val!=null)i.value=val;return i}
+function select(opts,val){var s=el("select");opts.forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];s.appendChild(op)});s.value=val;return s}
+function confirmSheet(msg,yes){openSheet(function(s){s.appendChild(el("h3",null,"Are you sure?"));s.appendChild(el("p",null,msg));
+  var r=el("div","row");var y=el("button","btn d","Yes, do it");y.onclick=function(){closeSheet();yes()};var n=el("button","btn","Cancel");n.onclick=closeSheet;r.appendChild(y);r.appendChild(n);s.appendChild(r)})}
+function shiftSheet(s){
+  var isNew=!s;s=s||{date:S.day,start:"17:00",end:"01:00",role:"Bartender",crewId:"",note:""};
+  openSheet(function(sh){
+    sh.appendChild(el("h3",null,isNew?"Post a shift":"Edit shift"));
+    var d=field(sh,"Date",input("date",s.date));
+    var two=el("div","two");var a=el("div"),b=el("div");two.appendChild(a);two.appendChild(b);sh.appendChild(two);
+    var st=field(a,"Start",input("time",s.start)),en=field(b,"End",input("time",s.end));
+    var ro=field(sh,"Station",select(ROLES.map(function(r){return[r,r]}),s.role||"Bartender"));
+    var who=field(sh,"Who",select([["","Open shift (anyone can pick up)"]].concat(S.crew.slice().sort(function(x,y){return x.name.localeCompare(y.name)}).map(function(c){return[c.id,c.name+(c.role?" · "+c.role:"")]})),s.crewId||""));
+    var no=field(sh,"Note",input("text",s.note||""));no.maxLength=140;no.placeholder="Private party, patio, close…";
+    var r=el("div","row");r.style.marginTop="16px";
+    var ok=el("button","btn p",isNew?"Post shift":"Save");
+    ok.onclick=function(){if(!d.value||!st.value||!en.value)return;
+      var body={date:d.value,start:st.value,end:en.value,role:ro.value,crewId:who.value,note:no.value.trim()};
+      ok.disabled=true;
+      var p=isNew?S.db.collection("shifts").add(body):S.db.doc("shifts/"+s.id).set(body);
+      p.then(function(){S.day=body.date;S.week=monday(parse(body.date));closeSheet();banner("");render()}).catch(function(e){closeSheet();fail(e)})};
+    r.appendChild(ok);
+    if(!isNew){var del=el("button","btn d","Delete");del.onclick=function(){S.db.doc("shifts/"+s.id).delete().then(closeSheet).catch(function(e){closeSheet();fail(e)})};r.appendChild(del)}
+    var c=el("button","btn","Cancel");c.onclick=closeSheet;r.appendChild(c);sh.appendChild(r);
+  });
+}
+function crewSheet(){openSheet(function(sh){
+  sh.appendChild(el("h3",null,"Add crew member"));
+  var n=field(sh,"Name",input("text",""));n.maxLength=40;n.placeholder="First name works";
+  var ro=field(sh,"Usual station",select(ROLES.map(function(r){return[r,r]}),"Bartender"));
+  var r=el("div","row");r.style.marginTop="16px";var ok=el("button","btn p","Add");
+  ok.onclick=function(){var v=n.value.trim();if(!v){n.focus();return}ok.disabled=true;
+    S.db.collection("crew").add({name:v,role:ro.value}).then(closeSheet).catch(function(e){closeSheet();fail(e)})};
+  var c=el("button","btn","Cancel");c.onclick=closeSheet;r.appendChild(ok);r.appendChild(c);sh.appendChild(r)})}
+function linkSheet(){openSheet(function(sh){
+  sh.appendChild(el("h3",null,"Add a game link"));
+  var n=field(sh,"Label",input("text",""));n.maxLength=50;n.placeholder="Arcade, Open World, Store…";
+  var u=field(sh,"Web address",input("url","https://piratesofybor.com/"));
+  var r=el("div","row");r.style.marginTop="16px";var ok=el("button","btn p","Add link");
+  ok.onclick=function(){var l=n.value.trim(),v=u.value.trim();if(!l||!/^https:\/\/[^\s]+$/i.test(v)){u.focus();return}ok.disabled=true;
+    S.db.collection("links").add({label:l,url:v,ts:Date.now()}).then(closeSheet).catch(function(e){closeSheet();fail(e)})};
+  var c=el("button","btn","Cancel");c.onclick=closeSheet;r.appendChild(ok);r.appendChild(c);sh.appendChild(r)})}
+
+/* ---------- writes ---------- */
+function save(id,patch){S.db.doc("shifts/"+id).update(patch).then(function(){banner("")}).catch(fail)}
+function setMe(id){S.me=id;try{localStorage.setItem("grotto-me",id)}catch(e){}
+  if(S.db&&S.uid)S.db.doc("data/users/"+S.uid+"/profile").set({crewId:id}).catch(function(){});render()}
+function removeCrew(id){var mine=S.shifts.filter(function(s){return s.crewId===id});
+  var p=Promise.resolve();mine.forEach(function(s){p=p.then(function(){return S.db.doc("shifts/"+s.id).update({crewId:""})})});
+  p.then(function(){return S.db.doc("crew/"+id).delete()}).catch(fail)}
+$("addShift").onclick=function(){shiftSheet(null)};
+$("addCrew").onclick=crewSheet;$("addLink").onclick=linkSheet;
+$("wkPrev").onclick=function(){S.week=addDays(S.week,-7);S.day=iso(S.week);render()};
+$("wkNext").onclick=function(){S.week=addDays(S.week,7);S.day=iso(S.week);render()};
+$("sendForm").addEventListener("submit",function(e){e.preventDefault();var i=$("msgIn"),v=i.value.trim();if(!v||!S.db)return;
+  i.value="";S.db.collection("chat").add({uid:S.uid||"",text:v,chan:S.chan,ts:Date.now()}).then(function(){banner("");setTimeout(function(){window.scrollTo(0,document.body.scrollHeight)},60)}).catch(function(err){i.value=v;fail(err)})});
+
+/* ---------- data ---------- */
+function rows(snap){return snap.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o})}
+function names(){if(!S.user||!S.user.profiles)return;var ids={};S.chat.forEach(function(m){if(m.uid)ids[m.uid]=1});ids=Object.keys(ids);if(!ids.length)return;
+  S.user.profiles(ids).then(function(ps){ids.forEach(function(id){if(ps&&ps[id]&&ps[id].name)S.names[id]=ps[id].name});renderChat()}).catch(function(){})}
+function start(){
+  try{S.me=localStorage.getItem("grotto-me")}catch(e){}
+  route();render();
+  if(!window.claude||!window.claude.use){S.loaded=true;banner("Open this page from Claude to load the live schedule and chat.");render();return}
+  var timer=setTimeout(function(){if(!S.loaded)banner("The schedule can't be reached yet. Still trying…")},10000);
+  function got(){if(!S.loaded){S.loaded=true}clearTimeout(timer);if($("banner").textContent.indexOf("can't be reached")>=0)banner("")}
+  function dead(){clearTimeout(timer);S.loaded=true;banner("Lost the connection to the schedule. Close and reopen the page to reconnect.");render()}
+  Promise.all([window.claude.use("db"),window.claude.use("user")]).then(function(r){
+    S.db=r[0];S.user=r[1];
+    if(!S.db){clearTimeout(timer);S.loaded=true;banner("Sign in to Claude to see the live schedule and chat.");render();return}
+    var pre=[];
+    if(S.user){pre.push(Promise.resolve(S.user.id&&S.user.id()).then(function(id){S.uid=id||null}).catch(function(){}));
+      pre.push(Promise.resolve(S.user.can&&S.user.can("data.write")).then(function(v){if(v===false)S.canWrite=false}).catch(function(){}))}
+    Promise.all(pre).then(function(){
+      S.db.collection("crew").onSnapshot(function(s){S.crew=rows(s);got();render()},dead);
+      S.db.collection("shifts").onSnapshot(function(s){S.shifts=rows(s);got();render()},dead);
+      S.db.collection("links").orderBy("ts").onSnapshot(function(s){S.links=rows(s);render()},function(){});
+      S.db.collection("chat").orderBy("ts","desc").limit(200).onSnapshot(function(s){S.chat=rows(s);renderChat();names()},function(){});
+      if(S.uid)S.db.doc("data/users/"+S.uid+"/profile").get().then(function(d){if(d.exists&&d.data().crewId){S.me=d.data().crewId;render()}}).catch(function(){});
+      render();
+    });
+  }).catch(function(){clearTimeout(timer);S.loaded=true;banner("Couldn't load the live schedule.");render()});
+}
+start();
+})();
+</script>
+</body>
+</html>
