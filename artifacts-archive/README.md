@@ -2,7 +2,7 @@
 
 Copies of the Claude artifacts built for Pirates of Ybor, saved 2026-11-29. This branch is an archive only; the live site is published from `main`.
 
-## Archived here (66 artifacts)
+## Archived here (67 artifacts)
 
 Open any folder's `index.html` in a browser to run it.
 
@@ -66,7 +66,9 @@ Also archived: `docs/` (3 short docs as Markdown), 8 `design-*` folders and `sli
 
 `pirates-of-ybor-package-272d1cde` holds every build from before Nov 2 (39 pages); its `versions/hub-oct29` page is over the size limit and is not included.
 
-## Not copied yet (20 artifacts)
+`schiller-family-and-friends-album-0c8ae7e8` holds the album page and its 27 scenery photos (sunsets, beaches, pavers, poster). The 12 photos showing people were left out on purpose, so those tiles appear blank.
+
+## Not copied yet (19 artifacts)
 
 These still live as artifacts in Claude (links open for the owner only).
 
@@ -79,7 +81,6 @@ These still live as artifacts in Claude (links open for the owner only).
 | Pirates of Ybor, Nov 2 | https://claude.ai/artifact/4qAXFAiWJPEgfGw7k8RxZF |
 | Pirates of Ybor, Oct 31 | https://claude.ai/artifact/NmotHtvnXzqdKHBPMEzMZi |
 | Pirates of Ybor Hub | https://claude.ai/artifact/HQN7LSN4QdR87Czho2docX |
-| Schiller Family & Friends Album | https://claude.ai/artifact/2YqDAs4jXiQNUcUYNnMfpj |
 | Dashboard: Plank Bar Event Costs | https://claude.ai/artifact/UJgptfL5c5A87AZuQrVsa6 |
 | Dashboard: Pirates of Ybor Progress Tracker | https://claude.ai/artifact/GyKNWdNjszJnJqiamuzKBy |
 | Doc: Adam & Eve, Season Three: East of Eden, Scripts | https://claude.ai/artifact/5R2kctY6LRjW6o5epkZJKu |
