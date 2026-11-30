@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picture Plunder — The Pirates of Ybor</title><link rel="stylesheet" href="assets/site.css">
+<style>
+/* Picture Plunder © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy */
+.pl-hero{padding:26px 0 10px;text-align:center}
+.pl-logo{width:min(250px,62%);border-radius:14px;border:2px solid var(--gold);box-shadow:0 0 34px rgba(217,169,68,.35);display:block;margin:0 auto 12px}
+.pl-banner{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(232,184,74,.35);margin:0 0 14px;background:#0b0e14 url("assets/pirates-of-ybor-treasure-ship.webp") center/cover}
+.pl-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,20,.35),rgba(11,14,20,.9))}
+.pl-banner>div{position:relative;padding:22px 16px}
+.pl-banner h1{margin:0 0 6px;font-size:clamp(1.9rem,8vw,3.2rem);color:var(--gold2);text-shadow:0 2px 18px #000}
+.pl-banner p{margin:0 auto;max-width:640px;color:var(--fog)}
+.pl-badge{width:min(300px,80%);display:block;margin:12px auto 0}
+.pl-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.pl-tabs button{font:inherit;font-weight:bold;padding:10px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer;min-height:44px}
+.pl-tabs button[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1d05}
+.pl-view{display:none}.pl-view.on{display:block}
+.pl-board{background:#0d1a26 url("world/waternormals.jpg") center/420px;background-blend-mode:multiply;border-radius:12px;padding:10px;border:1px solid rgba(232,184,74,.3)}
+.pl-opts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.pl-opts .btn{padding:8px 12px;font-size:.95rem}
+.pl-opts .btn.ghost[aria-pressed="true"]{background:rgba(217,169,68,.25)}
+.pl-msg{text-align:center;min-height:1.5em;color:var(--gold2);font-weight:bold;margin:8px 0}
+.pl-progress{height:14px;border-radius:999px;background:var(--panel2);overflow:hidden;margin:8px 0 14px;border:1px solid rgba(232,184,74,.3)}
+.pl-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rum),var(--gold2));transition:width .5s}
+/* album */
+.pl-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.pl-shot{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid rgba(232,184,74,.3);background:#111;cursor:pointer;padding:0;font:inherit;color:inherit}
+.pl-shot img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.16) blur(5px) saturate(0);transition:filter .6s}
+.pl-shot.got{border-color:var(--gold)}
+.pl-shot.got img{filter:none}
+.pl-shot b{position:absolute;left:0;right:0;bottom:0;font-size:.68rem;line-height:1.15;padding:10px 4px 4px;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent);color:var(--fog);text-align:center}
+.pl-shot:not(.got)::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;color:var(--gold);font-weight:bold;padding-bottom:14px}
+/* match */
+.pl-cards{display:grid;gap:7px;max-width:640px;margin:0 auto}
+.pl-cardm{aspect-ratio:3/4;perspective:700px;border:0;background:none;padding:0;cursor:pointer}
+.pl-cardm span{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .4s}
+.pl-cardm.up span{transform:rotateY(180deg)}
+.pl-cardm i{position:absolute;inset:0;border-radius:8px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--gold);background:#000 center/cover no-repeat}
+.pl-cardm i.back{background-image:url("assets/gaspars-logo.jpg");background-size:contain}
+.pl-cardm i.face{transform:rotateY(180deg)}
+.pl-cardm.done i.face{box-shadow:0 0 14px var(--gold2);border-color:#fff3c4}
+/* puzzle */
+.pl-puz{display:grid;gap:2px;margin:0 auto;background:#000;border:3px solid var(--gold);border-radius:8px;overflow:hidden;position:relative}
+.pl-tile{border:0;padding:0;cursor:pointer;background-repeat:no-repeat;outline:0;min-width:0;min-height:0}
+.pl-tile.sel{box-shadow:inset 0 0 0 4px #fff3c4;filter:brightness(1.25)}
+.pl-tile.ok{cursor:default}
+.pl-puz.peek::after{content:"";position:absolute;inset:0;background:var(--pic) center/100% 100%}
+.pl-puz.solved{gap:0}
+/* spyglass */
+.pl-spy{width:min(300px,78vw);aspect-ratio:1;border-radius:50%;margin:6px auto 12px;border:8px solid #6b4a1a;box-shadow:0 0 0 3px var(--gold),0 0 40px rgba(0,0,0,.8),inset 0 0 40px rgba(0,0,0,.8);background:#000 no-repeat;transition:background-size .25s linear}
+.pl-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto}
+.pl-pick button{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:2px solid var(--gold);padding:0;cursor:pointer;background:#000;font:inherit;color:var(--fog)}
+.pl-pick img{width:100%;height:100%;object-fit:cover;display:block}
+.pl-pick b{position:absolute;left:0;right:0;bottom:0;padding:12px 4px 4px;font-size:.8rem;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent)}
+.pl-pick button.right{border-color:#5fd38a;box-shadow:0 0 18px #5fd38a}
+.pl-pick button.wrong{border-color:var(--ember);opacity:.45}
+.pl-timer{height:8px;border-radius:999px;background:var(--panel2);overflow:hidden;max-width:520px;margin:0 auto 12px}
+.pl-timer i{display:block;height:100%;width:100%;background:var(--gold)}
+/* viewer */
+.pl-look{position:fixed;inset:0;z-index:400;background:rgba(5,6,9,.94);display:none;place-items:center;padding:16px}
+.pl-look.on{display:grid}
+.pl-look figure{margin:0;text-align:center;max-width:100%}
+.pl-look img{max-width:100%;max-height:68vh;border:3px solid var(--gold);border-radius:10px}
+.pl-look figcaption{color:var(--gold2);font-weight:bold;margin:10px 0}
+@media (prefers-reduced-motion:reduce){.pl-cardm span,.pl-shot img,.pl-progress i{transition:none}}
+</style></head>
+<body>
+<main class="wrap">
+  <section class="pl-hero">
+    <img class="pl-logo" src="assets/gaspars-logo.jpg" alt="Gaspar's Grotto, notorious pirate bar, Ybor City Florida">
+    <div class="pl-banner"><div>
+      <h1>🏴‍☠️ Picture Plunder</h1>
+      <p>Thirty pictures from the ship are locked in Gaspar's album. Win them back three ways: match them, piece them together, or spot them through the spyglass.</p>
+      <img class="pl-badge" src="assets/brand-watermark.png" alt="Pops and Pippy, Pirates of Ybor">
+    </div></div>
+  </section>
+
+  <section class="panel">
+    <div class="hud"><span class="stat" id="plGot">Plundered: 0 / 30</span><span class="stat" id="plRank">Rank: Stowaway</span><span class="stat" id="plWins">Wins: 0</span></div>
+    <div class="pl-progress" role="progressbar" aria-label="Album progress" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="plBarWrap"><i id="plBar"></i></div>
+    <div class="pl-tabs" role="tablist">
+      <button role="tab" data-v="album" aria-selected="true">📖 Album</button>
+      <button role="tab" data-v="match" aria-selected="false">🃏 Match</button>
+      <button role="tab" data-v="puzzle" aria-selected="false">🧩 Puzzle</button>
+      <button role="tab" data-v="spy" aria-selected="false">🔭 Spyglass</button>
+    </div>
+
+    <div class="pl-view on" id="v-album">
+      <p class="pl-msg" id="albumMsg">Tap a plundered picture to see it. Tap a locked one to win it in the puzzle.</p>
+      <div class="pl-album" id="album"></div>
+      <p style="text-align:center;margin-top:16px"><button class="btn ghost" id="resetAlbum" type="button">Start a new voyage</button></p>
+    </div>
+
+    <div class="pl-view" id="v-match">
+      <div class="pl-opts" id="matchOpts">
+        <button class="btn ghost" type="button" data-n="6" aria-pressed="true">Deckhand · 6 pairs</button>
+        <button class="btn ghost" type="button" data-n="10" aria-pressed="false">Mate · 10 pairs</button>
+        <button class="btn ghost" type="button" data-n="15" aria-pressed="false">Captain · 15 pairs</button>
+      </div>
+      <div class="hud"><span class="stat" id="mMoves">Moves: 0</span><span class="stat" id="mPairs">Pairs: 0 / 6</span><span class="stat" id="mTime">Time: 0s</span></div>
+      <p class="pl-msg" id="mMsg">Flip two cards. Every pair you find goes in the album.</p>
+      <div class="pl-board"><div class="pl-cards" id="cards"></div></div>
+      <p style="text-align:center;margin-top:14px"><button class="btn" id="mNew" type="button">Deal again</button></p>
+    </div>
+
+    <div class="pl-view" id="v-puzzle">
+      <div class="pl-opts" id="puzOpts">
+        <button class="btn ghost" type="button" data-n="3" aria-pressed="true">3 × 3</button>
+        <button class="btn ghost" type="button" data-n="4" aria-pressed="false">4 × 4</button>
+        <button class="btn ghost" type="button" data-n="5" aria-pressed="false">5 × 5</button>
+      </div>
+      <div class="hud"><span class="stat" id="pName">Picture</span><span class="stat" id="pMoves">Swaps: 0</span></div>
+      <p class="pl-msg" id="pMsg">Tap two tiles to swap them. Put the picture back together.</p>
+      <div class="pl-board"><div class="pl-puz" id="puz"></div></div>
+      <p style="text-align:center;margin-top:14px"><button class="btn ghost" id="pPeek" type="button">👁 Peek</button> <button class="btn" id="pNew" type="button">Next picture</button></p>
+    </div>
+
+    <div class="pl-view" id="v-spy">
+      <div class="hud"><span class="stat" id="sRound">Round: 0 / 8</span><span class="stat" id="sScore">Score: 0</span><span class="stat" id="sBest">Best: 0</span></div>
+      <p class="pl-msg" id="sMsg">Which picture is in the spyglass? It zooms out as the clock runs.</p>
+      <div class="pl-board">
+        <div class="pl-spy" id="spy" role="img" aria-label="Zoomed-in part of a mystery picture"></div>
+        <div class="pl-timer"><i id="sTimer"></i></div>
+        <div class="pl-pick" id="pick"></div>
+      </div>
+      <p style="text-align:center;margin-top:14px"><button class="btn" id="sNew" type="button">Start spyglass run</button></p>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top:16px">
+    <h2>How to win</h2>
+    <p>Plunder all 30 pictures to fill the album and take the Captain's Chest of 250 doubloons. Match pairs, solved puzzles and correct spyglass calls each unlock a picture. Wins pay doubloons into the same purse as every other game on the ship. Progress is kept on this device.</p>
+  </section>
+</main>
+
+<div class="pl-look" id="look" role="dialog" aria-modal="true" aria-label="Picture viewer"><figure><img id="lookImg" alt=""><figcaption id="lookCap"></figcaption><button class="btn" id="lookClose" type="button">Close</button></figure></div>
+
+<script src="assets/site.js"></script>
+<script>
+(function(){
+"use strict";
+var P=[
+ ["assets/gaspars-logo.jpg","Gaspar's Grotto Logo"],
+ ["assets/brand-watermark.png","Pops ♥ Pippy Badge"],
+ ["assets/pops-pippy-official.jpg","Pops & Pippy Official"],
+ ["assets/crew/pops-pippy-poster-2.jpg","Legends of the High Seas"],
+ ["assets/pirates-of-ybor-treasure-ship.jpg","The Treasure Ship"],
+ ["assets/crew/pippy.jpg","Pippy"],
+ ["assets/crew/pippy-pool.jpg","Pippy at the Pool"],
+ ["assets/crew/pirate.jpg","The Pirate"],
+ ["assets/crew/grotto-bar.jpg","The Grotto Bar"],
+ ["assets/crew/grotto-crew.jpg","The Grotto Crew"],
+ ["assets/crew/jazz-1.jpg","Jazz Night"],
+ ["assets/crew/jazz-2.jpg","Jazz Night Encore"],
+ ["assets/crew/party.jpg","Party Table"],
+ ["assets/crew/studio.jpg","The Painter's Studio"],
+ ["assets/waldo-painting.jpg","Waldo Nahuel Painting"],
+ ["assets/crew/stephania.jpg","Stephania"],
+ ["assets/jen.jpg","Jen"],
+ ["assets/crew/crew-1.jpg","Crew Photo 1"],
+ ["assets/crew/crew-2.jpg","Crew Photo 2"],
+ ["assets/crew/crew-3.jpg","Crew Photo 3"],
+ ["assets/crew/crew-4.jpg","Crew Photo 4"],
+ ["assets/crew/crew-5.jpg","Crew Photo 5"],
+ ["assets/crew/crew-6.jpg","Crew Photo 6"],
+ ["assets/crew/crew-7.jpg","Crew Photo 7"],
+ ["assets/clips/courtyard.jpg","Courtyard Stage"],
+ ["assets/clips/stage.jpg","On Stage"],
+ ["assets/clips/crew-pose-1.jpg","Crew Pose"],
+ ["assets/clips/crew-pose-2.jpg","Crew Lineup"],
+ ["gallery/lane.jpg","The Lane"],
+ ["gallery/street.jpg","The Street"]
+];
+var N=P.length,$=function(id){return document.getElementById(id);};
+/* shared purse and fanfare from site.js, safe if it is missing */
+function earn(n,why){try{window.PY.earn(n,why);}catch(e){}}
+function party(n){try{window.PY.celebrate(n);}catch(e){}}
+function coin(){try{window.PY.coin();}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a;}
+
+var got=load("py_plunder_got",[]).filter(function(i){return i>=0&&i<N;});
+var wins=load("py_plunder_wins",0)||0,chest=load("py_plunder_chest",false);
+var RANKS=[[0,"Stowaway"],[5,"Deckhand"],[12,"Mate"],[20,"Quartermaster"],[27,"First Mate"],[30,"Captain of the Album"]];
+
+/* pictures not yet plundered first, so every game moves the album forward */
+function pickPics(n){var a=shuffle(range(N).filter(function(i){return got.indexOf(i)<0;})),b=shuffle(got.slice());return a.concat(b).slice(0,n);}
+
+function hud(){
+  $("plGot").textContent="Plundered: "+got.length+" / "+N;
+  var r=RANKS[0][1];RANKS.forEach(function(x){if(got.length>=x[0])r=x[1];});
+  $("plRank").textContent="Rank: "+r;$("plWins").textContent="Wins: "+wins;
+  $("plBar").style.width=(got.length/N*100)+"%";$("plBarWrap").setAttribute("aria-valuenow",got.length);
+}
+function plunder(i){
+  if(got.indexOf(i)>=0)return false;
+  got.push(i);save("py_plunder_got",got);
+  var s=document.querySelector('.pl-shot[data-i="'+i+'"]');if(s)s.classList.add("got");
+  hud();
+  if(got.length===N&&!chest){chest=true;save("py_plunder_chest",true);setTimeout(function(){party(250);$("albumMsg").textContent="☠ The album is full. The Captain's Chest is yours: 250 doubloons!";show("album");},900);}
+  return true;
+}
+function win(n){wins++;save("py_plunder_wins",wins);hud();party(n);}
+
+/* ---------- tabs ---------- */
+var tabs=[].slice.call(document.querySelectorAll(".pl-tabs button"));
+function show(v){
+  tabs.forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.v===v));});
+  ["album","match","puzzle","spy"].forEach(function(k){$("v-"+k).classList.toggle("on",k===v);});
+  if(v!=="spy")spyStop();
+  if(v==="match"&&!deck.length)deal();
+  if(v==="puzzle"){if(pIdx<0)newPuzzle();else sizePuzzle();}
+}
+tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.v);});});
+
+/* ---------- album ---------- */
+function buildAlbum(){
+  var h="";P.forEach(function(p,i){h+='<button type="button" class="pl-shot'+(got.indexOf(i)>=0?" got":"")+'" data-i="'+i+'"><img loading="lazy" src="'+p[0]+'" alt=""><b></b></button>';});
+  $("album").innerHTML=h;
+  [].forEach.call($("album").children,function(s){
+    var i=+s.dataset.i;s.querySelector("b").textContent=P[i][1];s.setAttribute("aria-label",P[i][1]);
+    s.addEventListener("click",function(){
+      if(s.classList.contains("got")){$("lookImg").src=P[i][0];$("lookImg").alt=P[i][1];$("lookCap").textContent=P[i][1];$("look").classList.add("on");}
+      else{newPuzzle(i);show("puzzle");}
+    });
+  });
+}
+$("lookClose").addEventListener("click",function(){$("look").classList.remove("on");});
+$("look").addEventListener("click",function(e){if(e.target===$("look"))$("look").classList.remove("on");});
+var resetArmed=false;
+$("resetAlbum").addEventListener("click",function(){
+  if(!resetArmed){resetArmed=true;this.textContent="Tap again to lock every picture";var b=this;setTimeout(function(){resetArmed=false;b.textContent="Start a new voyage";},3500);return;}
+  resetArmed=false;this.textContent="Start a new voyage";got=[];chest=false;save("py_plunder_got",got);save("py_plunder_chest",false);buildAlbum();hud();
+  $("albumMsg").textContent="A new voyage. All thirty pictures are locked again.";
+});
+
+/* ---------- match ---------- */
+var pairs=6,deck=[],open=[],lock=false,moves=0,found=0,mT0=0,mTick=null;
+function opt(boxId,cb){[].forEach.call($(boxId).children,function(b){b.addEventListener("click",function(){[].forEach.call($(boxId).children,function(x){x.setAttribute("aria-pressed",String(x===b));});cb(+b.dataset.n);});});}
+opt("matchOpts",function(n){pairs=n;deal();});
+function mHud(){$("mMoves").textContent="Moves: "+moves;$("mPairs").textContent="Pairs: "+found+" / "+pairs;}
+function deal(){
+  var ids=pickPics(pairs);deck=shuffle(ids.concat(ids));open=[];lock=false;moves=0;found=0;clearInterval(mTick);mT0=0;$("mTime").textContent="Time: 0s";
+  var box=$("cards");box.style.gridTemplateColumns="repeat("+(pairs===6?4:5)+",1fr)";box.innerHTML="";
+  deck.forEach(function(id,k){
+    var c=document.createElement("button");c.type="button";c.className="pl-cardm";c.setAttribute("aria-label","Card "+(k+1)+", face down");
+    c.innerHTML='<span><i class="back"></i><i class="face"></i></span>';c.querySelector(".face").style.backgroundImage='url("'+P[id][0]+'")';
+    c.addEventListener("click",function(){flip(c,id,k);});box.appendChild(c);
+  });
+  mHud();$("mMsg").textContent="Flip two cards. Every pair you find goes in the album.";
+}
+function flip(c,id,k){
+  if(lock||c.classList.contains("up"))return;
+  if(!mT0){mT0=Date.now();mTick=setInterval(function(){$("mTime").textContent="Time: "+Math.round((Date.now()-mT0)/1000)+"s";},500);}
+  c.classList.add("up");c.setAttribute("aria-label","Card "+(k+1)+": "+P[id][1]);open.push({c:c,id:id,k:k});
+  if(open.length<2)return;
+  moves++;var a=open[0],b=open[1];open=[];
+  if(a.id===b.id){
+    a.c.classList.add("done");b.c.classList.add("done");found++;coin();
+    var fresh=plunder(a.id);$("mMsg").textContent=(fresh?"Plundered: ":"Matched: ")+P[a.id][1];
+    if(found===pairs){clearInterval(mTick);var secs=Math.round((Date.now()-mT0)/1000),pay=pairs*3+(moves<=pairs*2?15:0);
+      setTimeout(function(){$("mMsg").textContent="☠ Board cleared in "+moves+" moves and "+secs+"s. "+pay+" doubloons!";win(pay);},500);}
+  }else{
+    lock=true;setTimeout(function(){[a,b].forEach(function(o){o.c.classList.remove("up");o.c.setAttribute("aria-label","Card "+(o.k+1)+", face down");});lock=false;},850);
+  }
+  mHud();
+}
+$("mNew").addEventListener("click",deal);
+
+/* ---------- puzzle ---------- */
+var pSize=3,pIdx=-1,pOrder=[],pSel=-1,pSwaps=0,pDone=false,pRatio=1;
+opt("puzOpts",function(n){pSize=n;newPuzzle(pIdx<0?undefined:pIdx);});
+function sizePuzzle(){
+  var board=$("puz"),avail=board.parentNode.clientWidth-20;if(avail<=0)return;
+  var maxH=Math.max(260,window.innerHeight*0.62),w=Math.min(avail,560,maxH*pRatio);
+  board.style.width=Math.round(w)+"px";board.style.height=Math.round(w/pRatio)+"px";
+}
+function newPuzzle(i){
+  pIdx=(typeof i==="number")?i:pickPics(1)[0];pSel=-1;pSwaps=0;pDone=false;
+  $("pName").textContent=P[pIdx][1];$("pMoves").textContent="Swaps: 0";$("pMsg").textContent="Tap two tiles to swap them. Put the picture back together.";
+  var img=new Image(),mine=pIdx;
+  img.onload=function(){if(mine!==pIdx)return;pRatio=img.naturalWidth/img.naturalHeight||1;drawPuzzle(true);};
+  img.onerror=function(){if(mine!==pIdx)return;pRatio=1;drawPuzzle(true);};
+  img.src=P[pIdx][0];
+}
+function drawPuzzle(fresh){
+  var n=pSize,board=$("puz");
+  if(fresh){do{pOrder=shuffle(range(n*n));}while(pOrder.every(function(v,k){return v===k;}));}
+  board.className="pl-puz";board.style.setProperty("--pic",'url("'+P[pIdx][0]+'")');
+  board.style.gridTemplateColumns="repeat("+n+",1fr)";board.style.gridTemplateRows="repeat("+n+",1fr)";board.innerHTML="";sizePuzzle();
+  pOrder.forEach(function(piece,slot){
+    var t=document.createElement("button");t.type="button";t.className="pl-tile"+(slot===pSel?" sel":"");
+    var r=Math.floor(piece/n),c=piece%n;
+    t.style.backgroundImage='url("'+P[pIdx][0]+'")';t.style.backgroundSize=(n*100)+"% "+(n*100)+"%";
+    t.style.backgroundPosition=(c/(n-1)*100)+"% "+(r/(n-1)*100)+"%";
+    t.setAttribute("aria-label","Tile "+(slot+1)+(piece===slot?", in place":""));
+    t.addEventListener("click",function(){tapTile(slot);});board.appendChild(t);
+  });
+}
+function tapTile(slot){
+  if(pDone)return;
+  if(pSel<0){pSel=slot;drawPuzzle();return;}
+  if(pSel===slot){pSel=-1;drawPuzzle();return;}
+  var t=pOrder[pSel];pOrder[pSel]=pOrder[slot];pOrder[slot]=t;pSel=-1;pSwaps++;$("pMoves").textContent="Swaps: "+pSwaps;try{window.PY.knock();}catch(e){}
+  drawPuzzle();
+  if(pOrder.every(function(v,k){return v===k;})){
+    pDone=true;$("puz").classList.add("solved");var fresh=plunder(pIdx),pay=pSize*pSize+(fresh?5:0);
+    $("pMsg").textContent="☠ "+P[pIdx][1]+" restored in "+pSwaps+" swaps. "+pay+" doubloons!";win(pay);
+  }
+}
+$("pNew").addEventListener("click",function(){newPuzzle();});
+$("pPeek").addEventListener("click",function(){var b=$("puz");b.classList.add("peek");setTimeout(function(){b.classList.remove("peek");},1200);});
+window.addEventListener("resize",function(){if($("v-puzzle").classList.contains("on"))sizePuzzle();});
+
+/* ---------- spyglass ---------- */
+var ROUNDS=8,SECS=12,sQueue=[],sRound=0,sScore=0,sAns=-1,sT0=0,sRaf=0,sLive=false,sBest=load("py_plunder_spy",0)||0;
+function sHud(){$("sRound").textContent="Round: "+sRound+" / "+ROUNDS;$("sScore").textContent="Score: "+sScore;$("sBest").textContent="Best: "+sBest;}
+function spyStop(){sLive=false;cancelAnimationFrame(sRaf);}
+function spyStart(){sQueue=pickPics(ROUNDS);sRound=0;sScore=0;$("sNew").textContent="Restart run";spyNext();}
+function spyNext(){
+  if(sRound>=ROUNDS){spyStop();$("pick").innerHTML="";$("spy").style.backgroundImage="none";
+    if(sScore>sBest){sBest=sScore;save("py_plunder_spy",sBest);}sHud();
+    var pay=Math.round(sScore/10);$("sMsg").textContent="☠ Run over. Score "+sScore+". "+pay+" doubloons!";$("sNew").textContent="Start spyglass run";
+    if(pay>0)win(pay);return;}
+  sAns=sQueue[sRound];sRound++;sHud();$("sMsg").textContent="Which picture is in the spyglass?";
+  var spy=$("spy");spy.style.backgroundImage='url("'+P[sAns][0]+'")';
+  spy.style.backgroundPosition=(15+Math.random()*70)+"% "+(15+Math.random()*70)+"%";
+  var others=shuffle(range(N).filter(function(i){return i!==sAns;})).slice(0,3),choices=shuffle(others.concat([sAns]));
+  var box=$("pick");box.innerHTML="";
+  choices.forEach(function(i){
+    var b=document.createElement("button");b.type="button";b.dataset.i=i;b.innerHTML='<img src="'+P[i][0]+'" alt=""><b></b>';b.querySelector("b").textContent=P[i][1];b.setAttribute("aria-label",P[i][1]);
+    b.addEventListener("click",function(){spyAnswer(i);});box.appendChild(b);
+  });
+  sT0=performance.now();sLive=true;cancelAnimationFrame(sRaf);sRaf=requestAnimationFrame(spyTick);
+}
+function spyTick(now){
+  if(!sLive)return;var f=Math.min(1,(now-sT0)/(SECS*1000));
+  $("spy").style.backgroundSize=Math.round(700-f*480)+"%";$("sTimer").style.width=((1-f)*100)+"%";
+  if(f>=1){spyAnswer(-1);return;}sRaf=requestAnimationFrame(spyTick);
+}
+function spyAnswer(i){
+  if(!sLive)return;sLive=false;cancelAnimationFrame(sRaf);
+  var f=Math.min(1,(performance.now()-sT0)/(SECS*1000));
+  [].forEach.call($("pick").children,function(b){var k=+b.dataset.i;b.disabled=true;b.classList.add(k===sAns?"right":"wrong");});
+  $("spy").style.backgroundSize="cover";$("spy").style.backgroundPosition="center";
+  if(i===sAns){var pts=Math.round(100-f*70);sScore+=pts;coin();var fresh=plunder(sAns);$("sMsg").textContent="Aye! "+P[sAns][1]+" · +"+pts+(fresh?" · plundered":"");}
+  else{$("sMsg").textContent=(i<0?"Out of time. ":"Nay. ")+"It was "+P[sAns][1]+".";}
+  sHud();setTimeout(spyNext,1500);
+}
+$("sNew").addEventListener("click",spyStart);
+
+buildAlbum();hud();sHud();
+})();
+</script>
+</body></html>

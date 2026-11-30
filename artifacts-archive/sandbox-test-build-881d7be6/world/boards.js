@@ -1,0 +1,32 @@
+/* Billboard art for the open world and the Ybor System. Every board is drawn here from the game's own
+   artwork and words, so the same eight designs can hang on Ybor Cay and float in space.
+   © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy */
+import * as THREE from './three.js';
+const W=1024,H=512,COPY='© 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy';
+const F=(px,wt=900)=>`${wt} ${px}px "Arial Narrow","Helvetica Neue",Arial,sans-serif`;
+function base(x,c0,c1){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,c0);g.addColorStop(1,c1);x.fillStyle=g;x.fillRect(0,0,W,H)}
+function stars(x,n=160){for(let i=0;i<n;i++){x.fillStyle=`rgba(255,${220+Math.random()*35|0},${180+Math.random()*75|0},${.3+Math.random()*.7})`;const s=Math.random()<.1?3:1.5;x.fillRect(Math.random()*W,Math.random()*H*.8,s,s)}}
+function head(x,t,y,px,col,glow){x.font=F(px);x.textAlign='center';x.textBaseline='middle';x.shadowColor=glow||col;x.shadowBlur=26;x.fillStyle=col;x.fillText(t,W/2,y,W-70);x.shadowBlur=0}
+function sub(x,t,y,col='#fff',px=44){x.font=F(px,700);x.textAlign='center';x.textBaseline='middle';x.fillStyle=col;x.fillText(t,W/2,y,W-90)}
+function foot(x,tag){x.fillStyle='rgba(0,0,0,.62)';x.fillRect(0,H-58,W,58);x.font=F(26,700);x.textAlign='left';x.textBaseline='middle';x.fillStyle='#ffd27a';x.fillText(tag,24,H-29,W*.46);x.font=F(18,500);x.textAlign='right';x.fillStyle='#e9d9b0';x.fillText(COPY,W-20,H-29,W*.48);
+ x.strokeStyle='#ffd27a';x.lineWidth=8;x.strokeRect(4,4,W-8,H-8)}
+function cover(x,img,dx,dy,dw,dh,fy=.3){const s=Math.max(dw/img.width,dh/img.height),sw=dw/s,sh=dh/s;x.drawImage(img,(img.width-sw)/2,(img.height-sh)*fy,sw,sh,dx,dy,dw,dh)}
+const DESIGNS=[
+ {img:'pops-pippy-official.jpg',draw(x,im){base(x,'#2a0d12','#0e0f18');if(im){cover(x,im,0,0,W*.5,H,.12);const g=x.createLinearGradient(W*.36,0,W*.56,0);g.addColorStop(0,'rgba(14,15,24,0)');g.addColorStop(1,'#12101a');x.fillStyle=g;x.fillRect(W*.36,0,W*.2,H)}
+  x.save();x.translate(W*.24,0);head(x,'POPS & PIPPY',150,84,'#ffd27a','#ff9a2a');sub(x,'LEGENDS OF THE HIGH SEAS',238,'#fff',40);sub(x,'PLAY FREE TONIGHT',318,'#5ef2ff',52);x.restore();foot(x,'THE PIRATES OF YBOR')}},
+ {draw(x){base(x,'#05060d','#1a0a2e');stars(x);const cx=W*.5,cy=H*.44;for(let i=1;i<7;i++){x.strokeStyle=['#ffd27a','#5ef2ff','#ff7fd0','#8dff8a','#ff9a4a','#b08cff'][i-1];x.globalAlpha=.75;x.lineWidth=3;x.beginPath();x.ellipse(cx,cy,70+i*72,16+i*17,0,0,7);x.stroke();x.globalAlpha=1;x.fillStyle=x.strokeStyle;x.beginPath();x.arc(cx+Math.cos(i*1.9)*(70+i*72),cy+Math.sin(i*1.9)*(16+i*17),9,0,7);x.fill()}
+  const g=x.createRadialGradient(cx,cy,0,cx,cy,120);g.addColorStop(0,'#fff8d0');g.addColorStop(.35,'#ffb23a');g.addColorStop(1,'rgba(255,90,30,0)');x.fillStyle=g;x.fillRect(cx-130,cy-130,260,260);head(x,'THE YBOR SYSTEM',112,96,'#ffd27a','#ff9a2a');sub(x,'ONE SUN  ·  EVERY ISLAND  ·  TWO STARSHIPS',392,'#eaf6ff',38);foot(x,'NOW PLAYING')}},
+ {draw(x){base(x,'#0a0616','#04121c');x.strokeStyle='#ff4fd8';x.lineWidth=3;for(let i=-9;i<=9;i++){x.globalAlpha=.7;x.beginPath();x.moveTo(W/2+i*8,H*.44);x.lineTo(W/2+i*150,H);x.stroke()}for(let j=0;j<8;j++){const y=H*.44+Math.pow(j/8,2)*H*.56;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}x.globalAlpha=1;
+  x.fillStyle='#5ef2ff';x.shadowColor='#5ef2ff';x.shadowBlur=18;for(const s of[-1,1]){x.beginPath();x.moveTo(W/2+s*30,H*.5);x.lineTo(W/2+s*190,H*.63);x.lineTo(W/2+s*40,H*.6);x.fill()}x.beginPath();x.ellipse(W/2,H*.56,44,26,0,0,7);x.fill();x.shadowBlur=0;head(x,'KRAKEN TRENCH',104,104,'#fff','#ff4fd8');sub(x,'FLY THE STAR GALLEON  ·  SINK THE IRON KRAKEN',196,'#ffd27a',38);foot(x,'THE YBOR SYSTEM')}},
+ {draw(x){base(x,'#1b2b4a','#f08a4b');x.fillStyle='#0b1220';const b=[[40,210,70],[120,150,60],[190,250,90],[290,120,70],[370,200,110],[490,90,60],[560,230,80],[650,160,70],[730,260,100],[840,140,70],[920,220,80]];for(const[px,top,w]of b)x.fillRect(px,top+60,w,H);x.fillStyle='rgba(255,220,140,.8)';for(const[px,top,w]of b)for(let yy=top+76;yy<H-70;yy+=22)for(let xx=px+8;xx<px+w-8;xx+=14)if((xx*7+yy*3)%5<2)x.fillRect(xx,yy,6,9);
+  head(x,'DOWNTOWN TAMPA BAY',96,88,'#ffe14a','#ff9a2a');sub(x,'NOW ON THE CHART  ·  WALK IT ON YBOR CAY',176,'#fff',38);foot(x,'NEW DISTRICT')}},
+ {img:'gaspars-logo.jpg',draw(x,im){x.fillStyle='#000';x.fillRect(0,0,W,H);if(im){const h=H-70,w=h*im.width/im.height;x.drawImage(im,(W-w)/2,4,w,h)}else head(x,"GASPAR'S GROTTO",200,96,'#d8c48a');foot(x,'YBOR CITY  ·  7TH AVE')}},
+ {draw(x){base(x,'#0d3b1e','#2f9a48');x.fillStyle='#7be07f';x.beginPath();x.ellipse(W*.5,H*.86,W*.6,150,0,0,7);x.fill();x.fillStyle='#fff';x.fillRect(W*.74,H*.34,6,190);x.fillStyle='#e23b2e';x.beginPath();x.moveTo(W*.74+6,H*.34);x.lineTo(W*.74+86,H*.4);x.lineTo(W*.74+6,H*.46);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(W*.3,H*.72,16,0,7);x.fill();head(x,'ANDY GOLF CLUB',112,100,'#ffd27a','#0a2a12');sub(x,'NINE PIRATE HOLES  ·  SAND, WATER AND WIND',204,'#fff',38);foot(x,'TEE OFF TODAY')}},
+ {draw(x){base(x,'#2a0508','#7a0f18');for(let i=0;i<16;i++){x.fillStyle=`rgba(255,${120+i*6},60,${.05+i*.012})`;x.beginPath();x.moveTo(W/2,H*.5);x.arc(W/2,H*.5,W,i*.39,i*.39+.2);x.fill()}head(x,'FIGHT NIGHT',128,128,'#fff','#ff3a2a');sub(x,'PIRATE BOXING  ·  THE CAGE  ·  COLOSSEUM OF YBOR',236,'#ffd27a',38);sub(x,'RING THE BELL',320,'#fff',60);foot(x,"CHAMPION'S CAY")}},
+ {img:'pirates-of-ybor-treasure-ship.jpg',draw(x,im){base(x,'#0b1220','#1b2b3a');if(im)cover(x,im,0,0,W,H,.4);x.fillStyle='rgba(4,8,16,.45)';x.fillRect(0,0,W,H);head(x,'SEASON TWO',120,116,'#ffd27a','#000');sub(x,'IS ON THE HORIZON',214,'#fff',56);sub(x,'DRAGONS  ·  STADIUMS  ·  TWELVE NEW ISLANDS',300,'#5ef2ff',36);foot(x,'THE PIRATES OF YBOR')}},
+ {img:'partners/devastation-ent.jpg',draw(x,im){x.fillStyle='#0b0d12';x.fillRect(0,0,W,H);if(im){const h=330,w=h*im.width/im.height;x.drawImage(im,(W-w)/2,10,w,h)}sub(x,'DEVASTATION ENT',388,'#fff',70);foot(x,'CREW PARTNER')}}
+];
+/* Returns one texture per design. Boards that use a picture draw once without it, then again when it loads. */
+export function boardTextures(assets='../assets/'){return DESIGNS.map(d=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');d.draw(x,null);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+ if(d.img){const im=new Image();im.onload=()=>{x.clearRect(0,0,W,H);d.draw(x,im);t.needsUpdate=true};im.src=assets+d.img}return t})}
+export const BOARD_COUNT=DESIGNS.length;

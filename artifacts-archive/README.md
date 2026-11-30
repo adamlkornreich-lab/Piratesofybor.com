@@ -2,7 +2,7 @@
 
 Copies of the Claude artifacts built for Pirates of Ybor, saved 2026-11-29. This branch is an archive only; the live site is published from `main`.
 
-## Archived here (52 artifacts)
+## Archived here (53 artifacts)
 
 Open any folder's `index.html` in a browser to run it.
 
@@ -44,6 +44,7 @@ Open any folder's `index.html` in a browser to run it.
 | [pirates-of-ybor-trivia-cb262267](pirates-of-ybor-trivia-cb262267/) | Pirates of Ybor Trivia | 1 |
 | [riviera-open-world-88f61cfc](riviera-open-world-88f61cfc/) | Riviera Open World | 1 |
 | [sculpture-planet-13a7be4d](sculpture-planet-13a7be4d/) | Sculpture Planet | 1 |
+| [sandbox-test-build-881d7be6](sandbox-test-build-881d7be6/) | The Pirates of Ybor: Sandbox Test Build (current main build) | 132 |
 | [season-two-islands-f4edc555](season-two-islands-f4edc555/) | Pirates of Ybor — Season Two Islands | 1 |
 | [stargazers-cay-2bd8000e](stargazers-cay-2bd8000e/) | Stargazer's Cay | 1 |
 | [tavern-arcade-e22e97ee](tavern-arcade-e22e97ee/) | Pirates of Ybor Tavern Arcade | 1 |
@@ -61,13 +62,12 @@ Open any folder's `index.html` in a browser to run it.
 | [ybor-deep-command-63be5ae2](ybor-deep-command-63be5ae2/) | Ybor Deep Command | 1 |
 | [ybor-pirate-boxing-c65a69d5](ybor-pirate-boxing-c65a69d5/) | Ybor Pirate Boxing | 1 |
 
-## Not copied yet (34 artifacts)
+## Not copied yet (33 artifacts)
 
 These still live as artifacts in Claude (links open for the owner only).
 
 | Artifact | Link |
 |---|---|
-| Sandbox Test Build (current main build, 170 files) | https://claude.ai/artifact/HosPSNT57uHqdxRv7bLXJh |
 | Pirates of Ybor ship build, Nov 5 | https://claude.ai/artifact/FkXYmrN3ZTkNekmZbDUmJm |
 | Pirates of Ybor ship build, Nov 5 (later) | https://claude.ai/artifact/6S7HCUnKfa6sdUCmYoif1T |
 | The Pirates of Ybor: Welcome Aboard | https://claude.ai/artifact/Au39fJRb67jba8Hv2umPkX |
@@ -105,5 +105,7 @@ These still live as artifacts in Claude (links open for the owner only).
 ## Known gaps in the archived folders
 
 Images not copied: `icons/icon-192.png`, `icons/icon-512.png`, `icons/maskable-512.png`, `assets/pirates-of-ybor-treasure-ship.jpg`, `img/vip1.jpg`, `img/vip2.jpg`, `img/vip3.jpg`, `img/vip4.jpg`, `img/vip5.jpg`, `img/vip6.jpg`. The 30 screenshot/icon images of the seven-game arcade (`a/` and `brand/` folders) were also left out.
+
+Sandbox Test Build: all 121 pages and scripts and the 4 video clips are here; 36 photos and icons are not (the `assets/crew/`, `assets/icons/`, `img/` pictures, clip posters, treasure-ship art, `jen.jpg`, partner logo).
 
 © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy. All rights reserved.
