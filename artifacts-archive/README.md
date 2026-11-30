@@ -94,8 +94,8 @@ These still live as artifacts in Claude (links open for the owner only).
 
 ## Known gaps in the archived folders
 
-Images not copied: `icons/icon-192.png`, `icons/icon-512.png`, `icons/maskable-512.png`, `assets/pirates-of-ybor-treasure-ship.jpg`, `img/vip1.jpg`, `img/vip2.jpg`, `img/vip3.jpg`, `img/vip4.jpg`, `img/vip5.jpg`, `img/vip6.jpg`. The 30 screenshot/icon images of the seven-game arcade (`a/` and `brand/` folders) were also left out.
+Images not copied: the 3 app icons of `pirates-of-ybor-installable-app-f4806b4a` and the 30 screenshot/icon images of the seven-game arcade (`a/` and `brand/` folders).
 
-Sandbox Test Build: all 121 pages and scripts and the 4 video clips are here; 36 photos and icons are not (the `assets/crew/`, `assets/icons/`, `img/` pictures, clip posters, treasure-ship art, `jen.jpg`, partner logo).
+Sandbox Test Build: complete (all 168 files).
 
 © 2026 Adam Kornreich / R.A. Consulting ❤ Pops & Pippy. All rights reserved.
