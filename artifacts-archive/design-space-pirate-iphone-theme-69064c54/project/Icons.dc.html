@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App icon and widget</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#E8C877}a:hover{color:#FFE9B0}
+.stars{background-color:#060A18;background-image:radial-gradient(1.4px 1.4px at 24px 36px,#FFFFFF,transparent),radial-gradient(1px 1px at 96px 140px,#DCE6FF,transparent),radial-gradient(1.6px 1.6px at 170px 62px,#FFF3D1,transparent),radial-gradient(1px 1px at 58px 210px,#FFFFFF,transparent),radial-gradient(1.2px 1.2px at 132px 18px,#C9D6FF,transparent),radial-gradient(1px 1px at 210px 190px,#FFFFFF,transparent),radial-gradient(1.8px 1.8px at 250px 96px,#FFE9B0,transparent),radial-gradient(1px 1px at 14px 118px,#B9C8F5,transparent);background-size:270px 250px,230px 290px,310px 270px,190px 330px,350px 210px,290px 370px,410px 430px,170px 190px}
+</style>
+</helmet>
+<div class="stars" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 40px 20px 18px; font-family: 'Cormorant Garamond', Georgia, serif; color: #EDE6D3">
+<div style="font-family: 'Pinyon Script', cursive; font-size: 46px; line-height: 1; color: {{accent}}; text-align: center">The App Icon</div>
+<div style="width: 172px; height: 172px; border-radius: 40px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 38%, #24357A 0%, #0D1538 58%, #060A18 100%); box-shadow: 0 0 0 1px rgba(232,200,119,0.4), 0 18px 40px rgba(0,0,0,0.6)">
+<svg role="img" aria-label="Pirate ship constellation app icon" viewBox="20 20 260 210" style="width: 132px; height: 108px">
+<g fill="none" stroke="{{accent}}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="40,180 70,215 220,215 262,172 205,180 40,180"></polyline>
+<line x1="150" y1="180" x2="150" y2="36"></line>
+<polyline points="150,50 215,150 150,150"></polyline>
+<polyline points="140,66 85,150 140,150 140,66"></polyline>
+<polyline points="150,36 176,46 150,56"></polyline>
+</g>
+<g fill="#FFF3D1">
+<circle cx="40" cy="180" r="6"></circle>
+<circle cx="262" cy="172" r="7"></circle>
+<circle cx="150" cy="36" r="7"></circle>
+<circle cx="215" cy="150" r="5.5"></circle>
+<circle cx="85" cy="150" r="5.5"></circle>
+<circle cx="70" cy="215" r="5"></circle>
+<circle cx="220" cy="215" r="5"></circle>
+</g>
+</svg>
+</div>
+<div style="display: flex; gap: 34px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="width: 64px; height: 64px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 38%, #24357A 0%, #0D1538 58%, #060A18 100%); box-shadow: 0 0 0 1px rgba(232,200,119,0.4)">
+<svg aria-hidden="true" viewBox="20 20 260 210" style="width: 48px; height: 39px"><g fill="none" stroke="#E8C877" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><polyline points="40,180 70,215 220,215 262,172 205,180 40,180"></polyline><line x1="150" y1="180" x2="150" y2="36"></line><polyline points="150,50 215,150 150,150"></polyline><polyline points="140,66 85,150 140,150 140,66"></polyline></g></svg>
+</div>
+<div style="font-size: 13px; font-weight: 600; color: #C9D2EE">Default</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="width: 64px; height: 64px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: #000000; box-shadow: 0 0 0 1px rgba(201,210,238,0.35)">
+<svg aria-hidden="true" viewBox="20 20 260 210" style="width: 48px; height: 39px"><g fill="none" stroke="#E8C877" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><polyline points="40,180 70,215 220,215 262,172 205,180 40,180"></polyline><line x1="150" y1="180" x2="150" y2="36"></line><polyline points="150,50 215,150 150,150"></polyline><polyline points="140,66 85,150 140,150 140,66"></polyline></g></svg>
+</div>
+<div style="font-size: 13px; font-weight: 600; color: #C9D2EE">Dark</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="width: 64px; height: 64px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: #1C1C1E; box-shadow: 0 0 0 1px rgba(201,210,238,0.35)">
+<svg aria-hidden="true" viewBox="20 20 260 210" style="width: 48px; height: 39px"><g fill="none" stroke="#E4E4E8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><polyline points="40,180 70,215 220,215 262,172 205,180 40,180"></polyline><line x1="150" y1="180" x2="150" y2="36"></line><polyline points="150,50 215,150 150,150"></polyline><polyline points="140,66 85,150 140,150 140,66"></polyline></g></svg>
+</div>
+<div style="font-size: 13px; font-weight: 600; color: #C9D2EE">Tinted</div>
+</div>
+</div>
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #C9D2EE; margin-top: 6px">Home screen widget</div>
+<div style="width: 350px; height: 158px; box-sizing: border-box; padding: 18px 20px; border-radius: 26px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(circle at 80% 10%, rgba(46,66,140,0.75) 0%, rgba(13,21,56,0.92) 55%, rgba(6,10,24,0.96) 100%); border: 1px solid rgba(232,200,119,0.32)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="font-family: 'Pinyon Script', cursive; font-size: 34px; line-height: 1; color: {{accent}}">Pirates of Ybor</div>
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 20px; height: 20px"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#FFE9B0"></path></svg>
+</div>
+<div style="font-size: 16px; font-weight: 500; color: #DDE3F5">Game Room, Open World and Movie Room, one tap away.</div>
+<div style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 22px; background: {{accent}}; color: #0A0F22; font-size: 16px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Set Sail</div>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<img src="./pops-pippy-official.jpg" alt="Pops the pirate cat and Pippy the pirate chihuahua" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; opacity: 0.8; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 72%); mask-image: radial-gradient(circle, #000 52%, transparent 72%)">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #C9D2EE; text-align: center">&copy; 2026 Adam Kornreich / R.A. Consulting &#9829; Pops &amp; Pippy</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E8C877"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#E8C877' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Salute to the Flag of America</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#E8D9A8}a:hover{color:#ffffff}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1520px; box-sizing: border-box; position: relative; overflow: hidden; background: {{navy}}; font-family: 'Playfair Display', Georgia, serif; color: #F5F1E8; padding: 72px 104px 64px; display: flex; flex-direction: column; align-items: center">
+
+<div style="display: flex; gap: 22px; color: #E8D9A8; font-size: 30px; letter-spacing: 4px" aria-hidden="true">★ ★ ★ ★ ★</div>
+
+<p style="margin: 36px 0 0; font-family: Inter, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 5px; color: #E8D9A8">VETERANS DAY · NOVEMBER 11, 2026</p>
+
+<h1 style="margin: 22px 0 0; font-weight: 800; font-size: 92px; line-height: 1.05; text-align: center; color: #FBF8F1">A Salute to the Flag<br>of America</h1>
+
+<div style="width: 200px; height: 4px; background: #B5404A; margin-top: 40px; border-radius: 2px"></div>
+
+<div style="margin-top: 64px; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; row-gap: 52px; font-size: 22px; line-height: 1.75; color: #ECE7DA">
+<p style="margin: 0; white-space: nowrap">Fifty stars on a field of blue,<br>one for every state that stood up and grew.<br>Thirteen stripes of red and white,<br>the first bold colonies that chose to fight.</p>
+<p style="margin: 0; white-space: nowrap">Red for courage, paid in full,<br>white for a promise, clean and whole,<br>blue for justice, steady and wide,<br>a sky big enough for all inside.</p>
+<p style="margin: 0; white-space: nowrap">You’ve flown over harbors and battlefields,<br>over front porches and ballpark fields,<br>draped with honor and raised with pride<br>for every hero who served and died.</p>
+<p style="margin: 0; white-space: nowrap">So here’s to you, Old Glory, high and free.<br>Hats off, hands on hearts, we stand for thee.<br>May you wave long and always fly<br>over the land of the brave, under an open sky.</p>
+</div>
+
+<p style="margin: 72px 0 0; font-style: italic; font-size: 44px; color: #E8D9A8">Hand over heart. Salute.</p>
+
+<p style="margin: 28px 0 0; font-family: Inter, sans-serif; font-size: 18px; color: #C9CEDC">With gratitude to every veteran who has served under these colors.</p>
+
+<svg width="300" height="230" viewBox="0 0 300 230" style="position: absolute; right: 40px; bottom: 70px; opacity: 0.16" aria-hidden="true">
+<g fill="#E8D9A8">
+<path d="M150 18l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+<path d="M40 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+<path d="M262 60l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+<path d="M210 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+</g>
+<g fill="none" stroke="#F5F1E8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M42 210c-6-40 2-74 22-92l-6-26 22 16c10-3 20-3 30 0l22-16-6 26c20 18 28 52 22 92z"/>
+<path d="M44 92c20-26 76-26 96 0l-48-38z" fill="#F5F1E8"/>
+<circle cx="80" cy="140" r="5" fill="#F5F1E8"/>
+<path d="M104 132l18 4-2 12-18-4z" fill="#F5F1E8"/>
+<path d="M86 160l6 6 6-6"/>
+<path d="M164 210c-5-34 2-62 18-78l-5-22 18 13c9-3 17-3 25 0l18-13-5 22c16 16 23 44 18 78z"/>
+<path d="M170 122c16-20 64-20 80 0l-40-30z" fill="#F5F1E8"/>
+<circle cx="198" cy="156" r="4.5" fill="#F5F1E8"/>
+<circle cx="222" cy="156" r="4.5" fill="#F5F1E8"/>
+<path d="M204 172l6 5 6-5"/>
+<path d="M254 196c22 0 30-20 22-36"/>
+</g>
+</svg>
+
+<p style="position: absolute; left: 0; right: 0; bottom: 28px; margin: 0; text-align: center; font-family: Inter, sans-serif; font-size: 14px; letter-spacing: 1px; color: #A9B0C4">© 2026 Adam Kornreich / R.A. Consulting ❤ Pops &amp; Pippy</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"navy":{"editor":"color","default":"#16213F","options":["#16213F","#0F1A33","#1E2B52"]},"$preview":{"width":1280,"height":1520}}'>
+class Component extends DCLogic {
+renderVals() {
+return { navy: this.props.navy ?? '#16213F' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lock screen wallpaper</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600&display=swap">
+<style>
+body{margin:0}
+.stars{background-color:#060A18;background-image:radial-gradient(1.4px 1.4px at 24px 36px,#FFFFFF,transparent),radial-gradient(1px 1px at 96px 140px,#DCE6FF,transparent),radial-gradient(1.6px 1.6px at 170px 62px,#FFF3D1,transparent),radial-gradient(1px 1px at 58px 210px,#FFFFFF,transparent),radial-gradient(1.2px 1.2px at 132px 18px,#C9D6FF,transparent),radial-gradient(1px 1px at 210px 190px,#FFFFFF,transparent),radial-gradient(1.8px 1.8px at 250px 96px,#FFE9B0,transparent),radial-gradient(1px 1px at 14px 118px,#B9C8F5,transparent);background-size:270px 250px,230px 290px,310px 270px,190px 330px,350px 210px,290px 370px,410px 430px,170px 190px}
+</style>
+</helmet>
+<div class="stars" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 20px 34px; font-family: 'Cormorant Garamond', Georgia, serif; color: #EDE6D3">
+<div style="position: absolute; left: -60px; top: 250px; width: 510px; height: 510px; border-radius: 50%; background: radial-gradient(circle, rgba(46,66,140,0.42) 0%, rgba(20,30,74,0.18) 45%, rgba(6,10,24,0) 70%)"></div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px">
+<div style="font-family: 'Pinyon Script', cursive; font-size: 62px; line-height: 1.05; color: {{accent}}; text-align: center">Pirates of Ybor</div>
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: #C9D2EE">Pops &amp; Pippy</div>
+</div>
+<div style="position: relative; width: 350px; height: 392px">
+<img src="./pops-pippy-official.jpg" alt="Pops the pirate cat and Pippy the pirate chihuahua" style="width: 350px; height: 392px; object-fit: cover; object-position: 50% 20%; opacity: 0.86; -webkit-mask-image: radial-gradient(ellipse 50% 48% at 50% 42%, #000 46%, transparent 100%); mask-image: radial-gradient(ellipse 50% 48% at 50% 42%, #000 46%, transparent 100%)">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="position: absolute; left: 14px; top: 26px; width: 26px; height: 26px"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#FFE9B0"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24" style="position: absolute; right: 22px; top: 70px; width: 16px; height: 16px"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#FFFFFF"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24" style="position: absolute; right: 44px; bottom: 96px; width: 22px; height: 22px"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#FFE9B0"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24" style="position: absolute; left: 40px; bottom: 120px; width: 12px; height: 12px"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#FFFFFF"></path></svg>
+</div>
+<div style="position: relative; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #C9D2EE; text-align: center">&copy; 2026 Adam Kornreich / R.A. Consulting &#9829; Pops &amp; Pippy</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E8C877"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#E8C877' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site on phone: Game Room</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#E8C877}a:hover{color:#FFE9B0}
+.stars{background-color:#060A18;background-image:radial-gradient(1.4px 1.4px at 24px 36px,#FFFFFF,transparent),radial-gradient(1px 1px at 96px 140px,#DCE6FF,transparent),radial-gradient(1.6px 1.6px at 170px 62px,#FFF3D1,transparent),radial-gradient(1px 1px at 58px 210px,#FFFFFF,transparent),radial-gradient(1.2px 1.2px at 132px 18px,#C9D6FF,transparent),radial-gradient(1px 1px at 210px 190px,#FFFFFF,transparent),radial-gradient(1.8px 1.8px at 250px 96px,#FFE9B0,transparent),radial-gradient(1px 1px at 14px 118px,#B9C8F5,transparent);background-size:270px 250px,230px 290px,310px 270px,190px 330px,350px 210px,290px 370px,410px 430px,170px 190px}
+</style>
+</helmet>
+<div class="stars" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 14px 20px 18px; font-family: 'Cormorant Garamond', Georgia, serif; color: #EDE6D3">
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<a href="#" style="font-family: 'Pinyon Script', cursive; font-size: 34px; line-height: 44px; color: {{accent}}; text-decoration: none">Pirates of Ybor</a>
+<button aria-label="Open menu" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid rgba(232,200,119,0.5); border-radius: 22px; color: {{accent}}; cursor: pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+</button>
+</header>
+<section style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 8px">
+<h1 style="margin: 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 52px; line-height: 1; color: {{accent}}; text-align: center">Game Room</h1>
+<p style="margin: 0; font-size: 17px; font-weight: 500; line-height: 1.35; color: #DDE3F5; text-align: center">Pick a table. Play the captain or challenge a mate.</p>
+</section>
+<nav aria-label="Games" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px">
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 96px; background: rgba(18,26,58,0.72); border: 1px solid rgba(232,200,119,0.32); border-radius: 12px; color: #EDE6D3; text-decoration: none">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#E8C877" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"></path><circle cx="12" cy="16.8" r="0.6" fill="#E8C877"></circle></svg>
+<span style="font-size: 18px; font-weight: 600">Pirate Trivia</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 96px; background: rgba(18,26,58,0.72); border: 1px solid rgba(232,200,119,0.32); border-radius: 12px; color: #EDE6D3; text-decoration: none">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#E8C877" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10M8 20l1-9h6l1 9M7 11V5h2.5v2.5H11V5h2v2.5h1.5V5H17v6z"></path></svg>
+<span style="font-size: 18px; font-weight: 600">Pirate Chess</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 96px; background: rgba(18,26,58,0.72); border: 1px solid rgba(232,200,119,0.32); border-radius: 12px; color: #EDE6D3; text-decoration: none">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#E8C877" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l5 5M9 5l-5 5"></path><path d="M11 12c4 0 3 7 8 7" stroke-dasharray="2 2.5"></path><circle cx="20" cy="19" r="1.2"></circle></svg>
+<span style="font-size: 18px; font-weight: 600">Treasure Hunt</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 96px; background: rgba(18,26,58,0.72); border: 1px solid rgba(232,200,119,0.32); border-radius: 12px; color: #EDE6D3; text-decoration: none">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#E8C877" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="3" x2="8" y2="20"></line><polygon points="8,3 17,6.5 8,10"></polygon><ellipse cx="12" cy="20" rx="7" ry="1.5"></ellipse></svg>
+<span style="font-size: 18px; font-weight: 600">Andy Golf Club</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 96px; background: rgba(18,26,58,0.72); border: 1px solid rgba(232,200,119,0.32); border-radius: 12px; color: #EDE6D3; text-decoration: none">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#E8C877" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M18 6V3.5h2.5L18 6M7.5 13.5l3 3M4 20l2-2"></path></svg>
+<span style="font-size: 18px; font-weight: 600">Shere's Revenge</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 96px; background: rgba(18,26,58,0.72); border: 1px solid rgba(232,200,119,0.32); border-radius: 12px; color: #EDE6D3; text-decoration: none">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#E8C877" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17h12l-1.5-2.5V10a4.5 4.5 0 0 0-9 0v4.5z"></path><path d="M10.5 19.5a1.5 1.5 0 0 0 3 0"></path><line x1="12" y1="3" x2="12" y2="5.5"></line></svg>
+<span style="font-size: 18px; font-weight: 600">Ybor Pirate Boxing</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 96px; background: rgba(18,26,58,0.72); border: 1px solid rgba(232,200,119,0.32); border-radius: 12px; color: #EDE6D3; text-decoration: none">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#E8C877" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="10" height="12" rx="1.5"></rect><path d="M15 10h2.5a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5H15"></path><line x1="8.5" y1="10.5" x2="8.5" y2="15.5"></line><line x1="11.5" y1="10.5" x2="11.5" y2="15.5"></line></svg>
+<span style="font-size: 18px; font-weight: 600">Tavern Games</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 96px; background: rgba(18,26,58,0.72); border: 1px solid rgba(232,200,119,0.32); border-radius: 12px; color: #EDE6D3; text-decoration: none">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#E8C877" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17L3 8l5 4 4-7 4 7 5-4-1 9z"></path><line x1="4" y1="20" x2="20" y2="20"></line></svg>
+<span style="font-size: 18px; font-weight: 600">Throne of Ybor</span>
+</a>
+</nav>
+<footer style="margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<img src="./pops-pippy-official.jpg" alt="Pops the pirate cat and Pippy the pirate chihuahua" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; opacity: 0.8; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 72%); mask-image: radial-gradient(circle, #000 52%, transparent 72%)">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #C9D2EE; text-align: center">&copy; 2026 Adam Kornreich / R.A. Consulting &#9829; Pops &amp; Pippy</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E8C877"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#E8C877' };
+}
+}
+</script>
+</body>
+</html>

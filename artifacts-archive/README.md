@@ -2,7 +2,7 @@
 
 Copies of the Claude artifacts built for Pirates of Ybor, saved 2026-11-29. This branch is an archive only; the live site is published from `main`.
 
-## Archived here (53 artifacts)
+## Archived here (65 artifacts)
 
 Open any folder's `index.html` in a browser to run it.
 
@@ -62,7 +62,9 @@ Open any folder's `index.html` in a browser to run it.
 | [ybor-deep-command-63be5ae2](ybor-deep-command-63be5ae2/) | Ybor Deep Command | 1 |
 | [ybor-pirate-boxing-c65a69d5](ybor-pirate-boxing-c65a69d5/) | Ybor Pirate Boxing | 1 |
 
-## Not copied yet (33 artifacts)
+Also archived: `docs/` (3 short docs as Markdown), 8 `design-*` folders and `slides-partner-deck-0cc01c45` (their source files under `project/`; these open in Claude's design and slides editors, not as standalone pages).
+
+## Not copied yet (21 artifacts)
 
 These still live as artifacts in Claude (links open for the owner only).
 
@@ -77,24 +79,12 @@ These still live as artifacts in Claude (links open for the owner only).
 | Pirates of Ybor Package (every build before Nov 2) | https://claude.ai/artifact/5qaqxc7WkSVBZpBp3Kkvif |
 | Pirates of Ybor Hub | https://claude.ai/artifact/HQN7LSN4QdR87Czho2docX |
 | Schiller Family & Friends Album | https://claude.ai/artifact/2YqDAs4jXiQNUcUYNnMfpj |
-| Design: Space Pirate iPhone Theme (Complete) | https://claude.ai/artifact/DyCLDKK53TVYsizye2kEec |
-| Design: Space Pirate Phone Look | https://claude.ai/artifact/QmTW8BZLYdCC7LYvKsvfKW |
-| Design: Grotto Knockout Marketing Kit | https://claude.ai/artifact/AakvpNmchsmjbhBRcRNZwo |
-| Design: A Salute to the Flag of America | https://claude.ai/artifact/FhxHEDPeZTx3hB96UoMHMc |
-| Design: Salute to the Flag | https://claude.ai/artifact/KhB599gUWC8Ao4EaemN8yQ |
-| Design: Salute to the Flag (first) | https://claude.ai/artifact/YPiWn3bw8uuKk5NKG2xB2s |
-| Design: Pirates of Ybor Landing Page | https://claude.ai/artifact/Bns3zwtZmK548Cnk73ZDBp |
-| Design: Pirates of Ybor Ad Kit | https://claude.ai/artifact/MJ2fSbb9MHXXaWnkCZ95oU |
-| Slides: Pirates of Ybor Partner Deck | https://claude.ai/artifact/2aKYUidUMdB1shDuD6iCax |
 | Dashboard: Plank Bar Event Costs | https://claude.ai/artifact/UJgptfL5c5A87AZuQrVsa6 |
 | Dashboard: Pirates of Ybor Progress Tracker | https://claude.ai/artifact/GyKNWdNjszJnJqiamuzKBy |
 | Doc: Adam & Eve, Season Three: East of Eden, Scripts | https://claude.ai/artifact/5R2kctY6LRjW6o5epkZJKu |
 | Doc: Adam & Eve: The First Voyage, Story Outline | https://claude.ai/artifact/9vPxbqaxskQYGG3Jxk9hRb |
 | Doc: Ad Audio Review & Content Calendar | https://claude.ai/artifact/73FE8rx2vSB2qgXvu9bZC8 |
-| Doc: Questions for 1-800Accountant Tax Savings Call | https://claude.ai/artifact/3BMXsHiemza7ZCqSdSmBNY |
 | Doc: Licensing Proposal to Mike Tyson | https://claude.ai/artifact/1cYTdLbeWm1EWE34iCyhPV |
-| Doc: Pirates of Ybor: Payments Plan | https://claude.ai/artifact/MZUDo9WzN3buSwwSHPQTkf |
-| Doc: 1-800Accountant Onboarding Call Prep | https://claude.ai/artifact/WzGEaAYumsUGb1nkDhAzTq |
 | Doc: Adam Kornreich, Resume | https://claude.ai/artifact/Tw1Q8NvyHXrcQXteVJ3Vf2 |
 | Doc: Plank Bar VIP Nights: Where We Stand | https://claude.ai/artifact/KBCUDNaNtBdDZtrYnaT516 |
 | Doc: Master Marketing & Distribution Timeline | https://claude.ai/artifact/UennqUn4ySpNgtRyMeWAhB |

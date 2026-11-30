@@ -1,0 +1,70 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-13T12:06:00Z"
+ },
+ "title": "Grotto Knockout Marketing Kit",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 816,
+   "h": 1056,
+   "title": "Fight Bill Poster",
+   "paper": "letter"
+  },
+  "Poster-Super.dc.html": {
+   "x": 896,
+   "y": 0,
+   "w": 816,
+   "h": 1056,
+   "title": "Super Circuit Poster",
+   "paper": "letter"
+  },
+  "Social.dc.html": {
+   "x": 1792,
+   "y": 0,
+   "w": 1080,
+   "h": 1080,
+   "title": "Social Square Ad"
+  },
+  "Stickers.dc.html": {
+   "x": 0,
+   "y": 1200,
+   "w": 816,
+   "h": 1056,
+   "title": "Sticker Sheet",
+   "paper": "letter"
+  },
+  "Stamps.dc.html": {
+   "x": 896,
+   "y": 1200,
+   "w": 816,
+   "h": 1056,
+   "title": "Stamp Sheet",
+   "paper": "letter"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Poster-Super.dc.html",
+  "Social.dc.html",
+  "Stickers.dc.html",
+  "Stamps.dc.html"
+ ],
+ "notes": {
+  "kit": {
+   "x": 0,
+   "y": -300,
+   "text": "Grotto Knockout Marketing Kit",
+   "kind": "title1",
+   "maxW": 2872
+  }
+ },
+ "designSystems": []
+}
