@@ -2,7 +2,7 @@
 
 Copies of the Claude artifacts built for Pirates of Ybor, saved 2026-11-29. This branch is an archive only; the live site is published from `main`.
 
-## Archived here (65 artifacts)
+## Archived here (66 artifacts)
 
 Open any folder's `index.html` in a browser to run it.
 
@@ -64,7 +64,9 @@ Open any folder's `index.html` in a browser to run it.
 
 Also archived: `docs/` (3 short docs as Markdown), 8 `design-*` folders and `slides-partner-deck-0cc01c45` (their source files under `project/`; these open in Claude's design and slides editors, not as standalone pages).
 
-## Not copied yet (21 artifacts)
+`pirates-of-ybor-package-272d1cde` holds every build from before Nov 2 (39 pages); its `versions/hub-oct29` page is over the size limit and is not included.
+
+## Not copied yet (20 artifacts)
 
 These still live as artifacts in Claude (links open for the owner only).
 
@@ -76,7 +78,6 @@ These still live as artifacts in Claude (links open for the owner only).
 | Pirates of Ybor Test Ship | https://claude.ai/artifact/Ew7jgHsAeigWf3uP73FeDv |
 | Pirates of Ybor, Nov 2 | https://claude.ai/artifact/4qAXFAiWJPEgfGw7k8RxZF |
 | Pirates of Ybor, Oct 31 | https://claude.ai/artifact/NmotHtvnXzqdKHBPMEzMZi |
-| Pirates of Ybor Package (every build before Nov 2) | https://claude.ai/artifact/5qaqxc7WkSVBZpBp3Kkvif |
 | Pirates of Ybor Hub | https://claude.ai/artifact/HQN7LSN4QdR87Czho2docX |
 | Schiller Family & Friends Album | https://claude.ai/artifact/2YqDAs4jXiQNUcUYNnMfpj |
 | Dashboard: Plank Bar Event Costs | https://claude.ai/artifact/UJgptfL5c5A87AZuQrVsa6 |
